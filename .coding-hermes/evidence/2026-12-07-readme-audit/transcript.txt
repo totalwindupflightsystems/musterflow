@@ -1,0 +1,460 @@
+=== identity ===
+### CMD: git -C /home/kara/musterflow rev-parse HEAD
+0f59cc28134c63f1c1a29b50c02baefc71395899
+### RC=0
+
+### CMD: git -C /home/kara/musterflow rev-parse origin/master
+0f59cc28134c63f1c1a29b50c02baefc71395899
+### RC=0
+
+### CMD: git ls-remote --symref origin HEAD
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+### RC=128
+
+### CMD: sha256sum /home/kara/musterflow/README.md
+ca63c3f32b0346d89c0883e7bff3c56e5bad18b1f2136d819993061925795a9c  /home/kara/musterflow/README.md
+### RC=0
+
+### CMD: git cat-file -p origin/master:README.md | sha256sum
+ca63c3f32b0346d89c0883e7bff3c56e5bad18b1f2136d819993061925795a9c  -
+### RC=0
+
+=== freshness ===
+### CMD: git -C /home/kara/musterflow log -1 --format=%h %cI %s origin/master -- README.md
+e95fc24 2026-11-25T11:40:07-05:00 review(musterflow): rework — correct catalog-backend verdict to PREMISE-DEAD + fix stale README backend line (judge 5f63d01c rework)
+### RC=0
+
+### CMD: git -C /home/kara/musterflow log -1 --format=%h %cI %s origin/master
+0f59cc2 2026-12-07T18:19:53-05:00 chore(board): harvest stranded board rows from tick musterflow-foreman-2026-12-07-22-48-50 (SCHED-GAP-17041)
+### RC=0
+
+### CMD: git -C /home/kara/musterflow tag --sort=-creatordate
+### RC=0
+
+### CMD: grep '^go ' go.mod
+go 1.26.11
+### RC=0
+### CMD: README badge line
+5:[![Go Version](https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go)](https://go.dev/)
+### RC=0
+
+=== stranger install: fresh clone ===
+### CMD: git clone https://github.com/totalwindupflightsystems/musterflow.git /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow
+### RC=0
+### CMD: git -C /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow rev-parse HEAD
+0f59cc28134c63f1c1a29b50c02baefc71395899
+### RC=0
+
+### CMD: git -C /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow rev-parse origin/master
+0f59cc28134c63f1c1a29b50c02baefc71395899
+### RC=0
+
+=== build (documented: make build) ===
+### CMD: make -C /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow build
+make: Entering directory '/home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow'
+go build -o bin/musterflow -ldflags "-X main.Version=$(git describe --always --dirty)" ./cmd/musterflow
+make: Leaving directory '/home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow'
+### RC=0
+
+=== --version (documented) ===
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow --version
+musterflow version 0f59cc2
+### RC=0
+
+=== direct go build path (README L45-47) ===
+### RC=0
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/direct-build --version
+musterflow version 0.1.0
+### RC=0
+
+=== help / safe read commands (isolated HOME) ===
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow --help
+MusterFlow turns any API into a typed CLI, an MCP endpoint, and a workflow engine.
+
+Connect:    musterflow connect https://api.github.com
+List:       musterflow list
+Use:        musterflow swagger-petstore-openapi-3-0 pet find-pets-by-status --status available
+Workflow:   musterflow flow create
+
+Usage:
+  musterflow [flags]
+  musterflow [command]
+
+Available Commands:
+  auth        Manage API credentials
+  catalog     Community catalog operations
+  completion  Generate shell completion script
+  config      Manage MusterFlow configuration
+  connect     Connect an API from an OpenAPI spec URL or file path
+  disconnect  Disconnect an API
+  export      Export API registry to JSONL
+  flow        Workflow management
+  help        Help about any command
+  import      Import APIs from a JSONL file
+  list        List connected APIs
+  mcp         MCP endpoint information
+  refresh     Refresh API spec and regenerate commands
+  start       Start the MusterFlow dashboard and MCP endpoint
+  transform   Manage WASM transforms
+
+Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+  -h, --help[=true|false]           help for musterflow
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+  -v, --version[=true|false]        version for musterflow
+
+Use "musterflow [command] --help" for more information about a command.
+### RC=0
+
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow config show
+Port:              9876
+Data directory:    /home/kara/.hermes/stand-in/readme/musterflow/probe-home/.musterflow
+Default format:    table
+Auto-completion:   true
+Timeout:           (unset — engine default: 30s per attempt, up to 3 attempts)
+Dashboard token:   (not set — dashboard routes are unauthenticated)
+Config file:       /home/kara/.hermes/stand-in/readme/musterflow/probe-home/.musterflow/config.yaml
+### RC=0
+
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow auth list
+No credentials configured.
+Use 'musterflow auth add <api-id> --type apikey --key sk-xxx' to add one.
+### RC=0
+
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow catalog search github
+Catalog search results (1):
+
+  ID                   NAME                 TYPE   DESCRIPTION                                                  DOWNLOADS
+  github               GitHub               openapi GitHub REST API — issues, PRs, repos, users, actions, and    0
+### RC=0
+
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow flow list
+No workflows defined.
+Create one with: musterflow flow create <name>
+### RC=0
+
+### CMD: env HOME=/home/kara/.hermes/stand-in/readme/musterflow/probe-home /home/kara/.hermes/stand-in/readme/musterflow/clone/musterflow/bin/musterflow transform list
+No transforms installed.
+Place .wasm files in /home/kara/.hermes/stand-in/readme/musterflow/probe-home/.musterflow/transforms/ to install.
+### RC=0
+
+=== first-run config written? ===
+### CMD: ls -la /home/kara/.hermes/stand-in/readme/musterflow/probe-home/.musterflow
+total 32
+drwxr-xr-x 4 kara kara  4096 Dec  7 18:24 .
+drwxrwxr-x 3 kara kara  4096 Dec  7 18:24 ..
+drwxr-xr-x 2 kara kara  4096 Dec  7 18:24 flows
+-rw-rw-r-- 1 kara kara 12288 Dec  7 18:24 musterflow.db
+-rw-rw-r-- 1 kara kara   788 Dec  7 18:24 musterflow.db.wal
+drwxr-xr-x 2 kara kara  4096 Dec  7 18:24 transforms
+### RC=0
+
+### CMD: cat probe-home/.musterflow/config.yaml
+cat: /home/kara/.hermes/stand-in/readme/musterflow/probe-home/.musterflow/config.yaml: No such file or directory
+### RC=1
+=== link check (repo root as subject arg) ===
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-link-check.py /home/kara/musterflow README.md
+readme=README.md local_links=4 external_links=6
+line 53 OK      docs/integration-guide.md
+line 95 OK      docs/integration-guide.md#raw-request-bodies---body
+line 99 OK      docs/integration-guide.md#retry-policy---retries
+line 342 OK      ./LICENSE
+line 5 200 https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go  <- https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go
+line 6 200 https://img.shields.io/badge/license-MIT-blue  <- https://img.shields.io/badge/license-MIT-blue
+line 7 200 https://github.com/totalwindupflightsystems/musterflow/actions/workflows/ci.yml/badge.svg  <- https://github.com/totalwindupflightsystems/musterflow/actions/workflows/ci.yml/badge.svg
+line 346 200 http://musterflow.com/  <- https://totalwindupflightsystems.github.io/musterflow-landing/
+line 347 200 https://github.com/wojons/muster  <- https://github.com/wojons/muster
+line 348 200 https://github.com/totalwindupflightsystems/musterflow  <- https://github.com/totalwindupflightsystems/musterflow
+local_missing=0 external_non_200=0
+### RC=0
+
+=== anchor check (document as subject) ===
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/check-md-anchors.py /home/kara/musterflow/README.md
+anchors_checked=2 broken=0
+### RC=0
+
+=== structure census ===
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-structure-census.py --repo /home/kara/musterflow --cli-name musterflow
+Traceback (most recent call last):
+  File "/home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-structure-census.py", line 156, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "/home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-structure-census.py", line 56, in main
+    with open(path, "rb") as fh:
+         ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '--repo'
+### RC=1
+
+=== doc severity census ===
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-doc-severity-census.py --repo /home/kara/musterflow --ref origin/master
+ref=origin/master board=.coding-hermes/board/tasks.jsonl prefixes=README-,DOC-
+doc rows: 34 (pending: 9)
+by priority: P1=4, P2=9, P3=6, P4=14, P5=1
+by status: complete=25, pending=9
+
+== pending doc rows at P1-P3, below the P4/P5 policy ceiling (must be re-filed) ==
+DOC-11 P2 2026-09-27 :: DOC operator path: document the auth: config key (file-only, masked in config show), the --no-dashboard flag, and the re
+DOC-1 P3 ? :: DOC integration-guide + specs/dashboard.md: add /api/export and /api/import dashboard HTTP endpoints (53a750f)
+
+== pending P1-P3 doc rows created before 2026-09-30 (re-triage candidates) ==
+DOC-11 P2 2026-09-27 :: DOC operator path: document the auth: config key (file-only, masked in config show), the --no-dashboard flag, and the re
+DOC-1 P3 ? :: DOC integration-guide + specs/dashboard.md: add /api/export and /api/import dashboard HTTP endpoints (53a750f)
+
+NOTE: a row whose finding is that a DOCUMENTED PATH IS BROKEN is a functional defect wearing docs clothing - leave its priority alone or raise it.
+### RC=1
+
+=== boardctl validate baseline ===
+### CMD: boardctl -C /home/kara/musterflow validate
+board: /home/kara/musterflow/.coding-hermes/board (topology A)
+rows: 203 tasks, 645 events, 3 fixtures, header parsed
+key uniformity: 189/203 rows carry only canon keys; drift 14 row(s): accept(4), artifact(4), deferred_at(3), deferred_to(3), note(4), previous_blocked_reason(5), previous_status(5), reader(4), severity(4), supersedes(5), surface(4) — 0 fixable by 'boardctl update <id> --normalize'
+[warn] tasks.jsonl line 1 (task BOARD-V2): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 5 (task GITREINS-JUDGE): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 6 (task NEVER-DONE): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 7 (task BUG-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 8 (task BUG-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 9 (task BUG-003): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 9 (task BUG-003): created_at absent (null) — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 10 (task BUG-004): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 11 (task DEPS-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 12 (task CI-LINT-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 13 (task DOCKER-GHCR-001): status "closed" is a read alias for "complete" — canonicalize with 'boardctl update DOCKER-GHCR-001 --normalize'
+[warn] tasks.jsonl line 13 (task DOCKER-GHCR-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 13 (task DOCKER-GHCR-001): key(s) {previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 14 (task E2E38-001): ci_result "PASS (local CI, 11/11 pkgs)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 14 (task E2E38-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 15 (task E2E38-002): ci_result "PASS (local CI, 11/11 pkgs)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 15 (task E2E38-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 16 (task E2E38-003): ci_result "PASS (local CI, 11/11 pkgs)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 16 (task E2E38-003): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 17 (task GAP-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 17 (task GAP-001): key(s) {note, previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 18 (task GAP-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 19 (task GAP-003): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 21 (task GAP-004): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 22 (task GAP-005): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 23 (task GAP-006): ci_result "ci-workflow pending on f991447 push" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 24 (task CI-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 24 (task CI-001): key(s) {note, previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 25 (task GAP-007): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 26 (task GAP-008): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 27 (task DF-001): guard_result "lint PASS, secrets PASS, tests FAIL=known DF-009 port flake only (pre-existing @1d0d4a5)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 27 (task DF-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 28 (task DF-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 29 (task DF-003): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 29 (task DF-003): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 30 (task DF-004): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 30 (task DF-004): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 31 (task DF-005): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 31 (task DF-005): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 32 (task DF-006): guard_result "tier1 5/5 PASS (re-run on committed HEAD)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 32 (task DF-006): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 33 (task DF-007): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 33 (task DF-007): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 34 (task DF-008): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 34 (task DF-008): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 35 (task DF-009): guard_result "tier1 5/5 PASS (re-run on committed HEAD)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 35 (task DF-009): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 36 (task DF-010): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 36 (task DF-010): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 37 (task DF-011): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 38 (task DF-012): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 39 (task DF-013): guard_result "tier1 5/5 PASS (secrets, static_analysis, go_build, go_lint, go_tests)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 40 (task DF-014): guard_result "tier1 5/5 PASS (full mode)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 41 (task CI-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 42 (task CI-003): priority "high" is not in vocabulary {P0,P1,P2,P3,P4,P5} (writes reject this value; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 42 (task CI-003): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 43 (task GO-TOOLCHAIN-001): guard_result "5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 43 (task GO-TOOLCHAIN-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 45 (task GAP-010): guard_result "5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 45 (task GAP-010): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 46 (task GAP-011): guard_result "tier1 5/5 PASS (foreman)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 48 (task GAP-013): guard_result "5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 49 (task GAP-014): guard_result "tier1 5/5 PASS (foreman re-run on committed HEAD)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 50 (task DF-015): guard_result "tier1 5/5 full mode + foreman suite 11/11" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 50 (task DF-015): title carries "P1" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-015 --title', or fix the field with 'boardctl update DF-015 --priority <Pn>', or re-file the row with 'boardctl create --id DF-015 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 51 (task DF-016): guard_result "5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 51 (task DF-016): title carries "P1" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-016 --title', or fix the field with 'boardctl update DF-016 --priority <Pn>', or re-file the row with 'boardctl create --id DF-016 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 52 (task DF-017): guard_result "5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 52 (task DF-017): title carries "P1" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-017 --title', or fix the field with 'boardctl update DF-017 --priority <Pn>', or re-file the row with 'boardctl create --id DF-017 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 53 (task DF-018): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 53 (task DF-018): title carries "P1" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-018 --title', or fix the field with 'boardctl update DF-018 --priority <Pn>', or re-file the row with 'boardctl create --id DF-018 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 54 (task DF-019): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 54 (task DF-019): title carries "P2" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-019 --title', or fix the field with 'boardctl update DF-019 --priority <Pn>', or re-file the row with 'boardctl create --id DF-019 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 55 (task DF-020): guard_result "tier1 5/5 + foreman re-run 5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 55 (task DF-020): title carries "P2" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-020 --title', or fix the field with 'boardctl update DF-020 --priority <Pn>', or re-file the row with 'boardctl create --id DF-020 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 56 (task DF-021): guard_result "tier1 5/5 full mode + foreman suite 11/11" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 56 (task DF-021): title carries "P2" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-021 --title', or fix the field with 'boardctl update DF-021 --priority <Pn>', or re-file the row with 'boardctl create --id DF-021 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 57 (task DF-022): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 57 (task DF-022): title carries "P2" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-022 --title', or fix the field with 'boardctl update DF-022 --priority <Pn>', or re-file the row with 'boardctl create --id DF-022 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 57 (task DF-022): key(s) {deferred_at, deferred_to} outside the declared canon
+[warn] tasks.jsonl line 58 (task DF-023): guard_result "tier1 5/5 PASS (full mode)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 58 (task DF-023): title carries "P2" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-023 --title', or fix the field with 'boardctl update DF-023 --priority <Pn>', or re-file the row with 'boardctl create --id DF-023 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 59 (task DF-024): title carries "P2" but priority is "" — the priority field wins; rewrite the title with 'boardctl update DF-024 --title', or fix the field with 'boardctl update DF-024 --priority <Pn>', or re-file the row with 'boardctl create --id DF-024 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 60 (task INFRA-GH-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 60 (task INFRA-GH-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 61 (task GAP-015): guard_result "tier1 5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 61 (task GAP-015): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 62 (task GAP-016): guard_result "tier1 5/5 full mode (foreman re-run on committed HEAD)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 63 (task DF-025): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 64 (task DF-026): guard_result "tier1 5/5 full mode" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 64 (task DF-026): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 65 (task INT-CI-003): ci_result "FAIL — ci 32588115920 + docker 32588115947 both fail at engine checkout (a4f7155)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 65 (task INT-CI-003): key(s) {note, previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 66 (task CI-ENGINE-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 66 (task CI-ENGINE-001): key(s) {note, previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 67 (task DF-027): guard_result "tier1 5/5 full" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 67 (task DF-027): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 68 (task DF-028): guard_result "tier1 5/5 full" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 68 (task DF-028): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 69 (task GO-MOD-001): guard_result "tier1 5/5 full" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 69 (task GO-MOD-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 70 (task GO-MOD-002): guard_result "tier1 5/5 PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 70 (task GO-MOD-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 71 (task CI-004): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 72 (task GAP-017): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 73 (task GAP-018): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 74 (task DF-MUSTERFLOW-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 75 (task DF-MUSTERFLOW-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 76 (task DF-MUSTERFLOW-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 77 (task DF-MUSTERFLOW-5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 78 (task DOC-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 79 (task DOC-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 80 (task QA-MUSTERFLOW-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 81 (task QA-MUSTERFLOW-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 81 (task QA-MUSTERFLOW-3): key(s) {supersedes} outside the declared canon
+[warn] tasks.jsonl line 82 (task QA-MUSTERFLOW-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 83 (task QA-MUSTERFLOW-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 84 (task QA-MUSTERFLOW-2-R9): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 85 (task QA-MUSTERFLOW-3-R7): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 86 (task QA-MUSTERFLOW-4-R4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 87 (task QA-MUSTERFLOW-1-R9): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 88 (task QA-MUSTERFLOW-2-R10): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 89 (task DF-MUSTERFLOW-1-R4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 90 (task DF-MUSTERFLOW-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 91 (task DF-MUSTERFLOW-3-R4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 92 (task DF-MUSTERFLOW-4-R4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 93 (task DF-MUSTERFLOW-5-R4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 94 (task QA-MUSTERFLOW-3-R8): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 95 (task QA-MUSTERFLOW-1-R11): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 96 (task QA-MUSTERFLOW-2-R12): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 98 (task QA-MUSTERFLOW-1-R12): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 99 (task QA-MUSTERFLOW-2-R13): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 100 (task QA-MUSTERFLOW-3-R9): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 101 (task QA-MUSTERFLOW-4-R5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 102 (task QA-MUSTERFLOW-5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 103 (task DF-MUSTERFLOW-1-R5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 104 (task DF-MUSTERFLOW-2-R3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 105 (task DF-MUSTERFLOW-3-R5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 106 (task DF-MUSTERFLOW-4-R5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 107 (task DF-MUSTERFLOW-5-R5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 108 (task QA-MUSTERFLOW-1-R13): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 109 (task QA-MUSTERFLOW-1-R14): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 110 (task QA-MUSTERFLOW-2-R14): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 111 (task QA-MUSTERFLOW-3-R10): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 118 (task DF-035): key(s) {supersedes} outside the declared canon
+[warn] tasks.jsonl line 120 (task QA-MUSTERFLOW-3-R11): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 121 (task DF-037): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 122 (task CONSENSUS-INT-002): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 123 (task DF-038): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 145 (task DOC-12): title carries "P4" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update DOC-12 --title', or fix the field with 'boardctl update DOC-12 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-12 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 145 (task DOC-12): title carries "P5" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update DOC-12 --title', or fix the field with 'boardctl update DOC-12 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-12 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 157 (task DOC-24): title carries "P2" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update DOC-24 --title', or fix the field with 'boardctl update DOC-24 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-24 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 157 (task DOC-24): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 157 (task DOC-24): key(s) {accept, artifact, reader, severity, surface} outside the declared canon
+[warn] tasks.jsonl line 158 (task DOC-25): title carries "P3" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update DOC-25 --title', or fix the field with 'boardctl update DOC-25 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-25 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 158 (task DOC-25): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 158 (task DOC-25): key(s) {accept, artifact, reader, severity, supersedes, surface} outside the declared canon
+[warn] tasks.jsonl line 159 (task DOC-26): title carries "P3" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update DOC-26 --title', or fix the field with 'boardctl update DOC-26 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-26 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 159 (task DOC-26): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 159 (task DOC-26): key(s) {accept, artifact, reader, severity, supersedes, surface} outside the declared canon
+[warn] tasks.jsonl line 160 (task DOC-27): title carries "P2" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update DOC-27 --title', or fix the field with 'boardctl update DOC-27 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-27 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 160 (task DOC-27): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 160 (task DOC-27): key(s) {accept, artifact, reader, severity, supersedes, surface} outside the declared canon
+[warn] tasks.jsonl line 168 (task DF-044): key(s) {deferred_at, deferred_to} outside the declared canon
+[warn] tasks.jsonl line 170 (task PERF-001): guard_result "tier-2 judge PASS (ephemeral, passed=true, pass_class=judged, merge_recommendation=no_concerns_found, verdict .gitreins/verdicts/verdict.json); go build/vet/test -short clean on all 12 modules" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 170 (task PERF-001): key(s) {deferred_at, deferred_to} outside the declared canon
+[warn] events.jsonl line 497: event id "DF-046" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 498: event id "DF-MUSTERFLOW-1-R5" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 499: event id "DOC-9" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 500: event id "DOC-8" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 501: event id "DOC-24" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 502: event id "DF-022" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 503: event id "DF-044" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 504: event id "PERF-001" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 505: event id "AUDIT" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 624: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 625: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 626: event has no id field (legacy shape tolerated)
+RESULT: OK (178 warning(s))
+### RC=0
+
+=== DONE ===
+### CMD: musterflow connect https://petstore3.swagger.io/api/v3/openapi.json
+✓ Connected: swagger-petstore-openapi-3-0
+  ID: 715e581e0d464caa
+  Version: 1.0.27
+  Endpoints: 19
+  Base URL: https://petstore3.swagger.io/api/v3
+
+Try: musterflow swagger-petstore-openapi-3-0 --help
+### RC=0
+
+### CMD: musterflow list
+Connected APIs (1):
+
+  swagger-petstore-openapi-3-0 (715e581e0d464caa)
+    Spec: https://petstore3.swagger.io/api/v3/openapi.json
+    Base: https://petstore3.swagger.io/api/v3
+    Endpoints: 19
+    Auth: none
+
+### RC=0
+### CMD: musterflow swagger-petstore-openapi-3-0 pet find-pets-by-status --status available
+[90m18:29:24[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+category                     id                name                              photoUrls                                                                         status     tags                                                                              
+{"id":1,"name":"dogs"}       447057110         Bouncy Capybara ffd8              ["https://example.com/photos/pet.png"]                                            available  [{"id":1,"name":"sdk-demo"}]                                                      
+{"id":1,"name":"cats"}       2044216350        Swift Badger 21c1                 ["https://example.com/pets/3b38bbad-5c6f-49c4-bc3c-56286fd6255f.png"]             available  [{"id":8,"name":"friendly"}]                                                      
+{"id":7,"name":"fish"}       458657118         Jolly Meerkat 1bb5                ["https://example.com/pets/5961ddfb-2c17-484d-b31f-dc26ad7a46b5.png"]             available  [{"id":7,"name":"shy"}]                                                           
+{"id":1,"name":"birds"}      314020854         Curious Cactus d592               ["https://example.com/pets/1432a89a-8f11-4ca2-bbc1-75f0c56a7288.png"]             available  [{"id":4,"name":"shy"}]                                                           
+{"id":4,"name":"birds"}      1325803384        Wobbly Puffin 9f8a                ["https://example.com/pets/7eb6e458-fbd7-4e5c-ba0e-988e34aab128.png"]             available  [{"id":9,"name":"trained"}]                                                       
+-                            987654500         PathParamDog                      ["test"]                                                                          available  []                                                                                
+### RC=141
+
+### CMD: musterflow ... -o json | head -5
+[
+  {
+    "category": {
+      "id": 1,
+      "name": "dogs"
+### RC=141
+### CMD (clean rc control): find-pets-by-status -o json >/dev/null
+### RC=0
+### CMD: musterflow start (background pid 1360670)
+WARNING: dashboard auth disabled — set dashboard_token to require a bearer token
+⚡ MusterFlow 0f59cc2
+
+Dashboard:    http://localhost:9876
+API:          http://localhost:9876/api/
+MCP endpoint: http://localhost:9876/mcp
+
+Connected APIs: 1
+
+Press Ctrl+C to stop.
+### CMD: curl -sS http://localhost:9876/api/health
+{"connected_apis":1,"status":"ok"}
+
+### RC=0
+### CMD: curl -X POST http://localhost:9876/mcp -d tools/list (README L106-108)
+{"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"swagger-petstore-openapi-3-0__placeOrder","description":"Place a new order in the store. (API: swagger-petstore-openapi-3-0)","inputSchema":{"properties":{"complete":{"type":"boolean"},"id":{"type":"integer"},"petId":{"type":"integer"},"quantity":{"type":"integer"},"shipDate":{"type":"string"},"status":{"description":"Order Status","type":"string"}},"type":"object"},"annotations":{"muster/openapi-method":"POST","muster/openapi-path":"/store/order"}},{"name":"swagger-petstore-openapi-3-0__logoutUser","description":"Log user out of the system. 
+### RC=0
+### CMD: curl -sS -o /dev/null -w %{http_code} http://localhost:9876/
+200
+### teardown: kill 1360782 1360670; port 9876 free
