@@ -88,3 +88,11 @@
 - **DF-043:** blocker resolved by infra, evidence note added; boardctl refuses terminal status without a gitreins evidence-run-id (TR-251) and this battery is not a gitreins run — status left to the foreman deliberately.
 - **Evidence:** `.coding-hermes/evidence/qa-20261123T151132Z/` (28 persisted rows, EVIDENCE-SHA256=3c7db51cbb42dc1881e821ede22d70d4b3913de2aa0108491b50fbc267d04a54).
 
+## 2026-12-07 — Verdict: PROMISING-BUT-ROUGH (round 9)
+
+- Tick: musterflow-dogfood-2026-12-07-23-00-11
+- Tested product commit 8fa8f4d in scratch: connected an OpenAPI service, performed a generated GET, created and ran a flow yielding 42, initialized MCP, and searched the catalog. The generated GET and flow worked; this run did not fully re-walk all MCP and webhook behaviors.
+- Previously closed DF-044 default write retry, PERF-001 timeout and interrupt, DF-052 auth refusal, API-CATCHALL and FLOWERR-PATHLEAK were checked on the probed paths. An explicit write replay option caused three commits for `--retries 2`; DF-053 asks for review. The guide explicitly specifies N as the read ceiling, so a direct documented write-ceiling contradiction is not established. DF-054 records a non-git archive build whose `--version` flag disappears.
+- Fresh-install bunker leg SKIPPED: the lifecycle guard blocked scanning `bunker-qa.sh` (scan budget exhausted); the command did not run. Bunker-mvp reported online, so no host-offline conclusion is justified. DF-055 records the exact blocker. The older d49da36 install does not cover subsequent product changes.
+- Performance: first connect 1.64s, subsequent fresh-directory connects 0.037/0.037/0.050s; cause of the first result is unknown, and a controlled cold/warm pair for the same operation was not established. No PERF row. Scratch evidence: `.coding-hermes/evidence/2026-12-07-dogfood-r9/`.
+- DuckBrain correction record: `/dogfood/musterflow-dogfood-2026-12-07-23-00-11-correction`, ID 26de558b-c08c-4637-a5f6-fd785b447e5b; it corrects the earlier unsupported shippable, performance-cause, and retry-table claims.

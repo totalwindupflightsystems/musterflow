@@ -1,0 +1,591 @@
+{
+ "arms": [
+  {
+   "arm": "connect_cold",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "connect",
+    "http://127.0.0.1:20081/openapi.json",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 1.636,
+   "interrupted_sigint": false,
+   "stdout": "\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.0.9\n  Endpoints: 6\n  Base URL: http://127.0.0.1:20081\n\nTry: musterflow probe-pets --help\n",
+   "stderr": ""
+  },
+  {
+   "arm": "list_warm",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "list",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.06,
+   "interrupted_sigint": false,
+   "stdout": "Connected APIs (1):\n\n  probe-pets (bf5fd5cd82d5d445)\n    Spec: http://127.0.0.1:20081/openapi.json\n    Base: http://127.0.0.1:20081\n    Endpoints: 6\n    Auth: none\n\n",
+   "stderr": ""
+  },
+  {
+   "arm": "api_call_find_pets",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "pets",
+    "find-pets",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.017,
+   "interrupted_sigint": false,
+   "stdout": "id  name       status     \n1   probe-cat  available  \n2   probe-dog  sold       \n",
+   "stderr": "\u001b[90m18:19:24\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"200 OK\" \u001b[36mstatus_code=\u001b[0m200\n"
+  },
+  {
+   "arm": "post_commitfail_default",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "commitfail",
+    "create-risky-pet",
+    "-b",
+    "{\"name\":\"commitfail-r9\"}",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 1,
+   "duration_s": 0.018,
+   "interrupted_sigint": false,
+   "stdout": "error  commit-then-fail  \n",
+   "stderr": "Error: HTTP error: 503 Service Unavailable\n"
+  },
+  {
+   "arm": "post_commitfail_retries2",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "commitfail",
+    "create-risky-pet",
+    "-b",
+    "{\"name\":\"commitfail-replay-r9\"}",
+    "--retries",
+    "2",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 1,
+   "duration_s": 0.386,
+   "interrupted_sigint": false,
+   "stdout": "error  commit-then-fail  \n",
+   "stderr": "retry: HTTP 503 from POST http://127.0.0.1:20081/commitfail \u2014 attempt 1 of 3, retrying\nretry: HTTP 503 from POST http://127.0.0.1:20081/commitfail \u2014 attempt 2 of 3, retrying\nretry: HTTP 503 from POST http://127.0.0.1:20081/commitfail \u2014 attempt 3 of 3, no attempts left\nError: HTTP error: 503 Service Unavailable\n"
+  },
+  {
+   "arm": "get_flaky_default",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "flaky",
+    "flaky-get",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.481,
+   "interrupted_sigint": false,
+   "stdout": "id  name             status     \n1   flaky-recovered  available  \n",
+   "stderr": "retry: HTTP 503 from GET http://127.0.0.1:20081/flaky \u2014 attempt 1 of 3, retrying\nretry: HTTP 503 from GET http://127.0.0.1:20081/flaky \u2014 attempt 2 of 3, retrying\n\u001b[90m18:19:25\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"200 OK\" \u001b[36mstatus_code=\u001b[0m200\n"
+  },
+  {
+   "arm": "get_flaky_retries0",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "flaky",
+    "flaky-get",
+    "--retries",
+    "0",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 1,
+   "duration_s": 0.033,
+   "interrupted_sigint": false,
+   "stdout": "error  flaky failure  \n",
+   "stderr": "Error: HTTP error: 503 Service Unavailable\n"
+  },
+  {
+   "arm": "blackhole_no_timeout_sigint",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "blackhole",
+    "slow-get",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 1,
+   "duration_s": 3.004,
+   "interrupted_sigint": true,
+   "stdout": "",
+   "stderr": "musterflow: canceled: interrupted by SIGINT before the upstream answered\n"
+  },
+  {
+   "arm": "config_set_timeout",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "config",
+    "set",
+    "timeout",
+    "5",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.449,
+   "interrupted_sigint": false,
+   "stdout": "\u2713 Set timeout = 5\n",
+   "stderr": "Warning: config at /home/kara/.hermes/cache/scratch/mf-dog-r9/data/config.yaml was readable by group/others (0664) \u2014 rewriting with 0600\n"
+  },
+  {
+   "arm": "blackhole_timeout5",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "blackhole",
+    "slow-get",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 1,
+   "duration_s": 5.025,
+   "interrupted_sigint": false,
+   "stdout": "",
+   "stderr": "canceled: no upstream answer within the configured 5-second timeout \u2014 'musterflow probe-pets blackhole slow-get' aborted. Raise it with 'musterflow config set timeout <seconds>' or check the API's base URL\n"
+  },
+  {
+   "arm": "blackhole_env_timeout3",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "blackhole",
+    "slow-get",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 1,
+   "duration_s": 5.102,
+   "interrupted_sigint": false,
+   "stdout": "",
+   "stderr": "canceled: no upstream answer within the configured 5-second timeout \u2014 'musterflow probe-pets blackhole slow-get' aborted. Raise it with 'musterflow config set timeout <seconds>' or check the API's base URL\n"
+  },
+  {
+   "arm": "list_tokened_dash_no_token",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "list",
+    "--dashboard-addr",
+    "127.0.0.1:20991",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.03,
+   "interrupted_sigint": false,
+   "stdout": "Connected APIs (1):\n\n  probe-pets (bf5fd5cd82d5d445)\n    Spec: http://127.0.0.1:20081/openapi.json\n    Base: http://127.0.0.1:20081\n    Endpoints: 6\n    Auth: none\n\n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n"
+  },
+  {
+   "arm": "list_tokened_dash_with_token",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "list",
+    "--dashboard-addr",
+    "127.0.0.1:20991",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.024,
+   "interrupted_sigint": false,
+   "stdout": "Connected APIs (1):\n\n  probe-pets (bf5fd5cd82d5d445)\n    Spec: http://127.0.0.1:20081/openapi.json\n    Base: http://127.0.0.1:20081\n    Endpoints: 6\n    Auth: none\n\n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n"
+  },
+  {
+   "arm": "api_subcmd_no_token",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "pets",
+    "find-pets",
+    "--dashboard-addr",
+    "127.0.0.1:20991",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.025,
+   "interrupted_sigint": false,
+   "stdout": "id  name                  status     \n1   probe-cat             available  \n2   probe-dog             sold       \n3   commitfail-r9         available  \n4   commitfail-replay-r9  available  \n5   commitfail-replay-r9  available  \n6   commitfail-replay-r9  available  \n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n\u001b[90m18:19:39\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"200 OK\" \u001b[36mstatus_code=\u001b[0m200\n"
+  },
+  {
+   "arm": "api_subcmd_with_token",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "probe-pets",
+    "pets",
+    "find-pets",
+    "--dashboard-addr",
+    "127.0.0.1:20991",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.026,
+   "interrupted_sigint": false,
+   "stdout": "id  name                  status     \n1   probe-cat             available  \n2   probe-dog             sold       \n3   commitfail-r9         available  \n4   commitfail-replay-r9  available  \n5   commitfail-replay-r9  available  \n6   commitfail-replay-r9  available  \n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n\u001b[90m18:19:39\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"200 OK\" \u001b[36mstatus_code=\u001b[0m200\n"
+  },
+  {
+   "arm": "flow_create",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "flow",
+    "create",
+    "--name",
+    "r9flow",
+    "--source",
+    "print(6 * 7)",
+    "--description",
+    "round9 regression",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.028,
+   "interrupted_sigint": false,
+   "stdout": "\u2713 Created flow \"r9flow\"\n  Edit: /home/kara/.hermes/cache/scratch/mf-dog-r9/data/flows/r9flow.star\n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n"
+  },
+  {
+   "arm": "flow_run",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "flow",
+    "run",
+    "r9flow",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.025,
+   "interrupted_sigint": false,
+   "stdout": "42\n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n"
+  },
+  {
+   "arm": "catalog_search_github",
+   "cmd": [
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+    "catalog",
+    "search",
+    "github",
+    "--data-dir",
+    "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+   ],
+   "rc": 0,
+   "duration_s": 0.215,
+   "interrupted_sigint": false,
+   "stdout": "Catalog search results (1):\n\n  ID                   NAME                 TYPE   DESCRIPTION                                                  DOWNLOADS\n  github               GitHub               openapi GitHub REST API \u2014 issues, PRs, repos, users, actions, and    0\n",
+   "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\n"
+  }
+ ],
+ "env": {
+  "bin": "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+  "home": "/home/kara/.hermes/cache/scratch/mf-dog-r9/home",
+  "data_dir": "/home/kara/.hermes/cache/scratch/mf-dog-r9/data",
+  "dash": "http://127.0.0.1:20991",
+  "probe": "http://127.0.0.1:20081"
+ },
+ "probe_up": true,
+ "df044_default_post": {
+  "state": "{\"pets\": 3, \"next_id\": 4}",
+  "attempts": "{\"flaky\": 0, \"commitfail\": 1, \"blackhole\": 0}",
+  "http": 200
+ },
+ "df044_retries2_post": {
+  "state": "{\"pets\": 6, \"next_id\": 7}",
+  "attempts": "{\"flaky\": 0, \"commitfail\": 4, \"blackhole\": 0}",
+  "http": 200
+ },
+ "df044_flaky_default": {
+  "attempts": "{\"flaky\": 3, \"commitfail\": 4, \"blackhole\": 0}"
+ },
+ "df044_flaky_retries0": {
+  "attempts": "{\"flaky\": 1, \"commitfail\": 4, \"blackhole\": 0}"
+ },
+ "config_after_timeout_set": "port: 20991\ndata_dir: /home/kara/.hermes/cache/scratch/mf-dog-r9/data\ndefault_format: table\nauto_completion: true\ndashboard_token: REDACTED-SCRATCH-TOKEN\ntimeout: 5\n",
+ "dashboard_up": true,
+ "dashboard_health": "{\"connected_apis\":1,\"status\":\"ok\"}\n",
+ "api_catchall_tokened": {
+  "status": 404,
+  "body": "{\"error\":\"not found\"}\n",
+  "is_html": false
+ },
+ "api_catchall_untokened": {
+  "status": 404,
+  "body": "{\"error\":\"not found\"}\n"
+ },
+ "flowerr_pathleak": {
+  "status": 404,
+  "body": "{\"error\":\"flow \\\"nope\\\" not found\"}\n",
+  "has_path": false
+ },
+ "flows_list": {
+  "status": 200,
+  "body": "{\"flows\":[]}\n"
+ },
+ "mcp_initialize": {
+  "status": 200,
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"musterflow-mcp\",\"version\":\"8fa8f4d\"}}}\n"
+ },
+ "rearms": {
+  "arms": [
+   {
+    "arm": "df052_notoken_list",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "list",
+     "--dashboard-addr",
+     "127.0.0.1:20991",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_notoken"
+    ],
+    "rc": 0,
+    "duration_s": 0.033,
+    "stdout": "No APIs connected.\nRun 'musterflow connect <url>' to add one.\n",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_notoken given, so dashboard routing at http://127.0.0.1:20991 is disabled; the running dashboard keeps its own registry\n"
+   },
+   {
+    "arm": "df052_notoken_list_envtoken",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "list",
+     "--dashboard-addr",
+     "127.0.0.1:20991",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_notoken"
+    ],
+    "rc": 0,
+    "duration_s": 0.019,
+    "stdout": "No APIs connected.\nRun 'musterflow connect <url>' to add one.\n",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_notoken given, so dashboard routing at http://127.0.0.1:20991 is disabled; the running dashboard keeps its own registry\n"
+   },
+   {
+    "arm": "df052_notoken_generated",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "probe-pets",
+     "pets",
+     "find-pets",
+     "--dashboard-addr",
+     "127.0.0.1:20991",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_notoken"
+    ],
+    "rc": 1,
+    "duration_s": 0.019,
+    "stdout": "",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_notoken given, so dashboard routing at http://127.0.0.1:20991 is disabled; the running dashboard keeps its own registry\nError: unknown command \"probe-pets\" for \"musterflow\"\n"
+   },
+   {
+    "arm": "flaky_retries2_read",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "probe-pets",
+     "flaky",
+     "flaky-get",
+     "--retries",
+     "2",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_notimeout"
+    ],
+    "rc": 1,
+    "duration_s": 0.1,
+    "stdout": "error  flaky failure  \n",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_notimeout given, so dashboard routing at http://127.0.0.1:20991 is disabled; the running dashboard keeps its own registry\nretry: HTTP 503 from GET http://127.0.0.1:20081/flaky \u2014 attempt 1 of 2, retrying\nretry: HTTP 503 from GET http://127.0.0.1:20081/flaky \u2014 attempt 2 of 2, no attempts left\nError: HTTP error: 503 Service Unavailable\n"
+   },
+   {
+    "arm": "timeout_ctrl_cfg5",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "probe-pets",
+     "blackhole",
+     "slow-get",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+    ],
+    "rc": 1,
+    "duration_s": 5.033,
+    "stdout": "",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\ncanceled: no upstream answer within the configured 5-second timeout \u2014 'musterflow probe-pets blackhole slow-get' aborted. Raise it with 'musterflow config set timeout <seconds>' or check the API's base URL\n"
+   },
+   {
+    "arm": "timeout_env3_cfg5",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "probe-pets",
+     "blackhole",
+     "slow-get",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data"
+    ],
+    "rc": 1,
+    "duration_s": 5.035,
+    "stdout": "",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data is served by the running dashboard at http://127.0.0.1:20991; routing this command through it\ncanceled: no upstream answer within the configured 5-second timeout \u2014 'musterflow probe-pets blackhole slow-get' aborted. Raise it with 'musterflow config set timeout <seconds>' or check the API's base URL\n"
+   },
+   {
+    "arm": "timeout_env3_nokey",
+    "cmd": [
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+     "probe-pets",
+     "blackhole",
+     "slow-get",
+     "--data-dir",
+     "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_notimeout"
+    ],
+    "rc": 1,
+    "duration_s": 9.214,
+    "stdout": "",
+    "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_notimeout given, so dashboard routing at http://127.0.0.1:20991 is disabled; the running dashboard keeps its own registry\nError: execute request: TIMEOUT: http: request timed out: request failed after 3 attempts: Get \"http://127.0.0.1:20081/blackhole\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)\n"
+   }
+  ],
+  "env": {
+   "bin": "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+   "dash": "http://127.0.0.1:20991"
+  },
+  "dashboard_health": "{\"connected_apis\":1,\"status\":\"ok\"}\n",
+  "flaky_retries2_read_attempts": "{\"flaky\": 2, \"commitfail\": 0, \"blackhole\": 0}",
+  "attempts_after_timeout_ctrl": "{\"flaky\": 2, \"commitfail\": 0, \"blackhole\": 1}",
+  "attempts_after_timeout_env3": "{\"flaky\": 2, \"commitfail\": 0, \"blackhole\": 3}",
+  "attempts_after_timeout_env3_nokey": "{\"flaky\": 2, \"commitfail\": 0, \"blackhole\": 6}",
+  "df052_final": {
+   "arms": [
+    {
+     "arm": "seed_connect",
+     "cmd": [
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+      "connect",
+      "http://127.0.0.1:20081/openapi.json",
+      "--data-dir",
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken"
+     ],
+     "rc": 1,
+     "duration_s": 0.041,
+     "stdout": "",
+     "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken is served by the running dashboard at http://127.0.0.1:20992; routing this command through it\nError: dashboard authentication failed (HTTP 401): the CLI must present the dashboard token \u2014 export MUSTERFLOW_DASHBOARD_TOKEN or set dashboard_token in the config, then retry (dashboard said: unauthorized)\n"
+    },
+    {
+     "arm": "df052_fail_list",
+     "cmd": [
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+      "list",
+      "--dashboard-addr",
+      "127.0.0.1:20992",
+      "--data-dir",
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken"
+     ],
+     "rc": 1,
+     "duration_s": 0.039,
+     "stdout": "",
+     "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken is served by the running dashboard at http://127.0.0.1:20992; routing this command through it\nError: dashboard authentication failed (HTTP 401): the CLI must present the dashboard token \u2014 export MUSTERFLOW_DASHBOARD_TOKEN or set dashboard_token in the config, then retry\n"
+    },
+    {
+     "arm": "df052_fail_generated",
+     "cmd": [
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+      "probe-pets",
+      "pets",
+      "find-pets",
+      "--dashboard-addr",
+      "127.0.0.1:20992",
+      "--data-dir",
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken"
+     ],
+     "rc": 1,
+     "duration_s": 0.025,
+     "stdout": "",
+     "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken is served by the running dashboard at http://127.0.0.1:20992; routing this command through it\nError: dashboard authentication failed (HTTP 401): the CLI must present the dashboard token \u2014 export MUSTERFLOW_DASHBOARD_TOKEN or set dashboard_token in the config, then retry\n"
+    },
+    {
+     "arm": "df052_ok_list_envtoken",
+     "cmd": [
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/gitbuild/bin/musterflow",
+      "list",
+      "--dashboard-addr",
+      "127.0.0.1:20992",
+      "--data-dir",
+      "/home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken"
+     ],
+     "rc": 0,
+     "duration_s": 0.028,
+     "stdout": "No APIs connected.\nRun 'musterflow connect <url>' to add one.\n",
+     "stderr": "note: --data-dir /home/kara/.hermes/cache/scratch/mf-dog-r9/data_envtoken is served by the running dashboard at http://127.0.0.1:20992; routing this command through it\n"
+    }
+   ],
+   "dashboard_health": "{\"connected_apis\":0,\"status\":\"ok\"}\n",
+   "dash_no_token_untok": {
+    "status": 401,
+    "body": "{\"error\":\"unauthorized\"}\n"
+   }
+  }
+ },
+ "perf_connect": {
+  "cold_connect": [
+   {
+    "rc": 0,
+    "s": 0.037,
+    "stdout_head": "\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.",
+    "stderr_head": ""
+   },
+   {
+    "rc": 0,
+    "s": 0.037,
+    "stdout_head": "\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.",
+    "stderr_head": ""
+   },
+   {
+    "rc": 0,
+    "s": 0.05,
+    "stdout_head": "\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.",
+    "stderr_head": ""
+   }
+  ],
+  "warm_call": [
+   {
+    "rc": 0,
+    "s": 0.018,
+    "stdout_head": "id  name       status     \n1   probe-cat  available  \n2   pr",
+    "stderr_head": "\u001b[90m18:24:45\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0"
+   },
+   {
+    "rc": 0,
+    "s": 0.02,
+    "stdout_head": "id  name       status     \n1   probe-cat  available  \n2   pr",
+    "stderr_head": "\u001b[90m18:24:45\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0"
+   },
+   {
+    "rc": 0,
+    "s": 0.019,
+    "stdout_head": "id  name       status     \n1   probe-cat  available  \n2   pr",
+    "stderr_head": "\u001b[90m18:24:45\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0"
+   }
+  ],
+  "method": "time.monotonic around subprocess, rc captured"
+ }
+}
