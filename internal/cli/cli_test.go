@@ -1882,6 +1882,11 @@ func TestStartCallbackServer_MissingCode(t *testing.T) {
 
 	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback", port))
 	if err != nil {
+		// CI run 47590565487 saw an EOF even after the readiness probe.
+		time.Sleep(100 * time.Millisecond)
+		resp, err = http.Get(fmt.Sprintf("http://localhost:%d/callback", port))
+	}
+	if err != nil {
 		t.Fatalf("failed to reach callback server: %v", err)
 	}
 	_ = resp.Body.Close()
