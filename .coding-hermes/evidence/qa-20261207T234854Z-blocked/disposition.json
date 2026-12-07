@@ -1,0 +1,43 @@
+{
+  "tick": "musterflow-qa-2026-12-07-23-48-54",
+  "project": "musterflow",
+  "target": "/home/kara/musterflow",
+  "canonical_remote": "git@github.com:totalwindupflightsystems/musterflow.git",
+  "canonical_branch": "master",
+  "intended_sha": "17f32d7e0f346a0d6091593869594fa169e695f2",
+  "intended_tree": "9960194783d8a2c4ec9fa81c69b625fadda55610",
+  "tested_sha": null,
+  "battery": "not-run",
+  "verdict": "FAILED",
+  "blocked_phase": "bunker-qa.sh resolve preflight",
+  "blocker_class": "harness lifecycle scan-budget guard",
+  "launch_executed": false,
+  "agent": null,
+  "server": "bunker-las-03",
+  "server_census": "No agents found before and after the refused preflight",
+  "product_cells": [],
+  "unverified_cells": [
+    "fresh-install",
+    "lint",
+    "tests",
+    "docker_build",
+    "compose_config",
+    "ui-probe",
+    "upgrade",
+    "ci-pass",
+    "docker-deploy",
+    "chaos-shutdown",
+    "chaos-resource",
+    "chaos-corruption",
+    "chaos-disconnect",
+    "chaos-errorpath"
+  ],
+  "existing_owner_row": "DF-055",
+  "new_product_rows": [],
+  "prior_carried_battery": {
+    "tick": "musterflow-qa-2026-11-26-18-22-35",
+    "tested_sha": "2f99a8e1c9388cb56271839c829504194fce15f1",
+    "product_diff_to_intended_tree": [],
+    "note": "Product-source diff is empty, but this tick did not independently execute a clean-machine battery. Prior coverage is not upgraded or re-reported as this fire's reproduction."
+  }
+}

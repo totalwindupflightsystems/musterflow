@@ -1,0 +1,7 @@
+Command: bash /home/kara/.hermes/scripts/bunker-qa.sh resolve /home/kara/musterflow
+Exit code: 1
+Observed: 2026-12-07T23:54:27Z
+
+Blocked: the lifecycle guard could not scan this command or referenced script: the scan budget was exhausted (remote reads at depth 1). Nothing in the command is known to contain a gateway lifecycle command, but a script the command executes must be scannable (a regular text file under 1 MiB) before it can run inside the gateway process.
+
+Disposition: pre-execution refusal. The resolve phase did not execute; launch, battery, evidence harvest, collect and teardown did not run. No retry through an alternate execution surface was attempted.

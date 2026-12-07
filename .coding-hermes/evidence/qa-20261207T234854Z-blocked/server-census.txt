@@ -1,0 +1,5 @@
+Command: bunker list --status all
+Observed: 2026-12-07T23:54:27Z
+
+bunker: reading server "bunker-las-03"
+No agents found.
