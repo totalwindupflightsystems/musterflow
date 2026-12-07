@@ -1,0 +1,299 @@
+=== audited tip ===
+$ git -C /home/kara/musterflow rev-parse HEAD
+0f59cc28134c63f1c1a29b50c02baefc71395899
+rc=0
+
+=== published tip ===
+$ git -C /home/kara/musterflow rev-parse origin/master
+0f59cc28134c63f1c1a29b50c02baefc71395899
+rc=0
+
+=== binary version ===
+$ /home/kara/.hermes/cache/scratch/mf-docs-20261207/musterflow --version
+musterflow version 0.1.0
+rc=0
+
+=== F1a README Commands table verb rows ===
+$ grep -nE ^\| `musterflow README.md
+214:| `musterflow connect <url>` | Connect an API from its OpenAPI spec URL |
+215:| `musterflow list` | List all connected APIs |
+216:| `musterflow disconnect <id>` | Remove a connected API |
+217:| `musterflow refresh <id|name>` | Re-fetch and update an API's spec |
+218:| `musterflow start` | Start the dashboard and MCP server |
+219:| `musterflow catalog search <q>` | Search the community API catalog (experimental — backend not yet available) |
+220:| `musterflow catalog push <id|name>` | Push an API connection to the catalog |
+221:| `musterflow catalog pull <id>` | Install an API from the catalog |
+222:| `musterflow flow create <name>` | Create a Starlark workflow |
+223:| `musterflow flow list` | List all workflows |
+224:| `musterflow flow run <name>` | Execute a workflow |
+225:| `musterflow auth add <id>` | Add credentials for an API |
+226:| `musterflow auth list` | List configured auth (keys masked) |
+227:| `musterflow auth remove <id>` | Remove credentials |
+228:| `musterflow auth get <id>` | Retrieve a credential |
+229:| `musterflow auth login <id>` | Start OAuth2 browser flow (requires `--client-id`, `--client-secret`, `--auth-url`, `--token-url`) |
+230:| `musterflow config show` | Print active configuration |
+231:| `musterflow config set <k> <v>` | Update a config value |
+232:| `musterflow export` | Export API registry as JSONL |
+233:| `musterflow import <file>` | Import API registry from JSONL |
+234:| `musterflow completion bash\|zsh\|fish` | Install shell completions |
+rc=0
+
+=== F1b catalog list absent from README ===
+$ grep -rn catalog list README.md specs/cli.md
+(no output)
+rc=1
+
+=== F1c mcp absent from README Commands table (table range) ===
+$ sed -n 212,235p README.md
+| Command | Description |
+|---------|-------------|
+| `musterflow connect <url>` | Connect an API from its OpenAPI spec URL |
+| `musterflow list` | List all connected APIs |
+| `musterflow disconnect <id>` | Remove a connected API |
+| `musterflow refresh <id|name>` | Re-fetch and update an API's spec |
+| `musterflow start` | Start the dashboard and MCP server |
+| `musterflow catalog search <q>` | Search the community API catalog (experimental — backend not yet available) |
+| `musterflow catalog push <id|name>` | Push an API connection to the catalog |
+| `musterflow catalog pull <id>` | Install an API from the catalog |
+| `musterflow flow create <name>` | Create a Starlark workflow |
+| `musterflow flow list` | List all workflows |
+| `musterflow flow run <name>` | Execute a workflow |
+| `musterflow auth add <id>` | Add credentials for an API |
+| `musterflow auth list` | List configured auth (keys masked) |
+| `musterflow auth remove <id>` | Remove credentials |
+| `musterflow auth get <id>` | Retrieve a credential |
+| `musterflow auth login <id>` | Start OAuth2 browser flow (requires `--client-id`, `--client-secret`, `--auth-url`, `--token-url`) |
+| `musterflow config show` | Print active configuration |
+| `musterflow config set <k> <v>` | Update a config value |
+| `musterflow export` | Export API registry as JSONL |
+| `musterflow import <file>` | Import API registry from JSONL |
+| `musterflow completion bash\|zsh\|fish` | Install shell completions |
+rc=0
+
+=== F1d runtime: catalog list exists ===
+$ /home/kara/.hermes/cache/scratch/mf-docs-20261207/musterflow catalog list --help
+List every catalog entry. When the community index cannot be served the
+binary's bundled seed entries are listed instead, with a notice saying so.
+
+Usage:
+  musterflow catalog list [flags]
+
+Flags:
+  -h, --help[=true|false]   help for list
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+rc=0
+
+=== F1e runtime: mcp verb exists ===
+$ /home/kara/.hermes/cache/scratch/mf-docs-20261207/musterflow mcp --help
+MCP endpoint information
+
+Usage:
+  musterflow mcp [flags]
+
+Flags:
+  -h, --help[=true|false]   help for mcp
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+rc=0
+
+=== F2a README stale experimental claim ===
+$ grep -n experimental README.md
+219:| `musterflow catalog search <q>` | Search the community API catalog (experimental — backend not yet available) |
+rc=0
+
+=== F2b README live-catalog claim ===
+$ grep -n live public GitHub repo README.md
+121:The community catalog is a live public GitHub repo (`totalwindupflightsystems/musterflow-catalog`, served as `entries.json`). Catalog commands (`search`, `push`, `pull`) fetch from it; if an override (`MUSTERFLOW_CATALOG_REPO_URL`) is set but unreachable, MusterFlow falls back to its bundled seed entries.
+rc=0
+
+=== F2c catalog client code ===
+$ grep -n entries.json internal/catalog/client.go
+18:// The community catalog repo serves its full entry list as entries.json. It
+25:	catalogEntriesFile = "entries.json"
+36:// itself is absent: neither candidate index filename (entries.json) answers,
+39:// not available (HTTP 404): catalog repo … has no entries.json or index.json —
+110:// It requests entries.json — the file the community repo actually serves — and
+rc=0
+
+=== F3a dead anchor link ===
+$ grep -n webhook-flag-is-cosmetic docs/workflows.md
+38:advertised as a webhook (see [Webhook flag is cosmetic](#webhook-flag-is-cosmetic) below). Writing
+rc=0
+
+=== F3b headings census (no such heading) ===
+$ grep -nE ^#{1,4}  docs/workflows.md
+1:# Workflow Authoring Guide
+18:## Where flows live
+45:## Create, list, run
+48:# Write the source to a file first, then create the flow from it
+59:# List
+62:# Run
+109:## HTTP entry points
+111:### Webhook: `POST /hooks/<name>`
+117:# with a JSON body
+121:# -> {"result":"event: push\nrepo: musterflow"}
+123:# with no body
+125:# -> {"result":"no trigger payload; nothing to do"}
+127:# a body that is not a JSON object is not an error: trigger is None
+129:# -> {"result":"no trigger payload; nothing to do"}
+131:# unknown flow
+133:# -> {"error":"read flow nope: open .../flows/nope.star: no such file or directory"} http=404
+139:### Dashboard API: `POST /api/flows/<name>/run`
+147:# -> {"result":"event: deploy\nrepo: r1"}
+150:# -> {"result":"no trigger payload; nothing to do"}
+160:## Execution model
+212:## Builtin reference
+236:### Response dict
+254:### `sleep(seconds)`
+271:### `json`
+298:## Worked examples
+313:### a) HTTP + JSON decode
+345:### b) Trigger payload from a webhook
+382:### c) Error handling
+445:## Rules and gotchas
+rc=0
+
+=== F3c target text is a bullet ===
+$ sed -n 462,466p docs/workflows.md
+- **On failure the partial output is lost.** `flow run` prints only `Error: ...` and exits 1; the
+  dashboard/webhook endpoints return `{"error": ...}` with HTTP 404.
+- **Webhook flag is cosmetic.** `--webhook` only makes `flow list` and the API advertise
+  `webhook_url`; `POST /hooks/<name>` runs **any** existing flow, flagged or not. Conversely a flow
+  with no sidecar still runs, it just does not advertise the URL.
+rc=0
+
+=== F4a operations.md inbound census (reader corpus) ===
+$ grep -rn operations.md README.md AGENTS.md CONTRIBUTING.md SKILL.md CHANGELOG.md docs/integration-guide.md docs/workflows.md specs/cli.md specs/dashboard.md flows/README.md
+(no output)
+rc=1
+
+=== F4b control: integration-guide inbound from README ===
+$ grep -c integration-guide.md README.md
+3
+rc=0
+
+=== F5a CHANGELOG port claim ===
+$ grep -n 19876 CHANGELOG.md
+9:- HTTP dashboard with API management UI (:19876)
+rc=0
+
+=== F5b real dashboard default port ===
+$ grep -n 9876 internal/config/config.go
+84:		Port:           9876,
+rc=0
+
+=== F5c 19876 is the OAuth redirect port ===
+$ grep -n 19876 internal/cli/root.go
+921:				oauthRedirectPort = 19876
+997:	cmd.PersistentFlags().IntVar(&oauthRedirectPort, "redirect-port", 19876, "Local callback server port")
+rc=0
+
+=== F5d CHANGELOG phase-2-pending claims ===
+$ grep -n Phase 2 implementation pending CHANGELOG.md
+11:- Starlark workflow engine (DSL spec, Phase 2 implementation pending)
+12:- WASM transform support (Phase 2 implementation pending)
+rc=0
+
+=== F5e Starlark engine shipped (docs) ===
+$ grep -c builtin docs/workflows.md
+6
+rc=0
+
+=== F6a spec count claim ===
+$ grep -n exactly 13 route patterns specs/dashboard.md
+67:Registers exactly 13 route patterns on `s.mux` (`internal/dashboard/server.go:101-127`), in
+rc=0
+
+=== F6b source registrations ===
+$ grep -n HandleFunc( internal/dashboard/server.go
+115:	s.mux.HandleFunc("/api/health", s.handleHealth)
+116:	s.mux.HandleFunc("/api/apis", s.requireAuth(s.handleAPIs))
+117:	s.mux.HandleFunc("/api/apis/", s.requireAuth(s.handleAPIByID))
+118:	s.mux.HandleFunc("/api/flows", s.requireAuth(s.handleFlows))
+119:	s.mux.HandleFunc("/api/flows/", s.requireAuth(s.handleFlowRun))
+120:	s.mux.HandleFunc("/api/catalog/search", s.requireAuth(s.handleCatalogSearch))
+121:	s.mux.HandleFunc("/api/mcp/info", s.requireAuth(s.handleMCPInfo))
+122:	s.mux.HandleFunc("/api/export", s.requireAuth(s.handleExport))
+123:	s.mux.HandleFunc("/api/import", s.requireAuth(s.handleImport))
+124:	s.mux.HandleFunc("/mcp", s.requireAuth(s.handleMCP))
+125:	s.mux.HandleFunc("/hooks/", s.requireAuth(s.handleWebhook))
+126:	s.mux.HandleFunc("/metrics", s.metrics.HandleMetrics)
+133:	s.mux.HandleFunc("/api", s.handleAPINotFound)
+134:	s.mux.HandleFunc("/api/", s.handleAPINotFound)
+135:	s.mux.HandleFunc("/", serveIndex)
+rc=0
+
+=== F6c registerRoutes bounds ===
+$ grep -nF func (s *Server) registerRoutes internal/dashboard/server.go
+103:func (s *Server) registerRoutes() {
+rc=0
+
+=== R-DOC-18 PKCE claim fixed ===
+$ grep -n PKCE README.md
+147:Supports: API key, Bearer token, OAuth2 (authorization code, no PKCE), and mTLS.
+rc=0
+
+=== R-DOC-19 scoring formula README ===
+$ sed -n 192,192p README.md
+Automatic tier assignment. A catalog entry scores 0-10 from: official domain (+5), structured OpenAPI spec — `type: openapi` (+2), description longer than 20 characters (+1), non-empty version (+1), more than 100 downloads (+1). Tiers: score ≥ 7 → `official`, ≥ 3 → `community-inferred`, otherwise `untested`.
+rc=0
+
+=== R-DOC-19b structured-spec arm in code ===
+$ sed -n 176,185p internal/catalog/scoring.go
+func hasStructuredSpec(entry CatalogEntry) bool {
+	switch entry.Type {
+	case "openapi":
+		return true
+	case "api":
+		return strings.TrimSpace(entry.SpecURL) != ""
+	default:
+		return false
+	}
+}
+rc=0
+
+=== R-DOC-14/11 auth: config key documented ===
+$ grep -n auth: docs/integration-guide.md
+138:The command prints the auth URL, opens the browser (printing the URL for manual use if it cannot launch one), waits for the callback on the redirect port, exchanges the code, and stores the credential as `type=oauth2` in the config `auth:` map keyed by the API id (see [Ports & Configuration](#ports--configuration)). The raw token is additionally cached at `~/.musterflow/tokens/<client-id>.yaml` (mode `0600`; the cache is always written under the default `~/.musterflow`, even when `--data-dir` points elsewhere).
+826:There is no separate credentials file: per-API credentials live in `config.yaml` under a top-level `auth:` map, keyed by API id:
+829:auth:
+835:Because that file carries plaintext keys and tokens, it is written with mode `0600`. The `auth:` map is file-only — `config set` rejects it (`unknown config key: auth (valid: port, default_format, auto_completion, data_dir)`), so entries are managed with `auth add`, `auth login` and `auth remove`.
+rc=0
+
+=== R-DOC-1/26 export+import documented ===
+$ grep -n /api/export docs/integration-guide.md specs/dashboard.md
+docs/integration-guide.md:221:GET  /api/export                    → 200  whole connection registry streamed as JSONL (application/x-ndjson)
+docs/integration-guide.md:270:Export and import are a matched pair. `GET /api/export` streams one JSON object per line (`application/x-ndjson`), and `POST /api/import` consumes exactly that stream: the request body is JSONL, each parsed connection is inserted, and an entry whose `id` already exists is replaced — the response reports how many rows were imported as `{"imported":N}`. That is how connections move between hosts (backup, transfer to another machine) without opening DuckDB directly. Any other method answers 405, and an empty body is rejected with 400 `{"error":"missing request body"}`.
+specs/dashboard.md:85:| 8 | `/api/export` | `s.handleExport` | GET | Stream the whole connection registry as JSONL (`application/x-ndjson`) for backup/transfer |
+specs/dashboard.md:92:`/api/export` and `/api/import` are a matched pair: export emits the registry one JSON
+specs/dashboard.md:325:        R8["GET /api/export → registry streamed as JSONL"]
+rc=0
+
+=== R-DOC-25 read-only claim gone ===
+$ grep -rn Read-only README.md docs/integration-guide.md docs/operations.md docs/workflows.md
+(no output)
+rc=1
+
+=== GATE Makefile targets ===
+$ grep -nE ^[a-z]+: Makefile
+9:build:
+12:test:
+15:vet:
+18:fmt:
+rc=0
+
+=== DOCTRINE presence ===
+$ ls docs/traceability-doctrine.md
+ls: cannot access 'docs/traceability-doctrine.md': No such file or directory
+rc=2
