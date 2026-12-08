@@ -1,0 +1,75 @@
+{
+ "cli_flow_create_hello": {
+  "rc": 0,
+  "out": "\u2713 Created flow \"hello\"\n  Edit: /home/kara/.hermes/cache/scratch/mf-df-20261208/home/dd1/flows/hello.star\n",
+  "err": ""
+ },
+ "cli_flow_create_badflow": {
+  "rc": 0,
+  "out": "\u2713 Created flow \"badflow\"\n  Edit: /home/kara/.hermes/cache/scratch/mf-df-20261208/home/dd1/flows/badflow.star\n",
+  "err": ""
+ },
+ "dashboard_boot_s": 0.142,
+ "dashboard_listening": true,
+ "get_flows": {
+  "status": 200,
+  "body": "{\"flows\":[{\"name\":\"badflow\",\"source\":\"if trigger != None:\\n    print(trigger)\",\"webhook\":false},{\"name\":\"hello\",\"source\":\"print(6*7)\",\"webhook\":false}]}\n",
+  "wall_s": 0.0102
+ },
+ "post_flows_create": {
+  "status": 201,
+  "body": "{\"description\":\"made via REST\",\"flows_dir\":\"/home/kara/.hermes/cache/scratch/mf-df-20261208/home/dd1/flows\",\"name\":\"restflow\",\"source\":\"print(41+1)\",\"webhook\":false,\"webhook_url\":\"\"}\n",
+  "wall_s": 0.0008
+ },
+ "get_flows_after": {
+  "status": 200,
+  "body": "{\"flows\":[{\"name\":\"badflow\",\"source\":\"if trigger != None:\\n    print(trigger)\",\"webhook\":false},{\"name\":\"hello\",\"source\":\"print(6*7)\",\"webhook\":false},{\"name\":\"restflow\",\"description\":\"made via REST\",\"source\":\"print(41+1)\",\"webhook\":false}]}\n",
+  "wall_s": 0.0008
+ },
+ "run_hello": {
+  "status": 200,
+  "body": "{\"result\":\"42\"}\n",
+  "wall_s": 0.0016
+ },
+ "run_hello_trigger": {
+  "status": 200,
+  "body": "{\"result\":\"42\"}\n",
+  "wall_s": 0.0005
+ },
+ "run_unknown": {
+  "status": 404,
+  "body": "{\"error\":\"flow \\\"nope\\\" not found\"}\n",
+  "wall_s": 0.0005
+ },
+ "run_badflow": {
+  "status": 404,
+  "body": "{\"error\":\"compile flow badflow: badflow.star:1:1: if statement not within a function\"}\n",
+  "wall_s": 0.0005
+ },
+ "run_malformed": {
+  "status": 400,
+  "body": "{\"error\":\"invalid JSON body\"}\n",
+  "wall_s": 0.0005
+ },
+ "run_get_method": {
+  "status": 405,
+  "body": "{\"error\":\"method not allowed\"}\n",
+  "wall_s": 0.0004
+ },
+ "post_flows_duplicate": {
+  "status": 201,
+  "body": "{\"description\":\"\",\"flows_dir\":\"/home/kara/.hermes/cache/scratch/mf-df-20261208/home/dd1/flows\",\"name\":\"restflow\",\"source\":\"print(1)\",\"webhook\":false,\"webhook_url\":\"\"}\n",
+  "wall_s": 0.0008
+ },
+ "post_flows_badspec": {
+  "status": 201,
+  "body": "{\"description\":\"\",\"flows_dir\":\"/home/kara/.hermes/cache/scratch/mf-df-20261208/home/dd1/flows\",\"name\":\"restbad\",\"source\":\"if x != None:\\n    print(x)\",\"webhook\":false,\"webhook_url\":\"\"}\n",
+  "wall_s": 0.0006
+ },
+ "run_restbad": {
+  "status": 404,
+  "body": "{\"error\":\"compile flow restbad: restbad.star:1:1: if statement not within a function\"}\n",
+  "wall_s": 0.0005
+ },
+ "port_quiet_after_teardown": true
+}

@@ -664,3 +664,4 @@
 {"id": 1796690578773324379, "event_type": "task_created", "task_id": "README-8", "actor": "pm", "detail": "stand-in PM cycle 2026-12-08: gap filed (hunter-verified, gates G1..G7)"}
 {"id": 1796690578773324380, "event_type": "task_updated", "task_id": "DF-056", "actor": "pm", "detail": "PM-DUPLICATE-CLOSE: folded onto DF-055 (same scan-budget install blocker)"}
 {"id": 1796690578773324381, "event_type": "task_updated", "task_id": "DF-060", "actor": "pm", "detail": "PM-DUPLICATE-CLOSE: folded onto DF-055 (third instance of scan-budget refusal)"}
+{"id": 1796690578773324382, "event_type": "task_created", "task_id": "DF-061", "actor": "foreman", "detail": "{\"id\":\"DF-061\",\"status\":\"pending\"}", "timestamp": "2026-12-08T00:56:52.938491+00:00"}

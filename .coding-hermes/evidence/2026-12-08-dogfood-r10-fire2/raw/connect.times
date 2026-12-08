@@ -1,0 +1,24 @@
+=== cold loadavg-before: 10.95 12.29 11.83 11/4243 2324472
+cold rc=1 loadavg-after: 10.95 12.29 11.83 11/4241 2324503
+cold 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+cold 	Maximum resident set size (kbytes): 41572
+=== warm loadavg-before: 10.95 12.29 11.83 9/4241 2324506
+warm rc=1 loadavg-after: 10.95 12.29 11.83 10/4241 2324536
+warm 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02
+warm 	Maximum resident set size (kbytes): 42260
+=== cold2 loadavg-before: 10.95 12.29 11.83 9/4241 2324540
+cold2 rc=1 loadavg-after: 10.95 12.29 11.83 6/4240 2324569
+cold2 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+cold2 	Maximum resident set size (kbytes): 41572
+=== cold loadavg-before: 9.85 11.85 11.70 10/4277 2337670
+cold rc=0 loadavg-after: 9.85 11.85 11.70 9/4275 2337714
+cold 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.04
+cold 	Maximum resident set size (kbytes): 43600
+=== warm loadavg-before: 9.85 11.85 11.70 9/4275 2337718
+warm rc=0 loadavg-after: 9.85 11.85 11.70 10/4275 2337753
+warm 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+warm 	Maximum resident set size (kbytes): 43236
+=== cold2 loadavg-before: 9.85 11.85 11.70 13/4275 2337756
+cold2 rc=0 loadavg-after: 9.85 11.85 11.70 10/4277 2337794
+cold2 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+cold2 	Maximum resident set size (kbytes): 44000

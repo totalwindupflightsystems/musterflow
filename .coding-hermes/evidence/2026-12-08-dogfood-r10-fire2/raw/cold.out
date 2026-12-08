@@ -1,0 +1,7 @@
+✓ Connected: dogfood-pets
+  ID: 848e7bb413f453e8
+  Version: 1.0.0
+  Endpoints: 3
+  Base URL: http://127.0.0.1:19981
+
+Try: musterflow dogfood-pets --help

@@ -1,0 +1,21 @@
+{
+ "gcall_list": {
+  "rc": 0,
+  "wall_s": 0.0259,
+  "stdout_head": "id  name  \n1   rex   \n2   fido  \n",
+  "stderr_head": "\u001b[90m19:50:08\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"200 OK\" \u001b[36mstatus_code=\u001b[0m200\n"
+ },
+ "gcall_get": {
+  "rc": 0,
+  "wall_s": 0.0288,
+  "stdout_head": "id    1    \nname  rex  \n",
+  "stderr_head": "\u001b[90m19:50:09\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"200 OK\" \u001b[36mstatus_code=\u001b[0m200\n"
+ },
+ "gcall_create": {
+  "rc": 0,
+  "wall_s": 0.0254,
+  "stdout_head": "created  true            \necho     {\"name\":\"rex\"}  \n",
+  "stderr_head": "\u001b[90m19:50:09\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mHTTP response received\u001b[0m \u001b[36mstatus=\u001b[0m\"201 Created\" \u001b[36mstatus_code=\u001b[0m201\n"
+ },
+ "port_quiet_after_teardown": true
+}
