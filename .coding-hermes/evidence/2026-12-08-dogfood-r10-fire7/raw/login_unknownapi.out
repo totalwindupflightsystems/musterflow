@@ -1,0 +1,15 @@
+Starting OAuth2 flow for typo-not-an-api
+  Auth URL: http://127.0.0.1:19901/authorize
+  Token URL: http://127.0.0.1:19901/token
+
+Opening browser to: http://127.0.0.1:19901/authorize?client_id=probe-client&redirect_uri=http%3A%2F%2Flocalhost%3A19877%2Fcallback&response_type=code&state=f5427fa9a78ba65d01024c2c7b07cc5e
+
+Waiting for authorization (listening on port 19877)...
+Complete authorization in your browser, then return here.
+
+Authorization received. Exchanging code for token...
+✓ OAuth2 login complete for typo-not-an-api
+  Token type: Bearer
+  Refresh token: stored
+  Expires: 2026-12-08T00:21:18-05:00
+rc=0

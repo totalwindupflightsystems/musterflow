@@ -1,0 +1,6 @@
+[90m23:20:46[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+authorization                                                                                       
+received_headers  {"Accept-Encoding":"gzip","Host":"127.0.0.1:19901","User-Agent":"Go-http-clie...  
+
+… output truncated — use --output json or --raw for full values
+rc=0

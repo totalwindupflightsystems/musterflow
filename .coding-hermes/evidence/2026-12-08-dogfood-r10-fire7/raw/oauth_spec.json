@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "oauth-probe",
+    "version": "1.0.0",
+    "description": "Independent OAuth2 peer probe for the musterflow auth login surface"
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:19901" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "oauth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "http://127.0.0.1:19901/authorize",
+            "tokenUrl": "http://127.0.0.1:19901/token",
+            "scopes": { "read": "read access" }
+          }
+        }
+      }
+    }
+  },
+  "security": [ { "oauth": ["read"] } ],
+  "paths": {
+    "/whoami": {
+      "get": {
+        "operationId": "whoami",
+        "summary": "Echo the Authorization header the client sent",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/gated": {
+      "get": {
+        "operationId": "gated",
+        "summary": "Return 200 only for the expected bearer token",
+        "responses": { "200": { "description": "ok" }, "401": { "description": "unauthorized" } }
+      }
+    }
+  }
+}

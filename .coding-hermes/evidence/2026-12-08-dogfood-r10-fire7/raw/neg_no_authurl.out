@@ -1,0 +1,2 @@
+Error: --auth-url is required for OAuth2 login
+rc=1

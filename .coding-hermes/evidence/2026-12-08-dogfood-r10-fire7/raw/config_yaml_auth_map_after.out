@@ -1,0 +1,10 @@
+auth:
+    bogus-type-test:
+        type: oauth2
+        key: x
+    oauth-probe:
+        type: oauth2
+        key: good-token
+    typo-not-an-api:
+        type: oauth2
+        key: good-token

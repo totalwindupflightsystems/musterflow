@@ -1,0 +1,7 @@
+HTTP/1.1 302 Found
+Server: BaseHTTP/0.6 Python/3.14.9
+Date: Tue, 08 Dec 2026 04:22:29 GMT
+Content-Type: text/plain
+Content-Length: 0
+Location: http://localhost:19880/callback?error=access_denied&state=1095b73d8a6dcdde037e01d400a2cdd2
+

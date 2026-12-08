@@ -1,0 +1,15 @@
+[90m23:23:17[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+authed_sample1 wall=0.16
+[90m23:23:17[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+authed_sample2 wall=0.15
+[90m23:23:17[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+authed_sample3 wall=0.15
+Error: HTTP error: 401 Unauthorized
+Command exited with non-zero status 1
+unauthed_sample1 wall=0.01
+Error: HTTP error: 401 Unauthorized
+Command exited with non-zero status 1
+unauthed_sample2 wall=0.01
+Error: HTTP error: 401 Unauthorized
+Command exited with non-zero status 1
+unauthed_sample3 wall=0.01

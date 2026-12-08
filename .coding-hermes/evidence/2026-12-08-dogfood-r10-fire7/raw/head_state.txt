@@ -1,0 +1,10 @@
+HEAD=87747769c3cf10637624bc07bbff258413e67b4b
+origin/master=87747769c3cf10637624bc07bbff258413e67b4b
+product_diff_bd25b6a_HEAD:
+(empty above = product-identical)
+git_status_porcelain:
+ M .coding-hermes/dogfood-log.md
+?? .coding-hermes/waves/musterflow-foreman-2026-12-07-22-48-50.json
+?? .gitreins/review-state.json
+?? .gitreins/review-state.lock
+?? .gitreins/verdicts/

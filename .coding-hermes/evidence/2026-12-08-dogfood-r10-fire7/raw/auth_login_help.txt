@@ -1,0 +1,29 @@
+Start an OAuth2 authorization code flow. Opens a browser to the
+authorization URL, starts a local callback server, exchanges the
+code for a token, and stores the credential.
+
+Flags --client-id, --client-secret, --auth-url, and --token-url
+are required for the OAuth2 flow.
+
+Usage:
+  musterflow auth login <api-id> [flags]
+
+Flags:
+  -h, --help[=true|false]   help for login
+
+Global Flags:
+      --auth-url string             OAuth2 authorization URL
+      --cert string                 mTLS client certificate path
+      --client-id string            OAuth2 client ID
+      --client-secret string        OAuth2 client secret
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --key string                  API key or bearer token
+      --key-path string             mTLS client key path
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --redirect-port int           Local callback server port (default 19876)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+      --scopes strings              OAuth2 scopes (comma-separated)
+      --token-url string            OAuth2 token URL
+      --type string                 Auth type: none, apikey, bearer, oauth2, mtls (default "bearer")

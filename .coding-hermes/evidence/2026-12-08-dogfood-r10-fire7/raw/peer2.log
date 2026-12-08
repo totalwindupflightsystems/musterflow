@@ -1,0 +1,1 @@
+{"path": "/authorize", "query": "client_id=probe-client&redirect_uri=http%3A%2F%2Flocalhost%3A19880%2Fcallback&response_type=code&state=1095b73d8a6dcdde037e01d400a2cdd2", "method": "GET", "t": 5.0116}

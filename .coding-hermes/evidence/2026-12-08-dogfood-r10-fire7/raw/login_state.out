@@ -1,0 +1,15 @@
+Starting OAuth2 flow for oauth-probe
+  Auth URL: http://127.0.0.1:19901/authorize
+  Token URL: http://127.0.0.1:19901/token
+
+Opening browser to: http://127.0.0.1:19901/authorize?client_id=probe-client&redirect_uri=http%3A%2F%2Flocalhost%3A19878%2Fcallback&response_type=code&state=5ee9ac1a6dea52e37834d8d75543aaff
+
+Waiting for authorization (listening on port 19878)...
+Complete authorization in your browser, then return here.
+
+Authorization received. Exchanging code for token...
+✓ OAuth2 login complete for oauth-probe
+  Token type: Bearer
+  Refresh token: stored
+  Expires: 2026-12-08T00:21:31-05:00
+rc=0

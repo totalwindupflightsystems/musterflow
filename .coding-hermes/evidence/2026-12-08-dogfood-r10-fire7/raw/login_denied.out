@@ -1,0 +1,10 @@
+Starting OAuth2 flow for oauth-probe
+  Auth URL: http://127.0.0.1:19902/authorize
+  Token URL: http://127.0.0.1:19902/token
+
+Opening browser to: http://127.0.0.1:19902/authorize?client_id=probe-client&redirect_uri=http%3A%2F%2Flocalhost%3A19880%2Fcallback&response_type=code&state=1095b73d8a6dcdde037e01d400a2cdd2
+
+Waiting for authorization (listening on port 19880)...
+Complete authorization in your browser, then return here.
+Error: callback server: authorization error: access_denied ()
+rc=1
