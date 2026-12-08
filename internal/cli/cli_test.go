@@ -1810,8 +1810,7 @@ func freePort(t *testing.T) int {
 }
 
 // waitForCallbackServer blocks until the OAuth callback server on port is
-// accepting requests. startCallbackServer listens from a goroutine and cannot
-// report a bind error, so a fixed sleep is a race: on a loaded runner the
+// accepting requests. A fixed sleep is a race: on a loaded runner the
 // listener is not up yet and the first GET dies with ECONNREFUSED/EOF (CI run
 // 44770853373, "failed to reach callback server: ... EOF"). The probe hits "/",
 // which ServeMux answers with 404 — proof the server is live — and which never
@@ -1833,13 +1832,40 @@ func waitForCallbackServer(t *testing.T, port int) {
 	t.Fatalf("callback server on port %d never answered within 10s: %v", port, lastErr)
 }
 
+func TestStartCallbackServer_RejectsInvalidState(t *testing.T) {
+	for _, query := range []string{"code=good-code&state=wrong", "code=good-code"} {
+		t.Run(query, func(t *testing.T) {
+			port := freePort(t)
+			done := make(chan error, 1)
+			go func() { _, err := startCallbackServer(port, "expected-state"); done <- err }()
+			waitForCallbackServer(t, port)
+			resp, err := http.Get(fmt.Sprintf("http://127.0.0.1:%d/callback?%s", port, query))
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer func() { _ = resp.Body.Close() }()
+			if resp.StatusCode != http.StatusBadRequest {
+				t.Errorf("status = %d, want 400", resp.StatusCode)
+			}
+			select {
+			case err := <-done:
+				if err == nil {
+					t.Error("invalid state accepted; login could store a credential")
+				}
+			case <-time.After(5 * time.Second):
+				t.Fatal("callback did not terminate")
+			}
+		})
+	}
+}
+
 func TestStartCallbackServer_Success(t *testing.T) {
 	port := freePort(t)
 	done := make(chan string, 1)
 	errCh := make(chan error, 1)
 
 	go func() {
-		code, err := startCallbackServer(port)
+		code, err := startCallbackServer(port, "expected-state")
 		if err != nil {
 			errCh <- err
 			return
@@ -1851,7 +1877,7 @@ func TestStartCallbackServer_Success(t *testing.T) {
 	waitForCallbackServer(t, port)
 
 	// Hit the callback endpoint like a browser would
-	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback?code=test-auth-code-123", port))
+	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback?code=test-auth-code-123&state=expected-state", port))
 	if err != nil {
 		t.Fatalf("failed to reach callback server: %v", err)
 	}
@@ -1874,17 +1900,17 @@ func TestStartCallbackServer_MissingCode(t *testing.T) {
 	done := make(chan error, 1)
 
 	go func() {
-		_, err := startCallbackServer(port)
+		_, err := startCallbackServer(port, "expected-state")
 		done <- err
 	}()
 
 	waitForCallbackServer(t, port)
 
-	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback", port))
+	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback?state=expected-state", port))
 	if err != nil {
 		// CI run 47590565487 saw an EOF even after the readiness probe.
 		time.Sleep(100 * time.Millisecond)
-		resp, err = http.Get(fmt.Sprintf("http://localhost:%d/callback", port))
+		resp, err = http.Get(fmt.Sprintf("http://localhost:%d/callback?state=expected-state", port))
 	}
 	if err != nil {
 		t.Fatalf("failed to reach callback server: %v", err)
@@ -1908,13 +1934,13 @@ func TestStartCallbackServer_ErrorParam(t *testing.T) {
 	done := make(chan error, 1)
 
 	go func() {
-		_, err := startCallbackServer(port)
+		_, err := startCallbackServer(port, "expected-state")
 		done <- err
 	}()
 
 	waitForCallbackServer(t, port)
 
-	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback?error=access_denied&error_description=user+cancelled", port))
+	resp, err := http.Get(fmt.Sprintf("http://localhost:%d/callback?error=access_denied&error_description=user+cancelled&state=expected-state", port))
 	if err != nil {
 		t.Fatalf("failed to reach callback server: %v", err)
 	}
