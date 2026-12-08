@@ -1,0 +1,8 @@
+✓ Refreshed vendor-inventory-api
+  Version: 1.4.2 → 1.4.2
+  Endpoints: 6 → 6
+
+⚠ tolerated 4 cosmetic spec defect(s) — refreshed in a degraded state:
+  array-missing-items      ×1  (#/components/schemas/Item/properties/tags/items)
+  null-type                ×2  (#/components/schemas/Item/properties/restock_eta/type, #/components/schemas/ItemDraft/properties/restock_eta/type)
+  required-bool            ×1  (#/components/schemas/Item/required)

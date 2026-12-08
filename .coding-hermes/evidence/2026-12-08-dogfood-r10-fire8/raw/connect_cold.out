@@ -1,0 +1,7 @@
+✓ Connected: swagger-petstore-openapi-3-0
+  ID: 715e581e0d464caa
+  Version: 1.0.27
+  Endpoints: 19
+  Base URL: https://petstore3.swagger.io/api/v3
+
+Try: musterflow swagger-petstore-openapi-3-0 --help

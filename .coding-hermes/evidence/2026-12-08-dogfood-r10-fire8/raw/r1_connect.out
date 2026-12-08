@@ -1,0 +1,7 @@
+✓ Connected: probe-widget-service
+  ID: 86d20d80eaa4f5cd
+  Version: 1.0.0
+  Endpoints: 2
+  Base URL: http://127.0.0.1:19991
+
+Try: musterflow probe-widget-service --help

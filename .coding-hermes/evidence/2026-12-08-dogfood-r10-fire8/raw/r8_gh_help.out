@@ -1,0 +1,63 @@
+Usage:
+  musterflow github-v3-rest-api [flags]
+  musterflow github-v3-rest-api [command]
+
+Available Commands:
+  actions             Manage actions
+  activity            Manage activity
+  agent-automations   Manage agent-automations
+  agent-merge         Manage agent-merge
+  agent-tasks         Manage agent-tasks
+  agents              Manage agents
+  apps                Manage apps
+  billing             Manage billing
+  campaigns           Manage campaigns
+  checks              Manage checks
+  classroom           Manage classroom
+  code-quality        Manage code-quality
+  code-scanning       Manage code-scanning
+  code-security       Manage code-security
+  codes-of-conduct    Manage codes-of-conduct
+  codespaces          Manage codespaces
+  copilot             Manage copilot
+  copilot-spaces      Manage copilot-spaces
+  credentials         Manage credentials
+  dependabot          Manage dependabot
+  dependency-graph    Manage dependency-graph
+  emojis              Manage emojis
+  gists               Manage gists
+  git                 Manage git
+  gitignore           Manage gitignore
+  hosted-compute      Manage hosted-compute
+  interactions        Manage interactions
+  issues              Manage issues
+  licenses            Manage licenses
+  markdown            Manage markdown
+  meta                Manage meta
+  migrations          Manage migrations
+  oidc                Manage oidc
+  orgs                Manage orgs
+  packages            Manage packages
+  private-registries  Manage private-registries
+  projects            Manage projects
+  pulls               Manage pulls
+  rate-limit          Manage rate-limit
+  reactions           Manage reactions
+  repos               Manage repos
+  search              Manage search
+  secret-scanning     Manage secret-scanning
+  security-advisories Manage security-advisories
+  teams               Manage teams
+  users               Manage users
+
+Flags:
+  -h, --help[=true|false]   help for github-v3-rest-api
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+
+Use "musterflow github-v3-rest-api [command] --help" for more information about a command.

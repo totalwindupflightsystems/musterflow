@@ -1,0 +1,2 @@
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-0509/ddspec is served by the running dashboard at http://127.0.0.1:19992; routing this command through it
+Error: HTTP error: 404 File not found

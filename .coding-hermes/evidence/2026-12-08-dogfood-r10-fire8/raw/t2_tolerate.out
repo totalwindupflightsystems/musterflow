@@ -1,0 +1,12 @@
+✓ Connected: vendor-inventory-api
+  ID: d41b42f59085e68e
+  Version: 1.4.2
+  Endpoints: 6
+  Base URL: https://api.vendor.example/v1
+
+⚠ tolerated 4 cosmetic spec defect(s) — connected in a degraded state:
+  array-missing-items      ×1  (#/components/schemas/Item/properties/tags/items)
+  null-type                ×2  (#/components/schemas/Item/properties/restock_eta/type, #/components/schemas/ItemDraft/properties/restock_eta/type)
+  required-bool            ×1  (#/components/schemas/Item/required)
+
+Try: musterflow vendor-inventory-api --help
