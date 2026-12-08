@@ -1,0 +1,27 @@
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-df-0623/dd1/musterflow.db is locked by another musterflow process (PID 249127, /home/kara/.hermes/cache/scratch/mf-df-0623/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20211` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20211` to this command to route through the running dashboard.
+Command exited with non-zero status 1
+	Command being timed: "env HOME=/home/kara/.hermes/cache/scratch/mf-df-0623/home1 /home/kara/.hermes/cache/scratch/mf-df-0623/bin/musterflow connect http://127.0.0.1:20212/openapi.json --data-dir /home/kara/.hermes/cache/scratch/mf-df-0623/dd1 --dashboard-addr http://127.0.0.1:20211 -n alpha"
+	User time (seconds): 0.01
+	System time (seconds): 0.03
+	Percent of CPU this job got: 37%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 37016
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3346
+	Voluntary context switches: 354
+	Involuntary context switches: 16
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

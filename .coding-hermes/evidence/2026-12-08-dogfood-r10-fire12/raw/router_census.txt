@@ -1,0 +1,16 @@
+  /api/health
+  /api/apis
+  /api/apis/
+  /api/flows
+  /api/flows/
+  /api/catalog/search
+  /api/mcp/info
+  /api/export
+  /api/import
+  /mcp
+  /hooks/
+  /metrics
+  /api
+  /api/
+  /
+docs_claim=13 registered=15 (table missing /api + /api/ catch-alls; span server.go:114-135)
