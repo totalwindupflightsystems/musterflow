@@ -38,11 +38,48 @@ type rpcError struct {
 // registered handlers.
 type HTTPServer struct {
 	registry *handlers.Registry
+
+	// tools is the optional source of published tool names (DF-063).
+	// When set, tools/call requests naming an unpublished tool are
+	// answered with a JSON-RPC error before reaching the dispatch
+	// handler, which would otherwise wrap the not-found case into a
+	// CallToolResult with isError=true — MCP's envelope for errors
+	// INSIDE a known tool, not for a tool that does not exist.
+	tools toolLister
+}
+
+// toolLister is the optional source of published tool names used to
+// classify a tools/call for an unpublished tool (DF-063). The internal
+// ToolRegistry satisfies it with its existing ListTools method, so no
+// registry changes are needed to opt a server in.
+type toolLister interface {
+	ListTools() []handlers.Tool
+}
+
+// Option configures optional HTTPServer behavior.
+type Option func(*HTTPServer)
+
+// WithToolLister enables the DF-063 unknown-tool contract: with a tool
+// source wired, tools/call for a name the source does not publish gets a
+// JSON-RPC invalid-params error (-32602) whose message names the tool.
+// Servers built without this option keep the legacy behavior (the call is
+// dispatched to the handler, which may wrap the failure in a
+// CallToolResult).
+func WithToolLister(l toolLister) Option {
+	return func(s *HTTPServer) {
+		s.tools = l
+	}
 }
 
 // NewHTTPServer creates a new HTTP MCP server backed by the given handler registry.
-func NewHTTPServer(registry *handlers.Registry) *HTTPServer {
-	return &HTTPServer{registry: registry}
+func NewHTTPServer(registry *handlers.Registry, opts ...Option) *HTTPServer {
+	s := &HTTPServer{registry: registry}
+	for _, opt := range opts {
+		if opt != nil {
+			opt(s)
+		}
+	}
+	return s
 }
 
 // ServeHTTP implements http.Handler. It accepts only POST requests,
@@ -78,6 +115,25 @@ func (s *HTTPServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// DF-063: a tools/call naming a tool that is not published is an
+	// error in the request parameters, not a tool execution failure.
+	// The dispatch handler wraps any Execute error — including
+	// not-found — into a CallToolResult with isError=true, which is
+	// MCP's contract for failures INSIDE a known tool. Here the unknown
+	// tool gets the JSON-RPC invalid-params error (-32602) with the tool
+	// named, so a client can tell it apart from a successful or
+	// in-tool-failed call without parsing content text. A server built
+	// without WithToolLister keeps the legacy behavior.
+	if req.Method == "tools/call" && s.tools != nil {
+		var params struct {
+			Name string `json:"name"`
+		}
+		if err := json.Unmarshal(req.Params, &params); err == nil && !s.hasTool(params.Name) {
+			writeRPCError(w, req.ID, -32602, fmt.Sprintf("tool %q not found", params.Name))
+			return
+		}
+	}
+
 	result, err := s.registry.Handle(r.Context(), req.Method, req.Params)
 	if err != nil {
 		// Check for MCPError to extract code/message
@@ -108,6 +164,18 @@ func (s *HTTPServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// Best-effort: can't change status code after header sent
 		_ = fmt.Errorf("encode rpc response: %w", err)
 	}
+}
+
+// hasTool reports whether name is among the wired tool source's published
+// tool names. Used to classify tools/call requests for unpublished tools
+// before dispatch (DF-063).
+func (s *HTTPServer) hasTool(name string) bool {
+	for _, t := range s.tools.ListTools() {
+		if t.Name == name {
+			return true
+		}
+	}
+	return false
 }
 
 // writeRPCError writes a JSON-RPC error response.

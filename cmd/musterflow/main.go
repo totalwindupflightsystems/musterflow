@@ -347,7 +347,10 @@ func startServer(registry *app.Registry, cfg config.Config) error {
 	handlerReg.Register(handlers.NewListToolsHandler(toolRegistry))
 	handlerReg.Register(handlers.NewCallToolHandler(toolRegistry))
 
-	mcpHTTPServer := mcp.NewHTTPServer(handlerReg)
+	// DF-063: hand the MCP server the tool registry so a tools/call for an
+	// unpublished tool answers with the JSON-RPC invalid-params error
+	// (-32602) instead of the legacy isError CallToolResult envelope.
+	mcpHTTPServer := mcp.NewHTTPServer(handlerReg, mcp.WithToolLister(toolRegistry))
 	dashServer.SetMCPHandler(mcpHTTPServer)
 
 	// GAP-016: Retry the boot refresh with exponential backoff so a transient
