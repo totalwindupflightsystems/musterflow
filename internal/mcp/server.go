@@ -69,6 +69,15 @@ func (s *HTTPServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// DF-058: `ping` is the MCP keepalive — the receiver MUST answer
+	// promptly with a success response whose id echoes the request id
+	// and whose result is an empty object (MCP spec). Intercept before
+	// the registry so it works even with no handlers registered.
+	if req.Method == "ping" {
+		writeRPCResult(w, req.ID, json.RawMessage("{}"))
+		return
+	}
+
 	result, err := s.registry.Handle(r.Context(), req.Method, req.Params)
 	if err != nil {
 		// Check for MCPError to extract code/message
@@ -112,5 +121,18 @@ func writeRPCError(w http.ResponseWriter, id interface{}, code int, message stri
 			Code:    code,
 			Message: message,
 		},
+	})
+}
+
+// writeRPCResult writes a JSON-RPC success response with the given result.
+// Pass json.RawMessage("{}") for an explicit empty result object (the
+// omitempty tag would otherwise drop an empty map).
+func writeRPCResult(w http.ResponseWriter, id interface{}, result interface{}) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	_ = json.NewEncoder(w).Encode(rpcResponse{
+		JSONRPC: "2.0",
+		ID:      id,
+		Result:  result,
 	})
 }

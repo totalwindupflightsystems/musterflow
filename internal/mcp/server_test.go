@@ -401,6 +401,105 @@ func TestHTTPServer_MethodNotFound(t *testing.T) {
 	}
 }
 
+// DF-058: an id-bearing JSON-RPC ping is the MCP keepalive and MUST get a
+// success response echoing the request id with an empty result object.
+func TestHTTPServer_PingKeepalive(t *testing.T) {
+	handlerReg := handlers.NewRegistry()
+	server := NewHTTPServer(handlerReg)
+
+	body := `{"jsonrpc":"2.0","id":7,"method":"ping"}`
+	req := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(body))
+	rr := httptest.NewRecorder()
+	server.ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rr.Code)
+	}
+
+	raw := rr.Body.String()
+	// Raw-body guard: an empty map would be dropped by omitempty, so the
+	// literal `"result":{}` must appear in the encoded response.
+	if !strings.Contains(raw, `"result":{}`) {
+		t.Fatalf("expected empty result object in body %q", raw)
+	}
+
+	var resp rpcResponse
+	if err := json.NewDecoder(strings.NewReader(raw)).Decode(&resp); err != nil {
+		t.Fatalf("decode response: %v", err)
+	}
+	if resp.Error != nil {
+		t.Fatalf("unexpected error: %s", resp.Error.Message)
+	}
+	if resp.ID != float64(7) {
+		t.Errorf("expected id 7 echoed back, got %v (%T)", resp.ID, resp.ID)
+	}
+}
+
+// DF-058: ping must not disturb existing tool behavior — tools/list still
+// works on the same server alongside the ping keepalive.
+func TestHTTPServer_PingAlongsideTools(t *testing.T) {
+	specPath := writeTempSpec(t)
+
+	reg := app.NewRegistry(t.TempDir())
+	if err := reg.Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	conn := &app.APIConnection{
+		ID:      "test-api",
+		Name:    "test-petstore",
+		SpecURL: specPath,
+		BaseURL: "http://example.com",
+	}
+	if err := reg.Add(conn); err != nil {
+		t.Fatalf("add connection: %v", err)
+	}
+
+	tr := NewToolRegistry(reg)
+	if err := tr.Refresh(); err != nil {
+		t.Fatalf("refresh: %v", err)
+	}
+
+	handlerReg := handlers.NewRegistry()
+	handlerReg.Register(handlers.NewListToolsHandler(tr))
+	server := NewHTTPServer(handlerReg)
+
+	post := func(body string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(body))
+		rr := httptest.NewRecorder()
+		server.ServeHTTP(rr, req)
+		return rr
+	}
+
+	pingRR := post(`{"jsonrpc":"2.0","id":7,"method":"ping"}`)
+	if pingRR.Code != http.StatusOK {
+		t.Fatalf("ping: expected 200, got %d", pingRR.Code)
+	}
+	if !strings.Contains(pingRR.Body.String(), `"result":{}`) {
+		t.Fatalf("ping: expected empty result object in body %q", pingRR.Body.String())
+	}
+
+	listRR := post(`{"jsonrpc":"2.0","id":8,"method":"tools/list"}`)
+	if listRR.Code != http.StatusOK {
+		t.Fatalf("tools/list: expected 200, got %d", listRR.Code)
+	}
+
+	var listResp rpcResponse
+	if err := json.NewDecoder(listRR.Body).Decode(&listResp); err != nil {
+		t.Fatalf("tools/list: decode response: %v", err)
+	}
+	if listResp.Error != nil {
+		t.Fatalf("tools/list: unexpected error: %s", listResp.Error.Message)
+	}
+	resultBytes, _ := json.Marshal(listResp.Result)
+	var listResult handlers.ListToolsResult
+	if err := json.Unmarshal(resultBytes, &listResult); err != nil {
+		t.Fatalf("tools/list: result is not ListToolsResult: %v\nresult: %s", err, string(resultBytes))
+	}
+	if len(listResult.Tools) == 0 {
+		t.Fatal("tools/list: expected tools in list result, got 0")
+	}
+}
+
 // --- helpers ---
 
 func hasTool(tools []handlers.Tool, name string) bool {
