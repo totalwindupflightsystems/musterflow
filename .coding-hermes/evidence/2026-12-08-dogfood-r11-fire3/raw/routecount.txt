@@ -1,0 +1,34 @@
+grep -cE 'mux\.Handle|mux\.HandleFunc|r\.Handle' within registerRoutes body:
+15
+grep -nE (line numbers, function body):
+13:	s.mux.HandleFunc("/api/health", s.handleHealth)
+14:	s.mux.HandleFunc("/api/apis", s.requireAuth(s.handleAPIs))
+15:	s.mux.HandleFunc("/api/apis/", s.requireAuth(s.handleAPIByID))
+16:	s.mux.HandleFunc("/api/flows", s.requireAuth(s.handleFlows))
+17:	s.mux.HandleFunc("/api/flows/", s.requireAuth(s.handleFlowRun))
+18:	s.mux.HandleFunc("/api/catalog/search", s.requireAuth(s.handleCatalogSearch))
+19:	s.mux.HandleFunc("/api/mcp/info", s.requireAuth(s.handleMCPInfo))
+20:	s.mux.HandleFunc("/api/export", s.requireAuth(s.handleExport))
+21:	s.mux.HandleFunc("/api/import", s.requireAuth(s.handleImport))
+22:	s.mux.HandleFunc("/mcp", s.requireAuth(s.handleMCP))
+23:	s.mux.HandleFunc("/hooks/", s.requireAuth(s.handleWebhook))
+24:	s.mux.HandleFunc("/metrics", s.metrics.HandleMetrics)
+31:	s.mux.HandleFunc("/api", s.handleAPINotFound)
+32:	s.mux.HandleFunc("/api/", s.handleAPINotFound)
+33:	s.mux.HandleFunc("/", serveIndex)
+distinct path strings:
+      2 "/"
+      2 "/api"
+      1 "/api/"
+      1 "/api/apis"
+      1 "/api/apis/"
+      1 "/api/catalog/search"
+      1 "/api/export"
+      1 "/api/flows"
+      1 "/api/flows/"
+      1 "/api/health"
+      1 "/api/import"
+      1 "/api/mcp/info"
+      1 "/hooks/"
+      1 "/mcp"
+      1 "/metrics"

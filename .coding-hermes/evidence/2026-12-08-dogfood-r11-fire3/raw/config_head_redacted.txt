@@ -1,0 +1,8 @@
+port: 9876
+data_dir: /home/kara/.hermes/cache/scratch/mf-df-r11f3/data
+default_format: table
+auto_completion: true
+auth:
+    df-probe-shdw:
+        type: bearer
+        key: ***MASKED***

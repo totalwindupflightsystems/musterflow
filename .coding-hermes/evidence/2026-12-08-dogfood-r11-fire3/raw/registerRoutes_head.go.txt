@@ -1,0 +1,60 @@
+func (s *Server) registerRoutes() {
+	// /api/health and /metrics are deliberately unauthenticated even when a
+	// dashboard token is configured:
+	//   - /api/health is the liveness probe the CLI uses to detect a running
+	//     dashboard (isMusterflowDashboard) and the port-selection walk uses;
+	//     a probe cannot hold a secret, and the payload is a status string plus
+	//     a connection count.
+	//   - /metrics carries Prometheus counters (method, path, code) and no
+	//     registry, flow or definition data.
+	// Everything that can read the registry, list flow sources, export
+	// definitions, run a flow or trigger outbound HTTP requires the bearer
+	// token whenever one is configured.
+	s.mux.HandleFunc("/api/health", s.handleHealth)
+	s.mux.HandleFunc("/api/apis", s.requireAuth(s.handleAPIs))
+	s.mux.HandleFunc("/api/apis/", s.requireAuth(s.handleAPIByID))
+	s.mux.HandleFunc("/api/flows", s.requireAuth(s.handleFlows))
+	s.mux.HandleFunc("/api/flows/", s.requireAuth(s.handleFlowRun))
+	s.mux.HandleFunc("/api/catalog/search", s.requireAuth(s.handleCatalogSearch))
+	s.mux.HandleFunc("/api/mcp/info", s.requireAuth(s.handleMCPInfo))
+	s.mux.HandleFunc("/api/export", s.requireAuth(s.handleExport))
+	s.mux.HandleFunc("/api/import", s.requireAuth(s.handleImport))
+	s.mux.HandleFunc("/mcp", s.requireAuth(s.handleMCP))
+	s.mux.HandleFunc("/hooks/", s.requireAuth(s.handleWebhook))
+	s.mux.HandleFunc("/metrics", s.metrics.HandleMetrics)
+	// REVIEW-MUSTERFLOW-20261121-API-CATCHALL: any unmatched /api/* path must
+	// answer a stable JSON 404 instead of falling through to the "/" catch-all
+	// and serving dashboard HTML to API clients. The "/api" exact pattern also
+	// lands here so a bare /api gets the JSON 404 (without it, ServeMux would
+	// redirect /api to /api/). More specific registrations above (e.g.
+	// /api/health, /api/apis/) always win over these subtree patterns.
+	s.mux.HandleFunc("/api", s.handleAPINotFound)
+	s.mux.HandleFunc("/api/", s.handleAPINotFound)
+	s.mux.HandleFunc("/", serveIndex)
+}
+
+// handleAPINotFound answers requests to /api paths that match no registered
+// API route with the same JSON error shape the other handlers use
+// ({"error": "..."} via writeJSON), never the dashboard HTML.
+func (s *Server) handleAPINotFound(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+}
+
+// baseURL is the address the dashboard's own flows call back on (webhook URLs,
+// MCP endpoint and flow HTTP calls). It renders the loopback bind as
+// http://localhost:<port> so the advertised URLs stay stable for local use.
+func (s *Server) baseURL() string {
+	return BaseURL(s.addr)
+}
+
+// refreshMCPTools re-derives the MCP tool registry from the current set of
+// connected APIs. Every handler that mutates the registry (connect, refresh,
+// disconnect, import) must call it, so MCP tools/list tracks the registry
+// without a server restart — the README's dynamic-tools promise (DF-015 for
+// the additive paths, DF-029 for disconnect).
+//
+// Failures are non-fatal: the registry mutation has already succeeded and the
+// next mutation re-runs the refresh. A stale tool list is reported loudly on
+// stderr rather than turned into an error response the caller cannot act on.
+func (s *Server) refreshMCPTools() {
+	if s.toolRegistry == nil {
