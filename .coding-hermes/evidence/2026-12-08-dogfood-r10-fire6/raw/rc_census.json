@@ -1,0 +1,34 @@
+{
+ "auth_bogus": {
+  "rc": 0,
+  "head": "Manage API credentials"
+ },
+ "flow_bogus": {
+  "rc": 0,
+  "head": "Workflow management"
+ },
+ "transform_run_bogus": {
+  "rc": 0,
+  "head": "Manage WASM transforms"
+ },
+ "transform_list_extraarg": {
+  "rc": 0,
+  "head": "Installed transforms:"
+ },
+ "top_unknown": {
+  "rc": 1,
+  "head": "Error: unknown command \"bogus-verb\" for \"musterflow\""
+ },
+ "auth_unknownflag": {
+  "rc": 1,
+  "head": "Error: unknown flag: --bogusflag"
+ },
+ "transform_install_noargs": {
+  "rc": 1,
+  "head": "Error: accepts 1 arg(s), received 0"
+ },
+ "tf_install_placeholder": {
+  "rc": 1,
+  "head": "Error: WASM transform catalog integration is not yet implemented; place .wasm files in /home/kara/.hermes/cach"
+ }
+}

@@ -1,0 +1,7 @@
+✓ Connected: probe-pets-tf
+  ID: 42a5d7de4eb39695
+  Version: 1.0.9
+  Endpoints: 6
+  Base URL: http://127.0.0.1:20088
+
+Try: musterflow probe-pets-tf --help

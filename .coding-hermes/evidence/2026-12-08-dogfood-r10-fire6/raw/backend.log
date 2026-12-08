@@ -1,0 +1,3 @@
+probe-pets-tf listening 127.0.0.1:20088
+[GET] "GET /openapi.json HTTP/1.1" 200 -
+[GET] "GET /openapi.json HTTP/1.1" 200 -

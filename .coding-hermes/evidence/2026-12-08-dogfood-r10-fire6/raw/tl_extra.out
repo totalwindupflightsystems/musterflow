@@ -1,0 +1,3 @@
+Installed transforms:
+  corrupt.wasm (/home/kara/.hermes/cache/scratch/mf-df-20261208-0222/scratchhome/.musterflow/transforms/corrupt.wasm)
+  pii-redact.wasm (/home/kara/.hermes/cache/scratch/mf-df-20261208-0222/scratchhome/.musterflow/transforms/pii-redact.wasm)
