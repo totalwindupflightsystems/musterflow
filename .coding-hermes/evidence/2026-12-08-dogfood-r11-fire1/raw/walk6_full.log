@@ -1,0 +1,34 @@
+== real generated API call: get-ping via dashboard, x3 timed ==
+getping_1_rc=1
+real 0.02
+user 0.00
+sys 0.01
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+[90m04:08:08[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"404 File not found" [36mstatus_code=[0m404
+Error: HTTP error: 404 File not found: <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="utf-8"> <style type="text/css"> :root { color-scheme: light dark; } </style> <title>Error response</ti...
+getping_2_rc=1
+real 0.02
+user 0.01
+sys 0.01
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+[90m04:08:08[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"404 File not found" [36mstatus_code=[0m404
+Error: HTTP error: 404 File not found: <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="utf-8"> <style type="text/css"> :root { color-scheme: light dark; } </style> <title>Error response</ti...
+getping_3_rc=1
+real 0.02
+user 0.00
+sys 0.01
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+[90m04:08:08[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"404 File not found" [36mstatus_code=[0m404
+Error: HTTP error: 404 File not found: <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="utf-8"> <style type="text/css"> :root { color-scheme: light dark; } </style> <title>Error response</ti...
+== with-.git stamp leg: git-init the archive tree, make build, --version ==
+git_init_rc=0
+gitinit_build_rc=0
+gitinit_version_rc=0
+musterflow version 821a235
+== teardown ==
+mf_server_killed
+spec_server_killed
+ALL_PORTS_QUIET
+== loadavg ==
+4.62 4.77 4.89 8/3076 2831182
+2026-12-08 04:08:13 -0500

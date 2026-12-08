@@ -1,0 +1,34 @@
+fixture:
+{"status":"ok","served_by":"dogfood-fixture"}
+LISTEN 0      4096                                127.0.0.1:20221      0.0.0.0:*   
+LISTEN 0      5                                   127.0.0.1:18099      0.0.0.0:*   
+== SUCCESS generated call: get-ping, x3 timed ==
+getpingok_1_rc=0
+real 0.02
+user 0.01
+sys 0.01
+served_by  dogfood-fixture  
+status     ok               
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+[90m04:09:01[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+getpingok_2_rc=0
+real 0.02
+user 0.01
+sys 0.01
+served_by  dogfood-fixture  
+status     ok               
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+[90m04:09:01[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+getpingok_3_rc=0
+real 0.02
+user 0.01
+sys 0.01
+served_by  dogfood-fixture  
+status     ok               
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+[90m04:09:01[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+== teardown ==
+mf_killed
+spec_killed
+ALL_PORTS_QUIET
+2026-12-08 04:09:02 -0500

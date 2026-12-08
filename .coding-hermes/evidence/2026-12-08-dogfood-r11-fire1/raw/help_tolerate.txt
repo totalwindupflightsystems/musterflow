@@ -1,0 +1,1 @@
+      --tolerate[=true|false]   Repair cosmetic spec defects (bad examples, boolean required, array without items, dangling refs) and connect in a degraded state; off by default

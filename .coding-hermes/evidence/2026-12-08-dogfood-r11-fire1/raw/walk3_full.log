@@ -1,0 +1,88 @@
+== CLI flow create + REST flowlist (unfinished walk2 steps) ==
+flow_cli_create_rc=0
+✓ Created flow "cli-made"
+  Description: made by CLI
+  Edit: /home/kara/.hermes/cache/scratch/mf-085007/data/flows/cli-made.star
+flowlist_http=200
+{"flows":[{"name":"cli-made","description":"made by CLI","source":"print(\"cli\")","webhook":false},{"name":"dogfood-hello","description":"replace","source":"print(\"v3\")","webhook":false}]}
+
+== MCP at /mcp: initialize -> tools/list -> tools/call UNKNOWN tool (DF-063) ==
+mcp_init_http=200
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"musterflow-mcp","version":""}}}
+
+mcp_tools_http=200
+{"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"dogfood-local-api__getPing","description":"Return a static ping payload (API: dogfood-local-api)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/ping.json"}},{"name":"getPing","description":"Return a static ping payload","inputSchema":{"properties":{},"type":"object"},"annotati
+mcp_unknown_http=200
+{"jsonrpc":"2.0","id":2,"error":{"code":-32602,"message":"tool \"no-such-tool\" not found"}}
+
+Content-Type: application/json
+== generated CLI: corrected verb (path-segment naming) ==
+pingjson_help_rc=1
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-085007/data/musterflow.db is locked by another musterflow process (PID 2757443, /home/kara/.hermes/cache/scratch/mf-085007/head/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20221` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20221` to this command to route through the running dashboard.
+gencall_1_rc=1
+real 0.02
+user 0.01
+sys 0.02
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencall_1.out <==
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencall_1.err <==
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-085007/data/musterflow.db is locked by another musterflow process (PID 2757443, /home/kara/.hermes/cache/scratch/mf-085007/head/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20221` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20221` to this command to route through the running dashboard.
+gencall_2_rc=1
+real 0.02
+user 0.00
+sys 0.02
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencall_2.out <==
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencall_2.err <==
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-085007/data/musterflow.db is locked by another musterflow process (PID 2757443, /home/kara/.hermes/cache/scratch/mf-085007/head/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20221` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20221` to this command to route through the running dashboard.
+gencall_3_rc=1
+real 0.02
+user 0.01
+sys 0.01
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencall_3.out <==
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencall_3.err <==
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-085007/data/musterflow.db is locked by another musterflow process (PID 2757443, /home/kara/.hermes/cache/scratch/mf-085007/head/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20221` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20221` to this command to route through the running dashboard.
+== version flag contrast: direct go build (no ldflags) vs archive make build ==
+direct_build_rc=1
+direct_version_rc=127
+/home/kara/.hermes/cache/scratch/mf-085007/walk3.sh: line 32: /home/kara/.hermes/cache/scratch/mf-085007/mf-direct: No such file or directory
+archive_version_rc=1
+Error: unknown flag: --version
+== tokened dashboard arm (DF-070) ==
+token_set_rc=0
+✓ Set dashboard_token = dfd-****4471
+⚡ MusterFlow 
+
+Dashboard:    http://localhost:20221
+API:          http://localhost:20221/api/
+MCP endpoint: http://localhost:20221/mcp
+Auth:         bearer token required (dashboard_token)
+
+Connected APIs: 1
+LISTEN 0      4096                                127.0.0.1:20221      0.0.0.0:*   
+-- unauth /api/apis expect 401 --
+apis_unauth_http=401
+{"error":"unauthorized"}
+
+-- authed /api/apis expect 200 --
+apis_auth_http=200
+{"apis":[{"id":"9e147e1a050203c8","name":"dogfood-local-api","spec_url":"http://127.0.0.1:18099/openapi.yaml","base_url":"http://127.0.0.1:18099","version":"1.0.0","description":"Minimal loopback spec
+-- unauth /mcp expect 401 --
+mcp_unauth_http=401
+{"error":"unauthorized"}
+
+-- unauth / (SPA shell) --
+root_unauth_http=200 size=13549
+== loadavg stamp ==
+4.13 4.70 4.95 2/3014 2771507
+2026-12-08 04:02:16 -0500
+TOKENED_SERVER_RUNNING pid=2771299

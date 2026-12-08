@@ -1,0 +1,84 @@
+== direct build, REAL home (toolchain resolves) ==
+direct_build3_rc=0
+direct_version_rc=0
+musterflow version 0.1.0
+== real-checkout stamped build (has .git) ==
+gitstamp_build_rc=0
+gitstamp_version_rc=0
+musterflow version 0.1.0
+== generated call: full flags (--data-dir + --dashboard-addr), x3 timed ==
+gencallf_1_rc=0
+real 0.03
+user 0.01
+sys 0.01
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencallf_1.out <==
+Usage:
+  musterflow dogfood-local-api ping.json [command]
+
+Available Commands:
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencallf_1.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+gencallf_2_rc=0
+real 0.02
+user 0.01
+sys 0.01
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencallf_2.out <==
+Usage:
+  musterflow dogfood-local-api ping.json [command]
+
+Available Commands:
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencallf_2.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+gencallf_3_rc=0
+real 0.02
+user 0.00
+sys 0.01
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencallf_3.out <==
+Usage:
+  musterflow dogfood-local-api ping.json [command]
+
+Available Commands:
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/gencallf_3.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+== warm connect (dashboard-routed, full flags) x5 ==
+connectf_1_rc=0
+real 0.03
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_1.out <==
+✓ Connected: dogfood-local-api
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_1.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+connectf_2_rc=0
+real 0.03
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_2.out <==
+✓ Connected: dogfood-local-api
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_2.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+connectf_3_rc=0
+real 0.03
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_3.out <==
+✓ Connected: dogfood-local-api
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_3.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+connectf_4_rc=0
+real 0.04
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_4.out <==
+✓ Connected: dogfood-local-api
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_4.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+connectf_5_rc=0
+real 0.05
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_5.out <==
+✓ Connected: dogfood-local-api
+
+==> /home/kara/.hermes/cache/scratch/mf-085007/logs/connectf_5.err <==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-085007/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+== loadavg ==
+4.74 4.62 4.88 6/3038 2797063
+2026-12-08 04:04:47 -0500

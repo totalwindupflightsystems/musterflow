@@ -1,0 +1,1 @@
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)

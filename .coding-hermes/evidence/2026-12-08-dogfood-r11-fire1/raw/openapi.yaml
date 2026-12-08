@@ -1,0 +1,22 @@
+openapi: 3.0.0
+info:
+  title: Dogfood Local API
+  version: 1.0.0
+  description: Minimal loopback spec for dogfood walk 2026-12-08-08-50-07
+servers:
+  - url: http://127.0.0.1:18099
+paths:
+  /ping.json:
+    get:
+      operationId: getPing
+      summary: Return a static ping payload
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string

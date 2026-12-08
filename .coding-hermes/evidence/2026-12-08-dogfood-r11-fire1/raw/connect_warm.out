@@ -1,0 +1,7 @@
+✓ Connected: dogfood-local-api
+  ID: 9e147e1a050203c8
+  Version: 1.0.0
+  Endpoints: 1
+  Base URL: http://127.0.0.1:18099
+
+Try: musterflow dogfood-local-api --help

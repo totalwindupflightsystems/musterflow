@@ -1,0 +1,5 @@
+A connection made with --tolerate keeps that opt-in: refresh runs the same
+cosmetic-defect repair pass and reports the same tolerated-defect summary.
+Use --tolerate / --strict to change the opt-in for this run and every run after.
+      --strict[=true|false]     Parse strictly from now on, clearing a previous --tolerate opt-in
+      --tolerate[=true|false]   Repair cosmetic spec defects before parsing and keep that opt-in for later refreshes
