@@ -64,6 +64,11 @@ footer { margin-top:3rem; color:#484f58; font-size:.875rem; text-align:center; }
 .badge-type { background:#1f6feb22; color:#58a6ff; }
 .badge-score { background:#23863622; color:#3fb950; }
 .badge-tier { background:#a371f722; color:#a371f7; }
+
+/* DF-070: auth-required error state (401) */
+.auth-required { border-color:#f85149; }
+.auth-required h3 { color:#f85149; }
+.auth-required code { background:#30363d; }
 </style>
 </head>
 <body>
@@ -111,15 +116,100 @@ function esc(v) {
     .replace(/'/g, '&#39;');
 }
 
+// --- Token transport (DF-070) ---
+// The dashboard never embeds the token in the served HTML: the SPA first
+// fetches unauthenticated, and only on a 401 does it retry with a Bearer
+// token the page itself carries (a ?token=<t> query parameter, remembered in
+// sessionStorage so a pasted-token URL leaks no further than the tab). With
+// no token available, the auth-required error state renders instead of the
+// false "No APIs connected" empty state.
+var authToken = null;
+
+function resolveToken() {
+  if (authToken) return authToken;
+  try {
+    var saved = sessionStorage.getItem('musterflow_dashboard_token');
+    if (saved) { authToken = saved; return saved; }
+  } catch (e) { /* storage unavailable */ }
+  var q = new URLSearchParams(window.location.search).get('token');
+  if (q) {
+    authToken = q;
+    try { sessionStorage.setItem('musterflow_dashboard_token', q); } catch (e) { /* storage unavailable */ }
+  }
+  return authToken;
+}
+
+// fetchJSON performs one fetch and resolves {ok, status, body}.
+function fetchJSON(path, withAuth) {
+  var opts = {};
+  if (withAuth) {
+    var t = resolveToken();
+    if (t) {
+      opts.headers = { 'Authorization': 'Bearer ' + t };
+    }
+  }
+  return fetch(path, opts).then(function(r) {
+    return r.json().then(function(body) {
+      return { ok: r.ok, status: r.status, body: body };
+    });
+  });
+}
+
+// loadJSON fetches a /api path unauthenticated first; on 401 it retries with
+// the carried token (if any). A still-refused request resolves with
+// authRequired=true so callers render the auth-required state instead of
+// pretending the registry is empty.
+function loadJSON(path) {
+  return fetchJSON(path, false).then(function(res) {
+    if (res.status === 401) {
+      return fetchJSON(path, true).then(function(retry) {
+        return retry.status === 401 ? { authRequired: true } : retry;
+      });
+    }
+    return res;
+  });
+}
+
+// renderAuthRequired replaces a section's content with the loud auth-required
+// error state and guarantees the empty-registry message stays hidden.
+function renderAuthRequired(containerId, emptyElId) {
+  var el = document.getElementById(containerId);
+  var empty = document.getElementById(emptyElId);
+  if (empty) {
+    empty.classList.add('hidden');
+    empty.style.display = 'none';
+  }
+  el.innerHTML =
+    '<div class="card auth-required">' +
+    '<h3>&#128274; Authentication required</h3>' +
+    '<p>API requests returned <code>401 unauthorized</code> &mdash; this dashboard requires an auth token.</p>' +
+    '<p>Pass the token via the mcp/authorization UI or use a tokened client ' +
+    '(<code>Authorization: Bearer &lt;token&gt;</code>). ' +
+    'Supplying <code>?token=&lt;token&gt;</code> on this page also works.</p>' +
+    '</div>';
+}
+
 // --- Connected APIs ---
 (function() {
-  fetch('/api/apis')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var apis = data.apis || [];
-      var el = document.getElementById('apis');
+  var el = document.getElementById('apis');
+  el.innerHTML = '<p class="empty">Loading APIs...</p>';
+  loadJSON('/api/apis')
+    .then(function(res) {
+      // DF-070: a 401 must render the auth-required state, never an
+      // empty-registry state — the browser previously misread the refusal
+      // as "no APIs connected" while the registry held live connections.
+      if (res.authRequired) {
+        renderAuthRequired('apis', 'api-empty');
+        return;
+      }
+      if (!res.ok) {
+        el.innerHTML = '<p class="empty">Failed to load APIs: HTTP ' + esc(res.status) + '</p>';
+        return;
+      }
+      var apis = res.body.apis || [];
       if (apis.length === 0) {
         document.getElementById('api-empty').classList.remove('hidden');
+        el.innerHTML = '';
         return;
       }
       apis.forEach(function(api) {
@@ -137,7 +227,7 @@ function esc(v) {
       });
     })
     .catch(function(err) {
-      document.getElementById('apis').innerHTML =
+      el.innerHTML =
         '<p class="empty">Failed to load APIs: ' + esc(err.message) + '</p>';
     });
 })();
@@ -148,9 +238,10 @@ function toggleAPIDetail(card, id) {
     existing.classList.toggle('hidden');
     return;
   }
-  fetch('/api/apis/' + id)
-    .then(function(r) { return r.json(); })
-    .then(function(api) {
+  fetchJSON('/api/apis/' + id, true)
+    .then(function(r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      var api = r.body;
       var detail = document.createElement('div');
       detail.className = 'api-detail';
       var dateStr = api.added_at ? new Date(api.added_at).toLocaleDateString() : 'N/A';
@@ -219,9 +310,19 @@ function toggleAPIDetail(card, id) {
 // --- MCP Endpoint ---
 (function() {
   var el = document.getElementById('mcp-info');
-  fetch('/api/mcp/info')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
+  loadJSON('/api/mcp/info')
+    .then(function(res) {
+      // DF-070: the MCP info section refuses like /api/apis — a 401 renders
+      // the auth-required state rather than an empty tools message.
+      if (res.authRequired) {
+        renderAuthRequired('mcp-info', null);
+        return;
+      }
+      if (!res.ok) {
+        el.innerHTML = '<p class="empty">Failed to load MCP info: HTTP ' + esc(res.status) + '</p>';
+        return;
+      }
+      var data = res.body;
       var tools = data.tools || [];
       var html = '<div class="card">' +
         '<p><strong>Endpoint:</strong> <code>' + esc(data.endpoint || '') + '</code></p>' +
