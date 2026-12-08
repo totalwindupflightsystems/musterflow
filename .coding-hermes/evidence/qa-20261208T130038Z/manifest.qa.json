@@ -1,0 +1,62 @@
+{
+  "tick": "musterflow-qa-2026-12-08-12-34-46",
+  "project": "musterflow",
+  "agent": "1dab95d1",
+  "server": "bunker-drs-01",
+  "tested_sha": "a8a4ded0495363a6f9194fcfcd5d494cee436f55",
+  "tested_tree": "866fdd4adee911a6655a0c47a86d85cc6fa22aa8",
+  "agent_tree": "866fdd4adee911a6655a0c47a86d85cc6fa22aa8",
+  "agent_clean": true,
+  "payload_sha256": "8a65eb33dc703b5a817354846e7fe3cb340bcefef8e6a8b6ce9c4be23e9d537c",
+  "harness_sha256": "20a6a890acc098ea2f9c486b7acf490e6900733d294feb7500e138522a8e3963",
+  "completion_marker": true,
+  "collector_evidence": "/home/kara/.hermes/qa/evidence/musterflow/qa-20261208T130038Z/evidence.jsonl",
+  "collector_sha256": "18aa81b385e523aa7012832ccbdabe7c558599bb6a7ff942c3b52cc847484c4a",
+  "collector_rows": 29,
+  "agent_evidence": "agent-evidence.jsonl",
+  "agent_sha256": "cab4f277de922bdb078a3edaa6af196f68869406d115c73c68a64da0b78f78ff",
+  "agent_rows": 25,
+  "teardown": "agent 1dab95d1 absent from bunker-drs-01 all-status census; exec true returns not_found; foreign agent 36e076ea untouched",
+  "raw_cells": {
+    "fresh-install": "FAIL",
+    "lint": "OK",
+    "tests": "FAIL",
+    "docker_build": "OK",
+    "compose_config": "INFO",
+    "ci-pass": "UNVERIFIED",
+    "upgrade": "N/A",
+    "docker-deploy": "SKIPPED",
+    "ui-probe": "FAIL",
+    "chaos-disconnect": "OK",
+    "chaos-shutdown": "SKIPPED",
+    "chaos-corruption": "INFO",
+    "chaos-resource": "FAIL",
+    "chaos-errorpath": "INFO"
+  },
+  "graded_cells": {
+    "fresh-install": "UNVERIFIED (zig C++ wrapper cannot link go-duckdb libstdc++ symbols; builder supplement build passes)",
+    "lint": "OK",
+    "tests": "UNVERIFIED (same link failure; unrestricted go test ./... -count=1 passes 13/13 packages in Dockerfile builder supplement)",
+    "docker_build": "OK",
+    "compose_config": "UNVERIFIED (plugin installed after original cell; supplement reaches documented required-token fail-fast, no syntax validation result)",
+    "ci-pass": "UNVERIFIED",
+    "upgrade": "N/A (no release tags)",
+    "docker-deploy": "SKIPPED (controller live-host safety gate)",
+    "ui-probe": "UNVERIFIED (same link failure; builder supplement serves /api/health and 13549-byte dashboard HTML)",
+    "chaos-disconnect": "UNVERIFIED (false-green: NETWORK_CUT_APPLIED followed by ld.lld undefined C++ symbols, no app execution)",
+    "chaos-shutdown": "SKIPPED (controller live-host safety gate)",
+    "chaos-corruption": "UNVERIFIED (same link failure; memory.db is not referenced by product source)",
+    "chaos-resource": "UNVERIFIED (same link failure; no OOM signature)",
+    "chaos-errorpath": "UNVERIFIED (same link failure; probe_started=no)"
+  },
+  "supplements": {
+    "full_suite": "docker run --rm -v $HOME/qa-musterflow:/src -w /src musterflow-qa-builder go test ./... -count=1; rc=0; 13/13 packages ok",
+    "install_ui": "same builder: go build -o /tmp/mf ./cmd/musterflow; HOME=/tmp/qahome /tmp/mf start; GET /api/health 200 {connected_apis:0,status:ok}; GET / 200, 13549 bytes; graceful shutdown",
+    "compose": "docker compose config rc=1 solely because documented MUSTERFLOW_DASHBOARD_TOKEN is unset; YAML interpolation result not obtained"
+  },
+  "limitations": [
+    "Native C++ toolchain missing libstdc++ development libraries on agent; sudo unavailable, so no native rerun.",
+    "Compose deploy/shutdown remain skipped by controller safety gate.",
+    "Hosted CI replay and upgrade path not exercised."
+  ]
+}

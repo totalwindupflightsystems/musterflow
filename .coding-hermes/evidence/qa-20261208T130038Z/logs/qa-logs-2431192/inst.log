@@ -1,0 +1,1024 @@
+go: downloading github.com/spf13/cobra v1.10.2
+go: downloading golang.org/x/term v0.48.0
+go: downloading github.com/wojons/muster v0.1.2-0.20261125025543-20f6287d4465
+go: downloading github.com/getkin/kin-openapi v0.153.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading go.starlark.net v0.0.0-20261021141710-4f4267fb140d
+go: downloading github.com/parquet-go/parquet-go v0.32.1
+go: downloading github.com/marcboeker/go-duckdb v1.8.5
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/spf13/pflag v1.1.0
+go: downloading github.com/go-openapi/jsonpointer v1.0.3
+go: downloading github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
+go: downloading go.yaml.in/yaml/v4 v4.0.0
+go: downloading go.opentelemetry.io/otel v1.47.0
+go: downloading go.opentelemetry.io/otel/trace v1.47.0
+go: downloading github.com/xeipuuv/gojsonschema v1.2.0
+go: downloading github.com/tetratelabs/wazero v1.12.0
+go: downloading golang.org/x/crypto v0.59.0
+go: downloading golang.org/x/text v0.44.0
+go: downloading github.com/prometheus/client_golang v1.25.0
+go: downloading github.com/prometheus/common v0.74.0
+go: downloading github.com/rs/zerolog v1.35.1
+go: downloading github.com/quic-go/quic-go v0.65.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/parquet-go/bitpack v1.1.0
+go: downloading github.com/parquet-go/jsonlite v1.5.5
+go: downloading github.com/twpayne/go-geom v1.7.0
+go: downloading google.golang.org/protobuf v1.36.12
+go: downloading github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415
+go: downloading github.com/godbus/dbus/v5 v5.2.4
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/prometheus/client_model v0.6.3
+go: downloading github.com/prometheus/procfs v0.23.0
+go: downloading github.com/mattn/go-colorable v0.1.16
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading github.com/pandatix/go-abnf v0.5.5
+go: downloading github.com/quic-go/qpack v0.6.0
+go: downloading golang.org/x/net v0.63.0
+go: downloading github.com/andybalholm/brotli v1.3.0
+go: downloading github.com/klauspost/compress v1.20.5
+go: downloading github.com/pierrec/lz4/v4 v4.1.33
+go: downloading github.com/xeipuuv/gojsonpointer v0.0.0-20190905194746-02993c407bfb
+go: downloading github.com/mattn/go-isatty v0.0.24
+go: downloading github.com/apache/arrow-go/v18 v18.9.0
+go: downloading github.com/go-viper/mapstructure/v2 v2.5.0
+go: downloading golang.org/x/exp v0.0.0-20261120130654-b6de8d37927a
+go: downloading github.com/goccy/go-json v0.12.0
+go: downloading github.com/zeebo/xxh3 v1.1.0
+go: downloading github.com/google/flatbuffers v25.12.19+incompatible
+go: downloading github.com/klauspost/cpuid/v2 v2.4.2
+# github.com/totalwindupflightsystems/musterflow/cmd/musterflow
+/home/bunker-1dab95d1/tools/go/pkg/tool/linux_amd64/link: running cc failed: exit status 1
+/home/bunker-1dab95d1/tools/bin/cc -m64 -Wl,--build-id=0x9e5237c9163b5344e44619b38b52c617e7214927 -o $WORK/b001/exe/a.out -rdynamic -Qunused-arguments -Wl,--compress-debug-sections=zlib /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/go.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000000.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000001.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000002.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000003.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000004.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000005.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000006.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000007.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000008.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000009.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000010.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000011.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000012.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000013.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000014.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000015.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000016.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000017.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000018.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000019.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000020.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000021.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000022.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000023.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000024.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000025.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000026.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000027.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000028.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000029.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000030.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000031.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000032.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000033.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000034.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000035.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000036.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000037.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000038.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000039.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000040.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000041.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000042.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000043.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000044.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000045.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000046.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000047.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000048.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000049.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000050.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000051.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000052.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000053.o /home/bunker-1dab95d1/.bunker-qa/tmp/go-link-1983626179/000054.o -O2 -g -lresolv -O2 -g -lpthread -O2 -g -lduckdb -lstdc++ -lm -ldl -L/home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64 -O2 -g -O2 -g -no-pie
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_create(unsigned long&, unsigned long)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_construct<char*>(char*, char*, std::forward_iterator_tag) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(char const*, std::allocator<char> const&) (.isra.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(char const*, std::allocator<char> const&) (.isra.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1873 more times
+
+ld.lld: error: undefined symbol: std::__throw_logic_error(char const*)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_construct<char*>(char*, char*, std::forward_iterator_tag) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(char const*, std::allocator<char> const&) (.isra.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(char const*, std::allocator<char> const&) (.isra.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1332 more times
+
+ld.lld: error: undefined symbol: std::basic_ostream<char, std::char_traits<char>>& std::__ostream_insert<char, std::char_traits<char>>(std::basic_ostream<char, std::char_traits<char>>&, char const*, long)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RenderTopLayer(duckdb::RenderTree&, std::ostream&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RenderTopLayer(duckdb::RenderTree&, std::ostream&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RenderTopLayer(duckdb::RenderTree&, std::ostream&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1380 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_replace(unsigned long, unsigned long, char const*, unsigned long)
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::Bind(duckdb::DelimGetRef&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1210 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::TryFindBinding(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::ArrowSchemaMetadata::ArrowSchemaMetadata(char const*)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::BindWithReplacementScan(duckdb::ClientContext&, duckdb::BaseTableRef&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 917 more times
+
+ld.lld: error: undefined symbol: std::basic_ios<char, std::char_traits<char>>::clear(std::_Ios_Iostate)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RenderTopLayer(duckdb::RenderTree&, std::ostream&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RenderTopLayer(duckdb::RenderTree&, std::ostream&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RenderTopLayer(duckdb::RenderTree&, std::ostream&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 40 more times
+
+ld.lld: error: undefined symbol: std::__throw_length_error(char const*)
+>>> referenced by ub_duckdb_common_arrow_appender.cpp
+>>>               ub_duckdb_common_arrow_appender.cpp.o:(void std::vector<duckdb::Vector, std::allocator<duckdb::Vector>>::_M_realloc_insert<duckdb::LogicalType const&, unsigned long&>(__gnu_cxx::__normal_iterator<duckdb::Vector*, std::vector<duckdb::Vector, std::allocator<duckdb::Vector>>>, duckdb::LogicalType const&, unsigned long&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::TryFindBinding(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::IndexScanInitGlobal(duckdb::ClientContext&, duckdb::TableFunctionInitInput&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 2114 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_append(char const*, unsigned long)
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::TryFindBinding(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::TryFindBinding(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::TryFindBinding(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 2021 more times
+
+ld.lld: error: undefined symbol: std::__throw_out_of_range_fmt(char const*, ...)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::TextTreeRenderer::RemovePadding(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::Binder::ExpandStarExpression(duckdb::unique_ptr<duckdb::ParsedExpression, std::default_delete<duckdb::ParsedExpression>, true>, duckdb::vector<duckdb::unique_ptr<duckdb::ParsedExpression, std::default_delete<duckdb::ParsedExpression>, true>, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::Binder::ExpandStarExpression(duckdb::unique_ptr<duckdb::ParsedExpression, std::default_delete<duckdb::ParsedExpression>, true>, duckdb::vector<duckdb::unique_ptr<duckdb::ParsedExpression, std::default_delete<duckdb::ParsedExpression>, true>, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 207 more times
+
+ld.lld: error: undefined symbol: std::__throw_system_error(int)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::WriteCSVRotateNextFile(duckdb::GlobalFunctionData&, duckdb::FunctionData&, duckdb::optional_idx const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::SequenceCatalogEntry::GetData() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::SequenceCatalogEntry::CurrentValue()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 528 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::find(char, unsigned long) const
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::AddEscapes(char, char, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::AddEscapes(char, char, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::SubstringDetection(char, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 18 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::AddEscapes(char, char, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::AddEscapes(char, char, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::AddEscapes(char, char, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 65 more times
+
+ld.lld: error: undefined symbol: std::ios_base::ios_base()
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::PhysicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 200 more times
+
+ld.lld: error: undefined symbol: vtable for std::basic_ios<char, std::char_traits<char>>
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 523 more times
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::PhysicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 28 more times
+
+ld.lld: error: undefined symbol: std::basic_ios<char, std::char_traits<char>>::init(std::basic_streambuf<char, std::char_traits<char>>*)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 433 more times
+
+ld.lld: error: undefined symbol: std::_Hash_bytes(void const*, unsigned long, unsigned long)
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::ArrowSchemaMetadata::GetOption(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(std::pair<std::__detail::_Node_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, true, true>, bool> std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::__detail::_Identity, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true>>::_M_emplace<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::integral_constant<bool, true>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&&) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TableCatalogEntry::ColumnsToSQL[abi:cxx11](duckdb::ColumnList const&, duckdb::vector<duckdb::unique_ptr<duckdb::Constraint, std::default_delete<duckdb::Constraint>, true>, true> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 108 more times
+
+ld.lld: error: undefined symbol: vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 144 more times
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::compare(char const*) const
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::GetSQLValueFunctionName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::GetSQLValueFunctionName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::GetSQLValueFunctionName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 795 more times
+
+ld.lld: error: undefined symbol: vtable for std::basic_streambuf<char, std::char_traits<char>>
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 363 more times
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::locale::locale()
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::PhysicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 198 more times
+
+ld.lld: error: undefined symbol: vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 353 more times
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::locale::~locale()
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::PhysicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 228 more times
+
+ld.lld: error: undefined symbol: std::ios_base::~ios_base()
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::LogicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::JSONTreeRenderer::ToString[abi:cxx11](duckdb::PhysicalOperator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 410 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::reserve(unsigned long)
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::ExpressionBinder::TryBindLambdaOrJson(duckdb::FunctionExpression&, unsigned long, duckdb::CatalogEntry&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::ReadCSVReplacement(duckdb::ClientContext&, duckdb::ReplacementScanInput&, duckdb::optional_ptr<duckdb::ReplacementScanData, true>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::SetArrowFormat(duckdb::DuckDBArrowSchemaHolder&, ArrowSchema&, duckdb::LogicalType const&, duckdb::ClientProperties const&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 68 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_erase(unsigned long, unsigned long)
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::SetArrowFormat(duckdb::DuckDBArrowSchemaHolder&, ArrowSchema&, duckdb::LogicalType const&, duckdb::ClientProperties const&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_optimizer_rules.cpp
+>>>               ub_duckdb_optimizer_rules.cpp.o:(duckdb::LikeOptimizationRule::ApplyRule(duckdb::BoundFunctionExpression&, duckdb::ScalarFunction, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_secret.cpp
+>>>               ub_duckdb_main_secret.cpp.o:(duckdb::SecretManager::DropSecretByName(duckdb::CatalogTransaction, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb::OnEntryNotFound, duckdb::SecretPersistType, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 8 more times
+
+ld.lld: error: undefined symbol: std::__detail::_List_node_base::_M_hook(std::__detail::_List_node_base*)
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::SetArrowFormat(duckdb::DuckDBArrowSchemaHolder&, ArrowSchema&, duckdb::LogicalType const&, duckdb::ClientProperties const&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::SetArrowMapFormat(duckdb::DuckDBArrowSchemaHolder&, ArrowSchema&, duckdb::LogicalType const&, duckdb::ClientProperties const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::SetArrowMapFormat(duckdb::DuckDBArrowSchemaHolder&, ArrowSchema&, duckdb::LogicalType const&, duckdb::ClientProperties const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 11 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&&)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::ReadCSVReplacement(duckdb::ClientContext&, duckdb::ReplacementScanInput&, duckdb::optional_ptr<duckdb::ReplacementScanData, true>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::ReadCSVReplacement(duckdb::ClientContext&, duckdb::ReplacementScanInput&, duckdb::optional_ptr<duckdb::ReplacementScanData, true>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::ReadCSVReplacement(duckdb::ClientContext&, duckdb::ReplacementScanInput&, duckdb::optional_ptr<duckdb::ReplacementScanData, true>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 274 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::replace(unsigned long, unsigned long, char const*, unsigned long)
+>>> referenced by ub_duckdb_common_arrow.cpp
+>>>               ub_duckdb_common_arrow.cpp.o:(duckdb::SetArrowFormat(duckdb::DuckDBArrowSchemaHolder&, ArrowSchema&, duckdb::LogicalType const&, duckdb::ClientProperties const&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::ColumnMetaData::printTo(std::ostream&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::ColumnMetaData::printTo(std::ostream&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::ostream& std::ostream::_M_insert<long>(long)
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::SequenceCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::SequenceCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::SequenceCatalogEntry::ToSQL[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 7 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_replace_aux(unsigned long, unsigned long, unsigned long, char)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 16 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::assign(char const*)
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::ExpressionBinder::BindExpression(duckdb::OperatorExpression&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::ExpressionBinder::BindExpression(duckdb::OperatorExpression&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::ExpressionBinder::BindExpression(duckdb::OperatorExpression&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 92 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>::basic_ostringstream()
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::GetArrowLogicalTypeNoDictionary(ArrowSchema&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 39 more times
+
+ld.lld: error: undefined symbol: std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(std::pair<std::__detail::_Node_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, true, true>, bool> std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::__detail::_Identity, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true>>::_M_emplace<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::integral_constant<bool, true>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&&) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(std::pair<std::__detail::_Node_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, true, true>, bool> std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::__detail::_Identity, duckdb::CaseInsensitiveStringEquality, duckdb::CaseInsensitiveStringHashFunction, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true>>::_M_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__detail::_AllocNode<std::allocator<std::__detail::_Hash_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, true>>>>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__detail::_AllocNode<std::allocator<std::__detail::_Hash_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, true>>> const&, std::integral_constant<bool, true>, unsigned long) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::BindPivot(duckdb::PivotRef&, duckdb::vector<duckdb::unique_ptr<duckdb::ParsedExpression, std::default_delete<duckdb::ParsedExpression>, true>, true>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 301 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::find(char const*, unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(duckdb::ExpressionBinder::ReplaceMacroParameters(duckdb::unique_ptr<duckdb::ParsedExpression, std::default_delete<duckdb::ParsedExpression>, true>&, duckdb::vector<std::unordered_set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_operator_persistent.cpp
+>>>               ub_duckdb_operator_persistent.cpp.o:(duckdb::PhysicalCopyToFile::GetNonTmpFile(duckdb::ClientContext&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(bool duckdb_httplib::detail::prepare_content_receiver<duckdb_httplib::Request, bool duckdb_httplib::detail::read_content<duckdb_httplib::Request>(duckdb_httplib::Stream&, duckdb_httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::'lambda'(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)>(duckdb_httplib::Request&, int&, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool, bool duckdb_httplib::detail::read_content<duckdb_httplib::Request>(duckdb_httplib::Stream&, duckdb_httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::'lambda'(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&))) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 12 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>::str() const
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::GetArrowLogicalTypeNoDictionary(ArrowSchema&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 47 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_ostringstream()
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::GetArrowLogicalTypeNoDictionary(ArrowSchema&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 218 more times
+
+ld.lld: error: undefined symbol: std::ostream& std::ostream::_M_insert<unsigned long>(unsigned long)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::CSVSniffFunction(duckdb::ClientContext&, duckdb::TableFunctionInput&, duckdb::DataChunk&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by column_reader.cpp
+>>>               column_reader.cpp.o:(void duckdb::BssDecoder::GetBatch<float>(unsigned char*, unsigned int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by column_reader.cpp
+>>>               column_reader.cpp.o:(void duckdb::BssDecoder::GetBatch<float>(unsigned char*, unsigned int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 26 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::basic_stringstream()
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TableCatalogEntry::ColumnsToSQL[abi:cxx11](duckdb::ColumnList const&, duckdb::vector<duckdb::unique_ptr<duckdb::Constraint, std::default_delete<duckdb::Constraint>, true>, true> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_operator_persistent.cpp
+>>>               ub_duckdb_operator_persistent.cpp.o:(duckdb::PhysicalExport::GetData(duckdb::ExecutionContext&, duckdb::DataChunk&, duckdb::OperatorSourceInput&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_operator_persistent.cpp
+>>>               ub_duckdb_operator_persistent.cpp.o:(duckdb::PhysicalExport::GetData(duckdb::ExecutionContext&, duckdb::DataChunk&, duckdb::OperatorSourceInput&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 18 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_stringstream()
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TableCatalogEntry::ColumnsToSQL[abi:cxx11](duckdb::ColumnList const&, duckdb::vector<duckdb::unique_ptr<duckdb::Constraint, std::default_delete<duckdb::Constraint>, true>, true> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::TypeCatalogEntry::ToSQL[abi:cxx11]() const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(duckdb::SequenceCatalogEntry::ToSQL[abi:cxx11]() const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 64 more times
+
+ld.lld: error: undefined symbol: std::__throw_out_of_range(char const*)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::ProduceArrowScan(duckdb::ArrowScanFunctionData const&, duckdb::vector<unsigned long, true> const&, duckdb::TableFilterSet*)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::ArrowTableFunction::ArrowToDuckDB(duckdb::ArrowScanLocalState&, std::unordered_map<unsigned long, duckdb::unique_ptr<duckdb::ArrowType, std::default_delete<duckdb::ArrowType>, true>, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, duckdb::unique_ptr<duckdb::ArrowType, std::default_delete<duckdb::ArrowType>, true>>>> const&, duckdb::DataChunk&, unsigned long, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 38 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::append(char const*)
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(duckdb::Binder::Bind(duckdb::JoinRef&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_statement.cpp
+>>>               ub_duckdb_statement.cpp.o:(duckdb::CopyDatabaseStatement::ToString[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_statement.cpp
+>>>               ub_duckdb_statement.cpp.o:(duckdb::CopyDatabaseStatement::ToString[abi:cxx11]() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 322 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_construct(unsigned long, char)
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::AdjustTextForRendering(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::AdjustTextForRendering(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::AdjustTextForRendering(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 65 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::substr(unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::GetArrowLogicalTypeNoDictionary(ArrowSchema&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::GetArrowLogicalTypeNoDictionary(ArrowSchema&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(duckdb::GetArrowLogicalTypeNoDictionary(ArrowSchema&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 6 more times
+
+ld.lld: error: undefined symbol: std::ios_base::Init::Init()
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(_GLOBAL__sub_I_ub_duckdb_bind_expression.cpp) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(_GLOBAL__sub_I_ub_duckdb_bind_tableref.cpp) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(_GLOBAL__sub_I_ub_duckdb_catalog_entries.cpp) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 110 more times
+
+ld.lld: error: undefined symbol: std::ios_base::Init::~Init()
+>>> referenced by ub_duckdb_bind_expression.cpp
+>>>               ub_duckdb_bind_expression.cpp.o:(_GLOBAL__sub_I_ub_duckdb_bind_expression.cpp) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_bind_tableref.cpp
+>>>               ub_duckdb_bind_tableref.cpp.o:(_GLOBAL__sub_I_ub_duckdb_bind_tableref.cpp) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog_entries.cpp
+>>>               ub_duckdb_catalog_entries.cpp.o:(_GLOBAL__sub_I_ub_duckdb_catalog_entries.cpp) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 110 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::~basic_string()
+>>> referenced by ub_duckdb_common_tree_renderer.cpp
+>>>               ub_duckdb_common_tree_renderer.cpp.o:(duckdb::RenderRecursive(duckdb_yyjson::yyjson_mut_doc*, duckdb::RenderTree&, unsigned long, unsigned long) (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by json_serialize_plan.cpp
+>>>               json_serialize_plan.cpp.o:(duckdb::JsonSerializePlanFunction(duckdb::DataChunk&, duckdb::ExpressionState&, duckdb::Vector&)::'lambda'(duckdb::string_t)::operator()(duckdb::string_t) const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by json_serialize_plan.cpp
+>>>               json_serialize_plan.cpp.o:(duckdb::JsonSerializePlanFunction(duckdb::DataChunk&, duckdb::ExpressionState&, duckdb::Vector&)::'lambda'(duckdb::string_t)::operator()(duckdb::string_t) const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 47 more times
+
+ld.lld: error: undefined symbol: std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::VectorToGroupingSet(duckdb::vector<unsigned long, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::AddCubeSets(std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>> const&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::Transformer::TransformGroupByNode(duckdb_libpgquery::PGNode&, duckdb::GroupingExpressionMap&, duckdb::SelectNode&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 108 more times
+
+ld.lld: error: undefined symbol: std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::VectorToGroupingSet(duckdb::vector<unsigned long, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::AddCubeSets(std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>> const&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::Transformer::TransformGroupByNode(duckdb_libpgquery::PGNode&, duckdb::GroupingExpressionMap&, duckdb::SelectNode&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 165 more times
+
+ld.lld: error: undefined symbol: std::_Rb_tree_increment(std::_Rb_tree_node_base const*)
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::AddCubeSets(std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>> const&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::Transformer::TransformGroupByNode(duckdb_libpgquery::PGNode&, duckdb::GroupingExpressionMap&, duckdb::SelectNode&, duckdb::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, true>&) (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_helpers.cpp
+>>>               ub_duckdb_transformer_helpers.cpp.o:(duckdb::Transformer::TransformGroupBy(duckdb::optional_ptr<duckdb_libpgquery::PGList, true>, duckdb::SelectNode&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 63 more times
+
+ld.lld: error: undefined symbol: std::__throw_invalid_argument(char const*)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(unsigned long long __gnu_cxx::__stoa<unsigned long long, unsigned long long, char, int>(unsigned long long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::ClientImpl::read_response_line(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 5 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::compare(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&) const
+>>> referenced by ub_duckdb_table_func_system.cpp
+>>>               ub_duckdb_table_func_system.cpp.o:(duckdb::DuckDBExtensionsInit(duckdb::ClientContext&, duckdb::TableFunctionInitInput&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_table_func_system.cpp
+>>>               ub_duckdb_table_func_system.cpp.o:(std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_table_func_system.cpp
+>>>               ub_duckdb_table_func_system.cpp.o:(std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExtensionInformation>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 17 more times
+
+ld.lld: error: undefined symbol: std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(std::_Rb_tree<duckdb::LogicalTypeId, std::pair<duckdb::LogicalTypeId const, duckdb::Value>, std::_Select1st<std::pair<duckdb::LogicalTypeId const, duckdb::Value>>, std::less<duckdb::LogicalTypeId>, std::allocator<std::pair<duckdb::LogicalTypeId const, duckdb::Value>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<duckdb::LogicalTypeId const, duckdb::Value>>, duckdb::LogicalTypeId const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_table_func_system.cpp
+>>>               ub_duckdb_table_func_system.cpp.o:(duckdb::DuckDBExtensionsInit(duckdb::ClientContext&, duckdb::TableFunctionInitInput&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_func_table.cpp
+>>>               ub_duckdb_func_table.cpp.o:(std::_Rb_tree<duckdb::LogicalTypeId, std::pair<duckdb::LogicalTypeId const, bool>, std::_Select1st<std::pair<duckdb::LogicalTypeId const, bool>>, std::less<duckdb::LogicalTypeId>, std::allocator<std::pair<duckdb::LogicalTypeId const, bool>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<duckdb::LogicalTypeId const, bool>>, duckdb::LogicalTypeId const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 99 more times
+
+ld.lld: error: undefined symbol: std::__throw_bad_function_call()
+>>> referenced by ub_duckdb_storage_table.cpp
+>>>               ub_duckdb_storage_table.cpp.o:(duckdb::ColumnDataCheckpointer::ScanSegments(std::function<void (duckdb::Vector&, unsigned long)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage_table.cpp
+>>>               ub_duckdb_storage_table.cpp.o:(duckdb::RowGroupCollection::Scan(duckdb::DuckTransaction&, duckdb::vector<unsigned long, true> const&, std::function<bool (duckdb::DataChunk&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::DataTable::ScanTableSegment(unsigned long, unsigned long, std::function<void (duckdb::DataChunk&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 130 more times
+
+ld.lld: error: undefined symbol: std::__detail::_Prime_rehash_policy::_M_next_bkt(unsigned long) const
+>>> referenced by ub_duckdb_transformer_statement.cpp
+>>>               ub_duckdb_transformer_statement.cpp.o:(std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExplainFormat>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExplainFormat>>, std::__detail::_Select1st, duckdb::CaseInsensitiveStringEquality, duckdb::CaseInsensitiveStringHashFunction, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>>::_Hashtable<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExplainFormat> const*>(std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExplainFormat> const*, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExplainFormat> const*, unsigned long, duckdb::CaseInsensitiveStringHashFunction const&, std::__detail::_Mod_range_hashing const&, std::__detail::_Default_ranged_hash const&, duckdb::CaseInsensitiveStringEquality const&, std::__detail::_Select1st const&, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, duckdb::ExplainFormat>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_transformer_statement.cpp
+>>>               ub_duckdb_transformer_statement.cpp.o:(std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::__detail::_Identity, duckdb::CaseInsensitiveStringEquality, duckdb::CaseInsensitiveStringHashFunction, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true>>::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const*>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const*, unsigned long, duckdb::CaseInsensitiveStringHashFunction const&, std::__detail::_Mod_range_hashing const&, std::__detail::_Default_ranged_hash const&, duckdb::CaseInsensitiveStringEquality const&, std::__detail::_Identity const&, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_table_func_system.cpp
+>>>               ub_duckdb_table_func_system.cpp.o:(duckdb::TestVectorDictionary::Generate(duckdb::TestVectorInfo&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 20 more times
+
+ld.lld: error: undefined symbol: std::chrono::_V2::steady_clock::now()
+>>> referenced by ub_duckdb_storage_buffer.cpp
+>>>               ub_duckdb_storage_buffer.cpp.o:(duckdb::BufferPool::PurgeAgedBlocks(unsigned int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage_buffer.cpp
+>>>               ub_duckdb_storage_buffer.cpp.o:(duckdb::BufferPool::AddToEvictionQueue(duckdb::shared_ptr<duckdb::BlockHandle, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::Executor::WaitForTask()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 4 more times
+
+ld.lld: error: undefined symbol: std::_Rb_tree_rebalance_for_erase(std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::PartialBlockManager::GetPartialBlock(unsigned long, duckdb::unique_ptr<duckdb::PartialBlock, std::default_delete<duckdb::PartialBlock>, true>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::SingleFileBlockManager::GetFreeBlockId() (.localalias)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::BlockIndexManager::GetNewBlockIndexInternal()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 21 more times
+
+ld.lld: error: undefined symbol: std::_Rb_tree_decrement(std::_Rb_tree_node_base const*)
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::BlockIndexManager::RemoveIndex(unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::BlockIndexManager::RemoveIndex(unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_storage.cpp
+>>>               ub_duckdb_storage.cpp.o:(duckdb::SingleFileBlockManager::TrimFreeBlocks()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 6 more times
+
+ld.lld: error: undefined symbol: std::chrono::_V2::system_clock::now()
+>>> referenced by ub_duckdb_progress_bar.cpp
+>>>               ub_duckdb_progress_bar.cpp.o:(duckdb::ProgressBar::Start()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_progress_bar.cpp
+>>>               ub_duckdb_progress_bar.cpp.o:(duckdb::ProgressBar::ShouldPrint(bool) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::Executor::WaitForTask()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 18 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, unsigned long, unsigned long)
+>>> referenced by ub_duckdb_planner_expression.cpp
+>>>               ub_duckdb_planner_expression.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> duckdb::OperatorExpression::ToString<duckdb::BoundOperatorExpression, duckdb::Expression>(duckdb::BoundOperatorExpression const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::runtime_error::runtime_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
+>>> referenced by pg_functions.cpp
+>>>               pg_functions.cpp.o:(duckdb_libpgquery::ereport(int, ...) (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by column_reader.cpp
+>>>               column_reader.cpp.o:(duckdb::MiniZStream::FormatException(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>) (.isra.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by column_reader.cpp
+>>>               column_reader.cpp.o:(duckdb::ColumnReader::DecompressInternal(duckdb_parquet::format::CompressionCodec::type, unsigned char const*, unsigned long, unsigned char*, unsigned long) (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 5 more times
+
+ld.lld: error: undefined symbol: std::condition_variable::condition_variable()
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::Executor::Executor(duckdb::ClientContext&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::condition_variable::wait(std::unique_lock<std::mutex>&)
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::InterruptDoneSignalState::Await()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::condition_variable::~condition_variable()
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::Executor::~Executor()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::thread::join()
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::TaskScheduler::RelaunchThreadsInternal(int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb::ExtensionHelper::CheckExtensionSignature(duckdb::FileHandle&, duckdb::ParsedExtensionMetaData&, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>, void (*)())
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::TaskScheduler::RelaunchThreadsInternal(int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb::ExtensionHelper::CheckExtensionSignature(duckdb::FileHandle&, duckdb::ParsedExtensionMetaData&, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void std::vector<std::thread, std::allocator<std::thread>>::_M_realloc_insert<void (&)(duckdb::FileHandle*, unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*), duckdb::FileHandle*, unsigned long&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*>(__gnu_cxx::__normal_iterator<std::thread*, std::vector<std::thread, std::allocator<std::thread>>>, void (&)(duckdb::FileHandle*, unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*), duckdb::FileHandle*&&, unsigned long&, unsigned long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*&&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::condition_variable::notify_one()
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::Executor::SignalTaskRescheduled(std::lock_guard<std::mutex>&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::condition_variable::notify_all()
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(duckdb::InterruptDoneSignalState::Signal()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::thread::_State::~_State()
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(duckdb::TaskScheduler*, std::atomic<bool>*), duckdb::TaskScheduler*, std::atomic<bool>*>>>::~_State_impl()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(duckdb::TaskScheduler*, std::atomic<bool>*), duckdb::TaskScheduler*, std::atomic<bool>*>>>::~_State_impl()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(duckdb::FileHandle*, unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*), duckdb::FileHandle*, unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*>>>::~_State_impl()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1 more times
+
+ld.lld: error: undefined symbol: typeinfo for std::thread::_State
+>>> referenced by ub_duckdb_parallel.cpp
+>>>               ub_duckdb_parallel.cpp.o:(typeinfo for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(duckdb::TaskScheduler*, std::atomic<bool>*), duckdb::TaskScheduler*, std::atomic<bool>*>>>) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(typeinfo for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(duckdb::FileHandle*, unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*), duckdb::FileHandle*, unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*>>>) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: VTT for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>
+>>> referenced by ub_duckdb_operator_csv_table_function.cpp
+>>>               ub_duckdb_operator_csv_table_function.cpp.o:(duckdb::FillScanErrorTable(duckdb::InternalAppender&, unsigned long, unsigned long, duckdb::CSVFileScan&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_operator_persistent.cpp
+>>>               ub_duckdb_operator_persistent.cpp.o:(duckdb::CSVRejectsTable::GetOrCreate(duckdb::ClientContext&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::TimeUnit::printTo(std::ostream&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 159 more times
+
+ld.lld: error: undefined symbol: vtable for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>
+>>> referenced by ub_duckdb_operator_csv_table_function.cpp
+>>>               ub_duckdb_operator_csv_table_function.cpp.o:(duckdb::FillScanErrorTable(duckdb::InternalAppender&, unsigned long, unsigned long, duckdb::CSVFileScan&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_operator_csv_table_function.cpp
+>>>               ub_duckdb_operator_csv_table_function.cpp.o:(duckdb::FillScanErrorTable(duckdb::InternalAppender&, unsigned long, unsigned long, duckdb::CSVFileScan&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_operator_persistent.cpp
+>>>               ub_duckdb_operator_persistent.cpp.o:(duckdb::CSVRejectsTable::GetOrCreate(duckdb::ClientContext&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 322 more times
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
+>>> referenced by json_serialize_plan.cpp
+>>>               json_serialize_plan.cpp.o:(duckdb::JsonSerializePlanFunction(duckdb::DataChunk&, duckdb::ExpressionState&, duckdb::Vector&)::'lambda'(duckdb::string_t)::operator()(duckdb::string_t) const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::resize(unsigned long, char)
+>>> referenced by snappy.cc
+>>>               snappy.cc.o:(duckdb_snappy::Uncompress(char const*, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by snappy.cc
+>>>               snappy.cc.o:(duckdb_snappy::Compress(char const*, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by snappy.cc
+>>>               snappy.cc.o:(duckdb_snappy::Compress(char const*, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 11 more times
+
+ld.lld: error: undefined symbol: std::ostream::operator<<(int)
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::operator<<(std::ostream&, duckdb_parquet::format::Type::type const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::operator<<(std::ostream&, duckdb_parquet::format::ConvertedType::type const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::operator<<(std::ostream&, duckdb_parquet::format::FieldRepetitionType::type const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 47 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::swap(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::swap(duckdb_parquet::format::Statistics&, duckdb_parquet::format::Statistics&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::swap(duckdb_parquet::format::Statistics&, duckdb_parquet::format::Statistics&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::swap(duckdb_parquet::format::Statistics&, duckdb_parquet::format::Statistics&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 25 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::push_back(char)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::decode_url(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, bool) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::decode_url(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, bool) (.constprop.0)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::decode_url(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 5 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::copy(char*, unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::BufferStream::read(char*, unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: vtable for std::ostream
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::DataSink::DataSink()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::DataSink::~DataSink()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(bool duckdb_httplib::detail::process_multipart_ranges_data<bool duckdb_httplib::detail::write_multipart_ranges_data<duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'()>(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'() const&)::'lambda'(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&), bool duckdb_httplib::detail::write_multipart_ranges_data<duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'()>(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'() const&)::'lambda0'(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&), bool duckdb_httplib::detail::write_multipart_ranges_data<duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'()>(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'() const&)::'lambda1'(unsigned long, unsigned long)>(duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'(), bool duckdb_httplib::detail::write_multipart_ranges_data<duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'()>(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'() const&)::'lambda0'(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&), bool duckdb_httplib::detail::write_multipart_ranges_data<duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'()>(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb_httplib::Server::write_content_with_provider(duckdb_httplib::Stream&, duckdb_httplib::Request const&, duckdb_httplib::Response&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)::'lambda'() const&)::'lambda1'(unsigned long, unsigned long))) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::rfind(char const*, unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::encoding_type(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::read_content_core(duckdb_httplib::Stream&, duckdb_httplib::Request&, duckdb_httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (duckdb_httplib::MultipartFormData const&)>, std::function<bool (char const*, unsigned long)>) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::read_content_core(duckdb_httplib::Stream&, duckdb_httplib::Request&, duckdb_httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (duckdb_httplib::MultipartFormData const&)>, std::function<bool (char const*, unsigned long)>) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 3 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::append(char const*, unsigned long)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::ClientImpl::write_request(duckdb_httplib::Stream&, duckdb_httplib::Request&, bool, duckdb_httplib::Error&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::random_device::_M_init(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::make_multipart_data_boundary[abi:cxx11]()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GenerateRandomName[abi:cxx11](unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::RandomEngine::RandomEngine(long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::random_device::_M_getval()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::make_multipart_data_boundary[abi:cxx11]()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::make_multipart_data_boundary[abi:cxx11]()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::make_multipart_data_boundary[abi:cxx11]()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 4 more times
+
+ld.lld: error: undefined symbol: std::random_device::_M_fini()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::make_multipart_data_boundary[abi:cxx11]()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::detail::make_multipart_data_boundary[abi:cxx11]()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GenerateRandomName[abi:cxx11](unsigned long)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 3 more times
+
+ld.lld: error: undefined symbol: std::ostream::operator<<(short)
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(duckdb_parquet::format::RowGroup::printTo(std::ostream&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: VTT for std::basic_ofstream<char, std::char_traits<char>>
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: vtable for std::basic_ofstream<char, std::char_traits<char>>
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 5 more times
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::basic_filebuf<char, std::char_traits<char>>::basic_filebuf()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_filebuf<char, std::char_traits<char>>::open(char const*, std::_Ios_Openmode)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_filebuf<char, std::char_traits<char>>::close()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1 more times
+
+ld.lld: error: undefined symbol: vtable for std::basic_filebuf<char, std::char_traits<char>>
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+
+ld.lld: error: undefined symbol: std::__basic_file<char>::~__basic_file()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_ofstream<char, std::char_traits<char>>::~basic_ofstream()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_filebuf<char, std::char_traits<char>>::~basic_filebuf()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(void duckdb::HTTPLogger::Log<duckdb_httplib::Request, duckdb_httplib::Response>(duckdb_httplib::Request const&, duckdb_httplib::Response const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::QueryProfiler::WriteToFile(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) const (.cold)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::compare(unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&) const
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::handle_file_request(duckdb_httplib::Request const&, duckdb_httplib::Response&, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::compare(unsigned long, unsigned long, char const*) const
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::handle_file_request(duckdb_httplib::Request const&, duckdb_httplib::Response&, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::handle_file_request(duckdb_httplib::Request const&, duckdb_httplib::Response&, bool)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__exception_ptr::exception_ptr::exception_ptr(std::__exception_ptr::exception_ptr const&)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::process_request(duckdb_httplib::Stream&, bool, bool&, std::function<void (duckdb_httplib::Request&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::process_request(duckdb_httplib::Stream&, bool, bool&, std::function<void (duckdb_httplib::Request&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__exception_ptr::exception_ptr::~exception_ptr()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::process_request(duckdb_httplib::Stream&, bool, bool&, std::function<void (duckdb_httplib::Request&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::process_request(duckdb_httplib::Stream&, bool, bool&, std::function<void (duckdb_httplib::Request&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Server::process_request(duckdb_httplib::Stream&, bool, bool&, std::function<void (duckdb_httplib::Request&)> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 5 more times
+
+ld.lld: error: undefined symbol: std::invalid_argument::invalid_argument(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(duckdb_httplib::Client::Client(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: typeinfo for std::basic_streambuf<char, std::char_traits<char>>
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(typeinfo for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::ostream& std::ostream::_M_insert<bool>(bool)
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> duckdb_apache::thrift::to_string<bool>(bool const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_csv_scanner.cpp
+>>>               ub_duckdb_csv_scanner.cpp.o:(duckdb::CSVIterator::Print()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by parquet_types.cpp
+>>>               parquet_types.cpp.o:(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> duckdb_apache::thrift::to_string<std::_Bit_const_iterator>(std::_Bit_const_iterator const&, std::_Bit_const_iterator const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 1 more times
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::imbue(std::locale const&)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::setbuf(char*, long)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::seekoff(long, std::_Ios_Seekdir, std::_Ios_Openmode)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::seekpos(std::fpos<__mbstate_t>, std::_Ios_Openmode)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::sync()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::showmanyc()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::xsgetn(char*, long)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::underflow()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::uflow()
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::pbackfail(int)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_streambuf<char, std::char_traits<char>>::overflow(int)
+>>> referenced by ub_duckdb_main_extension.cpp
+>>>               ub_duckdb_main_extension.cpp.o:(vtable for duckdb_httplib::DataSink::data_sink_streambuf) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::cout
+>>> referenced by ub_duckdb_csv_scanner.cpp
+>>>               ub_duckdb_csv_scanner.cpp.o:(duckdb::CSVBoundary::Print()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_csv_scanner.cpp
+>>>               ub_duckdb_csv_scanner.cpp.o:(duckdb::CSVIterator::Print()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::ostream::write(char const*, long)
+>>> referenced by stringpiece.cc
+>>>               stringpiece.cc.o:(duckdb_re2::operator<<(std::ostream&, duckdb_re2::StringPiece const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__once_callable
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(void std::call_once<duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)::'lambda'(duckdb_re2::Prog*), duckdb_re2::Prog*>(std::once_flag&, duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)::'lambda'(duckdb_re2::Prog*)&&, duckdb_re2::Prog*&&)::'lambda0'()::_FUN()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(void std::call_once<duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)::'lambda0'(duckdb_re2::Prog*), duckdb_re2::Prog*>(std::once_flag&, duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)::'lambda0'(duckdb_re2::Prog*)&&, duckdb_re2::Prog*&&)::'lambda0'()::_FUN()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(void std::call_once<duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)::'lambda1'(duckdb_re2::Prog*), duckdb_re2::Prog*>(std::once_flag&, duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)::'lambda1'(duckdb_re2::Prog*)&&, duckdb_re2::Prog*&&)::'lambda0'()::_FUN()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 19 more times
+
+ld.lld: error: undefined symbol: std::__once_call
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 13 more times
+
+ld.lld: error: undefined symbol: __once_proxy
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by dfa.cc
+>>>               dfa.cc.o:(duckdb_re2::Prog::GetDFA(duckdb_re2::Prog::MatchKind)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by re2.cc
+>>>               re2.cc.o:(duckdb_re2::RE2::ReverseProg() const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 11 more times
+
+ld.lld: error: undefined symbol: std::ostream& std::ostream::_M_insert<void const*>(void const*)
+>>> referenced by tostring.cc
+>>>               tostring.cc.o:(duckdb_re2::ToStringWalker::PostVisit(duckdb_re2::Regexp*, int, int, int*, int)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_ostream<char, std::char_traits<char>>& std::operator<<<std::char_traits<char>>(std::basic_ostream<char, std::char_traits<char>>&, char const*)
+>>> referenced by re2.cc
+>>>               re2.cc.o:(duckdb_re2::RE2::Match(duckdb_re2::StringPiece const&, unsigned long, unsigned long, duckdb_re2::RE2::Anchor, duckdb_re2::StringPiece*, int) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by re2.cc
+>>>               re2.cc.o:(duckdb_re2::RE2::Match(duckdb_re2::StringPiece const&, unsigned long, unsigned long, duckdb_re2::RE2::Anchor, duckdb_re2::StringPiece*, int) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by re2.cc
+>>>               re2.cc.o:(duckdb_re2::RE2::Match(duckdb_re2::StringPiece const&, unsigned long, unsigned long, duckdb_re2::RE2::Anchor, duckdb_re2::StringPiece*, int) const) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced 6 more times
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::_M_create(unsigned long&, unsigned long)
+>>> referenced by format.cc
+>>>               format.cc.o:(std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>> duckdb_fmt::v6::internal::vformat<wchar_t>(duckdb_fmt::v6::basic_string_view<wchar_t>, duckdb_fmt::v6::basic_format_args<duckdb_fmt::v6::basic_format_context<std::back_insert_iterator<duckdb_fmt::v6::internal::buffer<wchar_t>>, wchar_t>>)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::runtime_error::runtime_error(std::runtime_error&&)
+>>> referenced by ub_duckdb_catalog.cpp
+>>>               ub_duckdb_catalog.cpp.o:(duckdb::Catalog::CreateMissingEntryException(duckdb::ClientContext&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb::CatalogType, std::unordered_set<std::reference_wrapper<duckdb::SchemaCatalogEntry>, duckdb::ReferenceHashFunction<duckdb::SchemaCatalogEntry>, duckdb::ReferenceEquality<duckdb::SchemaCatalogEntry>, std::allocator<std::reference_wrapper<duckdb::SchemaCatalogEntry>>> const&, duckdb::QueryErrorContext)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_catalog.cpp
+>>>               ub_duckdb_catalog.cpp.o:(duckdb::Catalog::CreateMissingEntryException(duckdb::ClientContext&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, duckdb::CatalogType, std::unordered_set<std::reference_wrapper<duckdb::SchemaCatalogEntry>, duckdb::ReferenceHashFunction<duckdb::SchemaCatalogEntry>, duckdb::ReferenceEquality<duckdb::SchemaCatalogEntry>, std::allocator<std::reference_wrapper<duckdb::SchemaCatalogEntry>>> const&, duckdb::QueryErrorContext)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::thread::hardware_concurrency()
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(duckdb::DBConfig::GetSystemMaxThreads(duckdb::FileSystem&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::find_last_of(char const*, unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GetFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GetFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GetFilePath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::find_first_not_of(char const*, unsigned long, unsigned long) const
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GetFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::rfind(char, unsigned long) const
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GetFileExtension(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::GetFileStem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>::_M_sync(char*, unsigned long, unsigned long)
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::Split(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, char)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::basic_istream<char, std::char_traits<char>>& std::getline<char, std::char_traits<char>, std::allocator<char>>(std::basic_istream<char, std::char_traits<char>>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&, char)
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::Split(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, char)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::StringUtil::Split(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, char)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::runtime_error::runtime_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::Exception::Exception(duckdb::ExceptionType, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::unordered_map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> referenced by ub_duckdb_common.cpp
+>>>               ub_duckdb_common.cpp.o:(duckdb::Exception::Exception(duckdb::ExceptionType, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: std::bad_weak_ptr::~bad_weak_ptr()
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(std::__throw_bad_weak_ptr()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: typeinfo for std::bad_weak_ptr
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(std::__throw_bad_weak_ptr()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+
+ld.lld: error: undefined symbol: vtable for std::bad_weak_ptr
+>>> referenced by ub_duckdb_main.cpp
+>>>               ub_duckdb_main.cpp.o:(std::__throw_bad_weak_ptr()) in archive /home/bunker-1dab95d1/go/pkg/mod/github.com/marcboeker/go-duckdb@v1.8.5/deps/linux_amd64/libduckdb.a
+>>> the vtable symbol may be undefined because the class is missing its key function (see https://lld.llvm.org/missingkeyfunction)
+

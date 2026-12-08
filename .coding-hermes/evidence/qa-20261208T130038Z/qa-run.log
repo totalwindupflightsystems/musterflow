@@ -1,0 +1,5 @@
+HARNESS-COMPOSE=ok
+HARNESS_NODE=ok
+teardown project=musterflow: removed compose leftovers before the docker legs:
+teardown: rm battery container 42b61abfc121
+CELLS-DONE

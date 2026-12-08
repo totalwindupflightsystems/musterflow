@@ -1,0 +1,9 @@
+build_rc=0 health_ok=1 health={"connected_apis":0,"status":"ok"} html_rc=0 html_bytes=13549
+MCP endpoint: http://localhost:9876/mcp
+
+Connected APIs: 0
+
+Press Ctrl+C to stop.
+
+Shutting down...
+Goodbye.

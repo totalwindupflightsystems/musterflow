@@ -1,0 +1,13 @@
+ok  	github.com/totalwindupflightsystems/musterflow/cmd/musterflow	2.056s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/app	3.601s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/auth	0.514s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/catalog	0.022s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/cli	4.697s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/completion	0.018s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/config	0.027s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/dashboard	1.159s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/mcp	1.301s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/retrypin	0.007s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/specfix	0.031s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/wasm	2.020s
+ok  	github.com/totalwindupflightsystems/musterflow/internal/workflow	1.246s
