@@ -1,0 +1,8 @@
+✓ Connected: toy-pets
+  ID: b7b36143e7ff418a
+  Version: 1.0.0
+  Endpoints: 3
+  Base URL: 
+  ⚠ No base URL in the spec — pass --base-url here or override per call with --base-url
+
+Try: musterflow toy-pets --help
