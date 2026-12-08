@@ -212,7 +212,7 @@ GET  /api/apis/<id>                 → 200  single API details
 DELETE /api/apis/<id>               → 200  disconnect an API
 POST /api/apis/<id>/refresh         → 200  refresh an API's spec (returns version/endpoint diff)
 GET  /api/flows                     → 200  {"flows":[...]}
-POST /api/flows                     → 201  create a flow
+POST /api/flows                     → 201  create a flow (existing name without "replace":true → 409)
 POST /api/flows/<name>/run          → 200  run a flow
 POST /hooks/<name>                  → 200  trigger a webhook-enabled flow (POST only; other methods → 405)
 GET  /hooks                         → 307  redirect to /hooks/ (flow name required)
@@ -340,6 +340,43 @@ Response (201):
   ]
 }
 ```
+
+**POST /api/flows** — create a new flow. Request body schema:
+
+```json
+{
+  "name": "myflow",
+  "source": "print(6 * 7)",
+  "description": "optional human-readable description",
+  "webhook": false,
+  "replace": false
+}
+```
+
+| Field | Type | Required | Meaning |
+|-------|------|----------|---------|
+| `name` | string | yes | Flow name; stored as `flows/<name>.star` |
+| `source` | string | yes | Starlark source code |
+| `description` | string | no | Persisted in the `<name>.star.json` sidecar |
+| `webhook` | bool | no | When `true`, also exposes `POST /hooks/<name>`; the response carries `webhook_url` |
+| `replace` | bool | no | Opt-in to overwriting an existing flow (see below) |
+
+Overwrite semantics: `POST /api/flows` never silently overwrites an existing
+flow. When a flow with the same name already exists on disk and `replace` is
+absent or `false`, the API answers `409 Conflict` with a JSON error naming the
+existing flow and leaves `flows/<name>.star` byte-unchanged:
+
+```json
+{"error": "flow \"myflow\" already exists; send {\"replace\": true} to overwrite it"}
+```
+
+Send `"replace": true` to overwrite it explicitly — the overwrite then answers
+`201 Created` with the new flow. A `201` always means the flow file was
+written; a `409` always means nothing on disk changed. (The CLI
+`musterflow flow create` verb intentionally keeps its overwrite behavior — see
+workflows.md. Note that a client which retries a timed-out create on a
+transient network failure will now get a `409` on the replay instead of a
+silent replacement.) GET and DELETE behavior are unchanged.
 
 **POST /api/flows/<name>/run** — run result:
 

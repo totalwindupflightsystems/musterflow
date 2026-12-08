@@ -580,12 +580,21 @@ func (s *Server) handleFlows(w http.ResponseWriter, r *http.Request) {
 
 // handleFlowCreate handles POST /api/flows to create a new flow.
 // Body: {"name": "...", "source": "...", "description": "...", "webhook": bool}
+//
+// If the named flow already exists on disk the request is refused with
+// 409 Conflict and the existing <name>.star file is left byte-unchanged;
+// an explicit {"replace": true} opts in to overwriting it (which then
+// answers 201 Created). A 201 always means a fresh create, never a
+// silent replacement — see specs/dashboard.md and
+// docs/integration-guide.md (Dashboard HTTP API) for the documented
+// semantics.
 func (s *Server) handleFlowCreate(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Name        string `json:"name"`
 		Source      string `json:"source"`
 		Description string `json:"description"`
 		Webhook     bool   `json:"webhook"`
+		Replace     bool   `json:"replace"`
 	}
 	if r.Body == nil || r.ContentLength == 0 {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "missing request body"})
@@ -598,6 +607,18 @@ func (s *Server) handleFlowCreate(w http.ResponseWriter, r *http.Request) {
 	if body.Name == "" {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "missing flow name"})
 		return
+	}
+
+	if !body.Replace {
+		// Refuse to silently overwrite an existing flow file: the file
+		// must be left byte-unchanged when we answer 409.
+		flowPath := filepath.Join(s.flowsDir, body.Name+".star")
+		if _, err := os.Stat(flowPath); err == nil {
+			writeJSON(w, http.StatusConflict, map[string]string{
+				"error": fmt.Sprintf("flow %q already exists; send {\"replace\": true} to overwrite it", body.Name),
+			})
+			return
+		}
 	}
 
 	engine := workflow.NewEngine(s.flowsDir, s.baseURL())

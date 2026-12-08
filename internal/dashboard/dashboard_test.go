@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -825,6 +826,94 @@ func TestServer_FlowsCreate_WebhookURL(t *testing.T) {
 		t.Errorf("expected webhook_url to contain /hooks/hook-flow, got %q", webhookURL)
 	}
 }
+
+// DF-061: a fresh POST must still return 201 Created (create-new path is
+// unchanged by the 409-on-existing guard).
+func TestServer_FlowsCreate_NewReturns201(t *testing.T) {
+	dir := t.TempDir()
+	s := newServerWithFlowsDir(t, dir)
+
+	createBody := `{"name":"f1","source":"print(41+1)","description":"first","webhook":false}`
+	req := httptest.NewRequest(http.MethodPost, "/api/flows", strings.NewReader(createBody))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	s.Handler().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("expected 201 for a fresh create, got %d: %s", rec.Code, rec.Body.String())
+	}
+}
+
+// DF-061: POSTing an existing flow name without an explicit replace flag must
+// answer 409 Conflict and leave flows/<name>.star byte-unchanged. With
+// {"replace": true} the overwrite is explicit and returns 201.
+func TestServer_FlowsCreate_ExistingConflict(t *testing.T) {
+	dir := t.TempDir()
+	s := newServerWithFlowsDir(t, dir)
+
+	first := `{"name":"f1","source":"print(41+1)"}`
+	req := httptest.NewRequest(http.MethodPost, "/api/flows", strings.NewReader(first))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	s.Handler().ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("initial create: expected 201, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	flowPath := filepath.Join(dir, "f1.star")
+	original, err := os.ReadFile(flowPath)
+	if err != nil {
+		t.Fatalf("read flow file: %v", err)
+	}
+
+	// Second POST with the same name and a different source: 409, file untouched.
+	second := `{"name":"f1","source":"print(1)"}`
+	req = httptest.NewRequest(http.MethodPost, "/api/flows", strings.NewReader(second))
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	s.Handler().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusConflict {
+		t.Fatalf("conflicting create: expected 409, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), "f1") {
+		t.Errorf("409 body should name the existing flow, got: %s", rec.Body.String())
+	}
+	// CONFLICT-PATHLEAK: the error names the flow, never the server's
+	// absolute flows directory.
+	if body := rec.Body.String(); strings.Contains(body, dir) ||
+		strings.Contains(body, "/tmp") || strings.Contains(body, "/home") {
+		t.Errorf("409 body leaks an absolute path: %s", body)
+	}
+
+	after, err := os.ReadFile(flowPath)
+	if err != nil {
+		t.Fatalf("read flow file after conflict: %v", err)
+	}
+	if string(after) != string(original) {
+		t.Errorf("conflicting POST modified the flow file: before %q, after %q", original, after)
+	}
+
+	// Explicit replace opt-in overwrites and returns 201.
+	third := `{"name":"f1","source":"print(1)","replace":true}`
+	req = httptest.NewRequest(http.MethodPost, "/api/flows", strings.NewReader(third))
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	s.Handler().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("replace create: expected 201, got %d: %s", rec.Code, rec.Body.String())
+	}
+	replaced, err := os.ReadFile(flowPath)
+	if err != nil {
+		t.Fatalf("read flow file after replace: %v", err)
+	}
+	if string(replaced) != "print(1)" {
+		t.Errorf("replace did not write the new source: %q", replaced)
+	}
+}
+
+// DF-061: the missing-name 400 path is unchanged by the 409-on-existing guard.
 
 func TestServer_FlowRun_Success(t *testing.T) {
 	dir := t.TempDir()
