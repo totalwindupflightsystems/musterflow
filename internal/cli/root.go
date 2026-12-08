@@ -951,7 +951,7 @@ are required for the OAuth2 flow.`,
 			fmt.Printf("\nWaiting for authorization (listening on port %d)...\n", oauthRedirectPort)
 			fmt.Println("Complete authorization in your browser, then return here.")
 
-			code, err := startCallbackServer(oauthRedirectPort)
+			code, err := startCallbackServer(oauthRedirectPort, authReq.State)
 			if err != nil {
 				return fmt.Errorf("callback server: %w", err)
 			}
