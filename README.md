@@ -22,7 +22,10 @@ id      name        status
 66423   pet-66423   available
 
 $ musterflow catalog search github
-Error: catalog backend not available (HTTP 404): repo https://raw.githubusercontent.com/totalwindupflightsystems/musterflow-catalog/main absent or private
+Catalog search results (1):
+
+  ID                   NAME                 TYPE   DESCRIPTION                                                  DOWNLOADS
+  github               GitHub               openapi GitHub REST API — issues, PRs, repos, users, actions, and    0
 ```
 
 ## Installation
@@ -216,7 +219,7 @@ internal/completion/          → Shell completion (bash, zsh, fish)
 | `musterflow disconnect <id>` | Remove a connected API |
 | `musterflow refresh <id|name>` | Re-fetch and update an API's spec |
 | `musterflow start` | Start the dashboard and MCP server |
-| `musterflow catalog search <q>` | Search the community API catalog (experimental — backend not yet available) |
+| `musterflow catalog search <q>` | Search the community API catalog (experimental) |
 | `musterflow catalog push <id|name>` | Push an API connection to the catalog |
 | `musterflow catalog pull <id>` | Install an API from the catalog |
 | `musterflow flow create <name>` | Create a Starlark workflow |
