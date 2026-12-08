@@ -1,0 +1,7 @@
+✓ Connected: github-v3-rest-api
+  ID: eca6cb1a084da4b9
+  Version: 1.1.4
+  Endpoints: 1288
+  Base URL: https://api.github.com
+
+Try: musterflow github-v3-rest-api --help

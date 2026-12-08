@@ -1,0 +1,10 @@
+{"key": "GET /openapi.json", "attempt": 1, "status": 200, "t": 5780015.14}
+{"key": "GET /widgets", "attempt": 1, "status": 0, "t": 5780018.71}
+{"key": "GET /widgets", "attempt": 2, "status": 0, "t": 5780018.79}
+{"key": "GET /widgets", "attempt": 3, "status": 0, "t": 5780018.97}
+{"key": "GET /widgets", "attempt": 4, "status": 0, "t": 5780041.99}
+{"key": "GET /widgets", "attempt": 5, "status": 0, "t": 5780042.03}
+{"key": "POST /widgets", "attempt": 1, "status": 503, "t": 5780052.54}
+{"key": "POST /widgets", "attempt": 2, "status": 503, "t": 5780052.57}
+{"key": "POST /widgets", "attempt": 3, "status": 503, "t": 5780052.67}
+{"key": "POST /widgets", "attempt": 4, "status": 503, "t": 5780052.79}

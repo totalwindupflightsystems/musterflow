@@ -1,0 +1,8 @@
+category                     id  name    photoUrls            status     tags                                                       
+{"id":1,"name":"Dogs"}       4   Dog 1   ["url1","url2"]      available  [{"id":1,"name":"tag1"},{"id":2,"name":"tag2"}]            
+{"id":4,"name":"Lions"}      7   Lion 1  ["url1","url2"]      available  [{"id":1,"name":"tag1"},{"id":2,"name":"tag2"}]            
+{"id":4,"name":"Lions"}      8   Lion 2  ["url1","url2"]      available  [{"id":1,"name":"tag2"},{"id":2,"name":"tag3"}]            
+{"id":4,"name":"Lions"}      9   Lion 3  ["url1","url2"]      available  [{"id":1,"name":"tag3"},{"id":2,"name":"tag4"}]            
+{"id":101,"name":"dogz"}     99  fido    ["http://fido.jpg"]  available  [{"id":102,"name":"friendly"}]                             
+{"id":1,"name":"Dogs"}       15  fodi    ["http://fido.jpg"]  available  [{"id":0,"name":"string"}]                                 
+{"id":6799,"name":"string"}  10  doggie  ["string","string"]  available  [{"id":1831,"name":"string"},{"id":5762,"name":"string"}]  

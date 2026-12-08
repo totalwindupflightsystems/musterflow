@@ -1,0 +1,14 @@
+Connected APIs (2):
+
+  GitHub (eca6cb1a084da4b9)
+    Spec: https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json
+    Base: https://api.github.com
+    Endpoints: 1288
+    Auth: 
+
+  swagger-petstore-openapi-3-0 (715e581e0d464caa)
+    Spec: https://petstore3.swagger.io/api/v3/openapi.json
+    Base: https://petstore3.swagger.io/api/v3
+    Endpoints: 19
+    Auth: none
+

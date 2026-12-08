@@ -1,0 +1,4 @@
+{"key": "GET /openapi.json", "attempt": 1, "status": 200, "t": 5780070.83}
+{"key": "GET /widgets", "attempt": 1, "status": 0, "t": 5780070.86}
+{"key": "GET /widgets", "attempt": 2, "status": 0, "t": 5780070.96}
+{"key": "GET /widgets", "attempt": 3, "status": 0, "t": 5780071.06}
