@@ -1,0 +1,4 @@
+category                id         name    photoUrls                        status  tags                                             
+{"id":1,"name":"Dogs"}  5          Dog 2   ["url1","url2"]                  sold    [{"id":1,"name":"tag2"},{"id":2,"name":"tag3"}]  
+{"id":1,"name":"Dogs"}  964044890  max     ["https://example.org/max.png"]  sold    [{"id":1,"name":"contract-taf"}]                 
+{"id":1,"name":"Dogs"}  2          doggie  ["fill some value"]              sold    [{"id":0,"name":"fill some value"}]              

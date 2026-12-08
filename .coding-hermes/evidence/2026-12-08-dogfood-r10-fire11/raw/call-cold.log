@@ -1,0 +1,34 @@
+[90m01:17:49[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+category                  id         name        photoUrls                          status     tags                                             
+{"id":1,"name":"Dogs"}    4          Dog 1       ["url1","url2"]                    available  [{"id":1,"name":"tag1"},{"id":2,"name":"tag2"}]  
+{"id":4,"name":"Lions"}   7          Lion 1      ["url1","url2"]                    available  [{"id":1,"name":"tag1"},{"id":2,"name":"tag2"}]  
+{"id":4,"name":"Lions"}   8          Lion 2      ["url1","url2"]                    available  [{"id":1,"name":"tag2"},{"id":2,"name":"tag3"}]  
+{"id":4,"name":"Lions"}   9          Lion 3      ["url1","url2"]                    available  [{"id":1,"name":"tag3"},{"id":2,"name":"tag4"}]  
+{"id":101,"name":"dogz"}  99         fido        ["http://fido.jpg"]                available  [{"id":102,"name":"friendly"}]                   
+{"id":1,"name":"Dogs"}    15         fodi        ["http://fido.jpg"]                available  [{"id":0,"name":"string"}]                       
+-                         424242     laiop-test  ["x"]                              available  []                                               
+{"id":1,"name":"Dogs"}    603057994  bella       ["https://example.org/bella.png"]  available  [{"id":1,"name":"contract-taf"}]                 
+{"id":1,"name":"Dogs"}    788635271  rex         ["https://example.org/rex.png"]    available  [{"id":1,"name":"contract-taf"}]                 
+	Command being timed: "/home/kara/.hermes/cache/scratch/mf-df-0615/tree/bin/musterflow swagger-petstore-openapi-3-0 pet find-pets-by-status --status available"
+	User time (seconds): 0.02
+	System time (seconds): 0.01
+	Percent of CPU this job got: 14%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 46328
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4082
+	Voluntary context switches: 567
+	Involuntary context switches: 16
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
