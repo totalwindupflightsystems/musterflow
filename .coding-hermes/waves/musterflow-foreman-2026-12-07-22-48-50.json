@@ -1,0 +1,44 @@
+{
+  "wave_id": "musterflow-foreman-2026-12-07-22-48-50",
+  "scheduler_tick": "musterflow-foreman-2026-12-07-22-48-50",
+  "project": "musterflow",
+  "repo": "/home/kara/musterflow",
+  "base_ref": "origin/master",
+  "base_sha": "8fa8f4d",
+  "worker_model": "glm-5.3-flash",
+  "worker_provider": "opencode-go-2",
+  "foreman_session": "d195c0e4-51e2-4e45-bc2a-84481fb80ac1",
+  "status": "recovered",
+  "recovered_by_tick": "musterflow-foreman-2026-12-08-05-22-56",
+  "finished_at": "2026-12-08T05:45:00Z",
+  "recovery": {
+    "CI-005": "merged 4047d424, verdict PASS b232cc15 (history 2026-12-08/b9dbfd45), row complete; ancestor of origin/master 6711b01",
+    "REVIEW-MUSTERFLOW-20261111": "merged def867ee, tier2 items all passed but fix_verification fail-closed on line-drift (runs 031b325f + c6e68682); manual criteria 1/1 foreman evidence; history dirs copied to canonical; row complete; ancestor of origin/master 6711b01"
+  },
+  "rows": [
+    {
+      "id": "CI-005",
+      "title": "Harden TestStartCallbackServer_MissingCode against CI-only transient EOF (flake, run 47590565487)",
+      "worktree": "/home/kara/worktrees/musterflow-CI-005",
+      "branch": "wt/CI-005",
+      "brief": "/tmp/mf-brief-ci005-t20261207.txt",
+      "gitreins_task": "CI-005",
+      "lifecycle": "created+started; completion refused because board is in_progress",
+      "status": "merged_judged_closed",
+      "commit": "fbc5a570fb2b4c7a44081bcf77bcb96e99d1eb2e",
+      "note": "go build, go test ./..., and targeted test count=5 passed; cited CI run currently reports success; investigate attempts."
+    },
+    {
+      "id": "REVIEW-MUSTERFLOW-20261111",
+      "title": "Fix stale catalog-backend-unavailable claims in README (lines 25, 219) — reopened scope",
+      "worktree": "/home/kara/worktrees/musterflow-REVIEW-MUSTERFLOW-20261111",
+      "branch": "wt/REVIEW-MUSTERFLOW-20261111",
+      "brief": "/tmp/mf-brief-review20261111-t20261207.txt",
+      "gitreins_task": "REVIEW-MUSTERFLOW-20261111",
+      "lifecycle": "created+started with narrowed criteria; completion refused because board is in_progress",
+      "status": "merged_manual_criteria_closed",
+      "commit": "d45ff05b7a0b0759f59c52751e9218608a56d3c2",
+      "note": "README stale claims addressed; go build and go test ./... passed. Full six board criteria remain unverified; restore full criteria before judging. Prior dirty worktree force removed; earlier board completion delta superseded by reopen but untracked evidence was not individually verified."
+    }
+  ]
+}
