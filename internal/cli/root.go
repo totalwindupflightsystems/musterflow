@@ -136,10 +136,21 @@ Workflow:   musterflow flow create`,
 
 var outputFlag string
 
+// builtInGroupHelpRun is the RunE for built-in parent groups (auth, flow,
+// transform, catalog, config). A bare group invocation must keep printing help
+// with exit 0 (documented behavior), which needs an explicit Run: cobra
+// short-circuits "not runnable -> help" before Args validation.
+func builtInGroupHelpRun(cmd *cobra.Command, args []string) error {
+	return cmd.Help()
+}
+
 func newStartCommand(registry *app.Registry) *cobra.Command {
 	return &cobra.Command{
 		Use:   "start",
 		Short: "Start the MusterFlow dashboard and MCP endpoint",
+		// DF-072: leaf takes no positional args — reject extras instead of
+		// silently ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			fmt.Println("Starting MusterFlow...")
 			fmt.Println("Dashboard: http://localhost:9876")
@@ -252,6 +263,8 @@ func newListCommand(registry *app.Registry) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List connected APIs",
+		// DF-072: rejects extra positionals instead of ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if dashboardBaseURL != "" {
 				return listViaDashboard()
@@ -361,6 +374,9 @@ func newCatalogCommand(registry *app.Registry) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "catalog",
 		Short: "Community catalog operations",
+		// DF-072: unknown subcommands must exit nonzero, not print group help.
+		Args: cobra.NoArgs,
+		RunE: builtInGroupHelpRun,
 	}
 
 	cmd.AddCommand(&cobra.Command{
@@ -519,6 +535,9 @@ func newFlowCommand(registry *app.Registry) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "flow",
 		Short: "Workflow management",
+		// DF-072: unknown subcommands must exit nonzero, not print group help.
+		Args: cobra.NoArgs,
+		RunE: builtInGroupHelpRun,
 	}
 
 	var (
@@ -586,6 +605,8 @@ func newFlowCommand(registry *app.Registry) *cobra.Command {
 	cmd.AddCommand(&cobra.Command{
 		Use:   "list",
 		Short: "List workflows",
+		// DF-072: rejects extra positionals instead of ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if dashboardBaseURL != "" {
 				return flowListViaDashboard()
@@ -675,6 +696,8 @@ func newMCPCommand(registry *app.Registry) *cobra.Command {
 	return &cobra.Command{
 		Use:   "mcp",
 		Short: "MCP endpoint information",
+		// DF-072: rejects extra positionals instead of ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// If the dashboard is running, route through its API to avoid lock conflicts.
 			if dashboardBaseURL != "" {
@@ -706,11 +729,16 @@ func newConfigCommand(registry *app.Registry) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "config",
 		Short: "Manage MusterFlow configuration",
+		// DF-072: unknown subcommands must exit nonzero, not print group help.
+		Args: cobra.NoArgs,
+		RunE: builtInGroupHelpRun,
 	}
 
 	cmd.AddCommand(&cobra.Command{
 		Use:   "show",
 		Short: "Show current configuration",
+		// DF-072: rejects extra positionals instead of ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			cfg, err := loadConfig()
 			if err != nil {
@@ -796,6 +824,9 @@ func newAuthCommand(registry *app.Registry) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "auth",
 		Short: "Manage API credentials",
+		// DF-072: unknown subcommands must exit nonzero, not print group help.
+		Args: cobra.NoArgs,
+		RunE: builtInGroupHelpRun,
 	}
 
 	cmd.AddCommand(&cobra.Command{
@@ -827,6 +858,8 @@ func newAuthCommand(registry *app.Registry) *cobra.Command {
 	cmd.AddCommand(&cobra.Command{
 		Use:   "list",
 		Short: "List configured credentials (keys masked)",
+		// DF-072: rejects extra positionals instead of ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			cfg, err := loadConfig()
 			if err != nil {
