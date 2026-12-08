@@ -1,0 +1,2 @@
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+[90m04:27:12[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200

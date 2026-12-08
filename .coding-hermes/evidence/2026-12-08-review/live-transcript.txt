@@ -1,0 +1,176 @@
+$ curl -sS -i http://127.0.0.1:29876/api/health
+[exit 0]
+stdout:
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 35
+
+{"connected_apis":1,"status":"ok"}
+stderr:
+
+
+$ GET /api/apis authorization=none
+HTTP 401
+Content-Type: application/json
+Www-Authenticate: Bearer realm="musterflow"
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 25
+Connection: close
+
+{"error":"unauthorized"}
+
+
+$ GET /api/apis authorization=wrong
+HTTP 401
+Content-Type: application/json
+Www-Authenticate: Bearer realm="musterflow"
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 25
+Connection: close
+
+{"error":"unauthorized"}
+
+
+$ GET /api/apis authorization=<scratch-token>
+HTTP 200
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 300
+Connection: close
+
+{"apis":[{"id":"6fd6a787fd606521","name":"carter-echo","spec_url":"http://127.0.0.1:29877/openapi.json","base_url":"http://127.0.0.1:29877","version":"1.0.0","description":"","auth_type":"none","added_at":"2026-12-08T09:14:48.421382Z","updated_at":"2026-12-08T09:14:48.421382Z","endpoint_count":2}]}
+
+
+$ GET /api/nope authorization=none
+HTTP 404
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 22
+Connection: close
+
+{"error":"not found"}
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 carter-echo echo get-echo
+[exit 0]
+stdout:
+auth       -                      
+message    hello                  
+served_by  carter-review-fixture  
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+[90m04:22:18[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 carter-echo secure get-secure
+[exit 1]
+stdout:
+error  unauthorized  
+got    -             
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+Error: HTTP error: 401 Unauthorized
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 carter-echo secure get-secure --auth carter-echo
+[exit 0]
+stdout:
+auth       Bearer ***             
+ok         true                   
+served_by  carter-review-fixture  
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+[90m04:22:18[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 flow run carter-flow
+[exit 0]
+stdout:
+carter-ok
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 auth nonsense
+[exit 1]
+stdout:
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+Error: unknown command "nonsense" for "musterflow auth"
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 carter-echo nonsense
+[exit 1]
+stdout:
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+Error: unknown command "nonsense" for "musterflow carter-echo"
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 --version
+[exit 0]
+stdout:
+musterflow version 40429fc
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+
+
+$ POST /mcp authorization=<scratch-token>
+HTTP 200
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 802
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"carter-echo__getEcho","description":"Echo hello (API: carter-echo)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/echo"}},{"name":"carter-echo__getSecure","description":"Secured echo (API: carter-echo)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/secure"}},{"name":"getEcho","description":"Echo hello","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/echo"}},{"name":"getSecure","description":"Secured echo","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/secure"}}]}}
+
+
+$ POST /mcp authorization=<scratch-token>
+HTTP 200
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 239
+Connection: close
+
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"auth\":null,\"message\":\"hello\",\"served_by\":\"carter-review-fixture\"}"}],"structuredContent":{"auth":null,"message":"hello","served_by":"carter-review-fixture"}}}
+
+
+$ POST /mcp authorization=<scratch-token>
+HTTP 200
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 37
+Connection: close
+
+{"jsonrpc":"2.0","id":3,"result":{}}
+
+
+$ POST /mcp authorization=<scratch-token>
+HTTP 200
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 09:22:18 GMT
+Content-Length: 88
+Connection: close
+
+{"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"tool \"missing\" not found"}}
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 catalog search github
+[exit 0]
+stdout:
+Catalog search results (1):
+
+  ID                   NAME                 TYPE   DESCRIPTION                                                  DOWNLOADS
+  github               GitHub               openapi GitHub REST API — issues, PRs, repos, users, actions, and    0
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+
+
+$ /tmp/musterflow-review-2026-12-08/bin/musterflow --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 --dashboard-addr 127.0.0.1:29876 export --output-file ~/.hermes/cache/scratch/musterflow-review-export-ignored.jsonl
+[exit 0]
+stdout:
+✓ Exported 1 APIs to ~/.hermes/cache/scratch/musterflow-review-data-20261208/registry.jsonl
+stderr:
+note: --data-dir ~/.hermes/cache/scratch/musterflow-review-data-20261208 is served by the running dashboard at http://127.0.0.1:29876; routing this command through it
+
