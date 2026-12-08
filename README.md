@@ -101,6 +101,23 @@ Details: [Raw Request Bodies (`--body`)](docs/integration-guide.md#raw-request-b
 
 Details: [Retry Policy (`--retries`)](docs/integration-guide.md#retry-policy---retries).
 
+**Dashboard routing vs local registry mode (`--no-dashboard`):** by default MusterFlow detects a running dashboard on its configured port and routes connect/refresh/list/import/export through the dashboard's HTTP API (the dashboard holds the DuckDB write lock). The root `--no-dashboard` flag forces local registry mode for the entire invocation: dashboard detection is skipped, and every command reads and writes the local DuckDB registry directly. Use it when you intentionally want to bypass a running dashboard (e.g. scripted one-shot operations that must not depend on the dashboard being up).
+
+```bash
+# Force the local-registry path even if the dashboard is running
+musterflow --no-dashboard refresh my-api
+```
+
+**Cosmetic-spec repair opt-in (`--tolerate` / `--strict`):** some vendor-published specs are rejected by the strict parser for purely cosmetic reasons (bad examples, boolean `required`, arrays without `items`, dangling references). `musterflow connect <url> --tolerate` runs a repair pass on such a spec and connects in a **degraded state**, printing a tolerated-defect summary (defect code, count, representative paths). A connection made with `--tolerate` keeps that opt-in: `musterflow refresh <api-id|name>` then runs the same repair pass and reports the same summary on every later refresh. Use `--tolerate` / `--strict` on `refresh` to change the opt-in for that run and every run after — `--strict` clears a previous `--tolerate` opt-in. The two flags are mutually exclusive, and both are refused when the dashboard is running (the dashboard's routing has no repair knob): `--tolerate/--strict require a direct refresh: stop the dashboard and retry`.
+
+```bash
+# First connect: tolerate the spec's cosmetic defects (persisted on the connection)
+musterflow connect https://example.com/vendor/openapi.json --tolerate
+
+# Later: flip the connection back to strict parsing
+musterflow refresh vendor-api --strict
+```
+
 ### 🤖 MCP Server — AI Agent Integration
 
 Every connected API is registered as an MCP tool served over HTTP. AI agents discover and call them via JSON-RPC:
@@ -214,10 +231,10 @@ internal/completion/          → Shell completion (bash, zsh, fish)
 
 | Command | Description |
 |---------|-------------|
-| `musterflow connect <url>` | Connect an API from its OpenAPI spec URL |
+| `musterflow connect <url>` | Connect an API from its OpenAPI spec URL (`--tolerate` opts in to cosmetic-spec repair) |
 | `musterflow list` | List all connected APIs |
 | `musterflow disconnect <id>` | Remove a connected API |
-| `musterflow refresh <id|name>` | Re-fetch and update an API's spec |
+| `musterflow refresh <id|name>` | Re-fetch and update an API's spec (`--tolerate`/`--strict` switch the cosmetic-spec repair opt-in) |
 | `musterflow start` | Start the dashboard and MCP server |
 | `musterflow catalog search <q>` | Search the community API catalog (experimental) |
 | `musterflow catalog push <id|name>` | Push an API connection to the catalog |
