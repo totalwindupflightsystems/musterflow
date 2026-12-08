@@ -1,0 +1,153 @@
+{
+  "steps": {
+    "api_resolved": "probe-secure",
+    "connect_dd1": {
+      "rc": 0,
+      "ms": 42,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b01_connect.out"
+    },
+    "list": {
+      "rc": 0,
+      "ms": 21,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b02_list.out"
+    },
+    "call_before_authadd": {
+      "rc": 1,
+      "ms": 24,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b03_call_noauth.out"
+    },
+    "auth_add": {
+      "rc": 0,
+      "ms": 22,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b04_auth_add.out"
+    },
+    "config_mode": "0o600",
+    "auth_list": {
+      "rc": 0,
+      "ms": 28,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b05_auth_list.out"
+    },
+    "config_show": {
+      "rc": 0,
+      "ms": 25,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b06_config_show.out"
+    },
+    "auth_get": {
+      "rc": 0,
+      "ms": 23,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b07_auth_get.out"
+    },
+    "call_withauth_whoami": {
+      "rc": 0,
+      "ms": 217,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b08_call_whoami.out"
+    },
+    "call_withauth_secure": {
+      "rc": 0,
+      "ms": 215,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b09_call_secure.out"
+    },
+    "call_noauth_secure": {
+      "rc": 1,
+      "ms": 20,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b10_call_noauth_secure.out"
+    },
+    "config_set_auth": {
+      "rc": 1,
+      "ms": 20,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b11_config_set_auth.out"
+    },
+    "connect_dd1_bearer": {
+      "rc": 0,
+      "ms": 29,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b12_connect_bearer.out"
+    },
+    "list2": {
+      "rc": 0,
+      "ms": 23,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b13_list2.out"
+    },
+    "bearer_api_resolved": "probe-bearer",
+    "auth_add_bearer": {
+      "rc": 0,
+      "ms": 22,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b14_auth_add_bearer.out"
+    },
+    "bearer_whoami": {
+      "rc": 0,
+      "ms": 177,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b15_bearer_whoami.out"
+    },
+    "bearer_secure_ok": {
+      "rc": 0,
+      "ms": 189,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b16_bearer_secure.out"
+    },
+    "auth_add_wrong": {
+      "rc": 0,
+      "ms": 21,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b17_auth_add_wrong.out"
+    },
+    "bearer_secure_wrong": {
+      "rc": 0,
+      "ms": 195,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b18_bearer_wrong.out"
+    },
+    "auth_add_restore": {
+      "rc": 0,
+      "ms": 23,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b19_auth_add_restore.out"
+    },
+    "auth_remove": {
+      "rc": 0,
+      "ms": 24,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b20_auth_remove.out"
+    },
+    "call_after_remove": {
+      "rc": 1,
+      "ms": 24,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b21_call_after_remove.out"
+    },
+    "auth_list_final": {
+      "rc": 0,
+      "ms": 20,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/b22_auth_list_final.out"
+    }
+  },
+  "timings": {
+    "connect_cold_dd2": {
+      "rc": 0,
+      "ms": 55,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/connect_cold.out"
+    },
+    "connect_warm_dd2": {
+      "rc": 0,
+      "ms": 25,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/connect_warm.out"
+    },
+    "connect_cold2_dd3": {
+      "rc": 0,
+      "ms": 60,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw/connect_cold2.out"
+    },
+    "authed_call_3x": [
+      {
+        "rc": 0,
+        "ms": 217
+      },
+      {
+        "rc": 0,
+        "ms": 217
+      },
+      {
+        "rc": 0,
+        "ms": 203
+      }
+    ]
+  },
+  "loadavg_start": "8.91 11.60 12.51 6/4217 3128573",
+  "probe_listening": true,
+  "loadavg_after_phase_a": "8.91 11.60 12.51 12/4249 3128783",
+  "loadavg_end": "9.08 11.59 12.50 7/4250 3130691",
+  "probe_quiet_after_teardown": true
+}

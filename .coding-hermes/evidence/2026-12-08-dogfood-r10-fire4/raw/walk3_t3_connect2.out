@@ -1,0 +1,7 @@
+✓ Connected: probe-bearer
+  ID: 3caacf3f8afe3f7e
+  Version: 1.0.1
+  Endpoints: 3
+  Base URL: http://127.0.0.1:20082
+
+Try: musterflow probe-bearer --help

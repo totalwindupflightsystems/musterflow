@@ -1,0 +1,93 @@
+strace: Process 3163942 attached
+strace: Process 3163943 attached
+strace: Process 3163944 attached
+strace: Process 3163945 attached
+strace: Process 3163946 attached
+strace: Process 3163947 attached
+strace: Process 3163948 attached
+strace: Process 3163949 attached
+strace: Process 3163951 attached
+strace: Process 3163952 attached
+strace: Process 3163953 attached
+strace: Process 3163954 attached
+strace: Process 3163955 attached
+strace: Process 3163956 attached
+strace: Process 3163957 attached
+strace: Process 3163958 attached
+strace: Process 3163959 attached
+strace: Process 3163960 attached
+strace: Process 3163961 attached
+strace: Process 3163962 attached
+strace: Process 3163963 attached
+strace: Process 3163964 attached
+strace: Process 3163965 attached
+strace: Process 3163966 attached
+strace: Process 3163976 attached
+strace: Process 3163977 attached
+strace: Process 3163978 attached
+strace: Process 3163979 attached
+strace: Process 3163980 attached
+[90m20:35:08[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ------------------
+ 74.74    0.483340         138      3480       552 futex
+ 10.35    0.066938          61      1082         8 nanosleep
+  9.38    0.060678         329       184           epoll_pwait
+  1.04    0.006738          16       417           tgkill
+  1.03    0.006665          15       422           getpid
+  0.76    0.004894          15       313           madvise
+  0.64    0.004116           7       535           sched_yield
+  0.63    0.004077           9       417        12 rt_sigreturn
+  0.21    0.001355           9       139           rt_sigprocmask
+  0.20    0.001307           8       150           mmap
+  0.19    0.001204          41        29           clone3
+  0.10    0.000617           5       120        28 recvmsg
+  0.08    0.000495         495         1           execve
+  0.06    0.000412           8        48           write
+  0.05    0.000334           4        68         2 read
+  0.05    0.000330           6        49           prctl
+  0.05    0.000328          13        25           munmap
+  0.05    0.000321           8        36           mprotect
+  0.04    0.000270          18        15           gettid
+  0.04    0.000250           8        30           rseq
+  0.04    0.000249           2       114           rt_sigaction
+  0.04    0.000232           7        30           sigaltstack
+  0.03    0.000225           6        37         1 openat
+  0.03    0.000182           3        59           fcntl
+  0.03    0.000179           5        30           set_robust_list
+  0.02    0.000147           3        41           close
+  0.01    0.000092           3        26        13 epoll_ctl
+  0.01    0.000085           5        17           pread64
+  0.01    0.000071           2        28           fstat
+  0.01    0.000065           3        19           brk
+  0.01    0.000064          16         4           sendmsg
+  0.01    0.000049           4        10         6 newfstatat
+  0.01    0.000048           8         6         2 connect
+  0.01    0.000045          15         3           lseek
+  0.01    0.000034           6         5           getsockname
+  0.01    0.000034           8         4           geteuid
+  0.00    0.000027           5         5           getpeername
+  0.00    0.000026           4         6           socket
+  0.00    0.000023          23         1           readlinkat
+  0.00    0.000021           7         3           sched_getaffinity
+  0.00    0.000020           5         4           getuid
+  0.00    0.000019           4         4           getgid
+  0.00    0.000019           4         4           prlimit64
+  0.00    0.000016           8         2           getdents64
+  0.00    0.000015           2         7         3 access
+  0.00    0.000011          11         1           open
+  0.00    0.000007           7         1           eventfd2
+  0.00    0.000007           7         1           epoll_create1
+  0.00    0.000007           3         2           getrandom
+  0.00    0.000006           2         3           stat
+  0.00    0.000006           6         1         1 readlink
+  0.00    0.000004           4         1           arch_prctl
+  0.00    0.000004           4         1           set_tid_address
+  0.00    0.000003           3         1         1 ioctl
+  0.00    0.000000           0         5           setsockopt
+  0.00    0.000000           0         2           getsockopt
+  0.00    0.000000           0         1           uname
+  0.00    0.000000           0         1           sysinfo
+  0.00    0.000000           0         1           statfs
+------ ----------- ----------- --------- --------- ------------------
+100.00    0.646711          80      8051       629 total

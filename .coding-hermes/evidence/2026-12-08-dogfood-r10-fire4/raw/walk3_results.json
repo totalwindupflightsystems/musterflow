@@ -1,0 +1,237 @@
+{
+  "trials": [
+    {
+      "n": 1,
+      "shape": 1,
+      "steps": {
+        "connect1": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-secure\n  ID: 07d84fb92f9680e5\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "connect2": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-bearer\n  ID: 3caacf3f8afe3f7e\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "add_apikey": {
+          "rc": 0,
+          "out_body": "\u2713 Added apikey auth for probe-secure",
+          "err_first": ""
+        },
+        "add_good": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "call_good": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        },
+        "add_wrong": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "map_after_wrong": [
+          "type= bearer",
+          "key= mfdf****alue",
+          "type= apikey",
+          "key= mfdf****cdef"
+        ],
+        "call_wrong": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "shape": 1,
+      "steps": {
+        "connect1": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-secure\n  ID: 07d84fb92f9680e5\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "connect2": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-bearer\n  ID: 3caacf3f8afe3f7e\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "add_apikey": {
+          "rc": 0,
+          "out_body": "\u2713 Added apikey auth for probe-secure",
+          "err_first": ""
+        },
+        "add_good": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "call_good": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        },
+        "add_wrong": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "map_after_wrong": [
+          "type= bearer",
+          "key= mfdf****alue",
+          "type= apikey",
+          "key= mfdf****cdef"
+        ],
+        "call_wrong": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "shape": 1,
+      "steps": {
+        "connect1": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-secure\n  ID: 07d84fb92f9680e5\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "connect2": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-bearer\n  ID: 3caacf3f8afe3f7e\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "add_apikey": {
+          "rc": 0,
+          "out_body": "\u2713 Added apikey auth for probe-secure",
+          "err_first": ""
+        },
+        "add_good": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "call_good": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        },
+        "add_wrong": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "map_after_wrong": [
+          "type= bearer",
+          "key= mfdf****alue",
+          "type= apikey",
+          "key= mfdf****cdef"
+        ],
+        "call_wrong": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        }
+      }
+    },
+    {
+      "n": 4,
+      "shape": 2,
+      "steps": {
+        "connect2": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-bearer\n  ID: 3caacf3f8afe3f7e\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "add_good": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "add_wrong": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "map_after_wrong": [
+          "type= bearer",
+          "key= mfdf****alue"
+        ],
+        "call_wrong": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "shape": 2,
+      "steps": {
+        "connect2": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-bearer\n  ID: 3caacf3f8afe3f7e\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "add_good": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "add_wrong": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "map_after_wrong": [
+          "type= bearer",
+          "key= mfdf****alue"
+        ],
+        "call_wrong": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "shape": 2,
+      "steps": {
+        "connect2": {
+          "rc": 0,
+          "out_body": "\u2713 Connected: probe-bearer\n  ID: 3caacf3f8afe3f7e\n  Version: 1.0.1\n  Endpoints: 3\n  Base URL: http://127.0.0.1:20082\n\nTry",
+          "err_first": ""
+        },
+        "add_good": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "add_wrong": {
+          "rc": 0,
+          "out_body": "\u2713 Added bearer auth for probe-bearer",
+          "err_first": ""
+        },
+        "map_after_wrong": [
+          "type= bearer",
+          "key= mfdf****alue"
+        ],
+        "call_wrong": {
+          "rc": 1,
+          "out_body": "error  credential missing or wrong",
+          "err_first": "Error: HTTP error: 401 Unauthorized"
+        }
+      }
+    }
+  ],
+  "loadavg_end": "8.36 10.53 12.01 6/4244 3180280",
+  "probe_quiet_after_teardown": true
+}

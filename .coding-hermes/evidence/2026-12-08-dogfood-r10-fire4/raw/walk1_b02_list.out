@@ -1,0 +1,8 @@
+Connected APIs (1):
+
+  probe-secure (07d84fb92f9680e5)
+    Spec: http://127.0.0.1:20082/openapi.json
+    Base: http://127.0.0.1:20082
+    Endpoints: 3
+    Auth: none
+

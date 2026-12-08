@@ -1,0 +1,1 @@
+Error: unknown config key: auth (valid: port, default_format, auto_completion, data_dir, dashboard_token, timeout)

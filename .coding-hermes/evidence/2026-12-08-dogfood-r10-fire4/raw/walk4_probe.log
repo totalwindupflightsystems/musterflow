@@ -1,0 +1,5 @@
+probe-auth listening 127.0.0.1:20082
+[GET] "GET /openapi2.json HTTP/1.1" 200 -
+AUTHHDR {"Authorization": "Bearer G-throwaway-masked"}
+[GET] "GET /whoami HTTP/1.1" 200 -
+[GET] "GET /secure2 HTTP/1.1" 401 -

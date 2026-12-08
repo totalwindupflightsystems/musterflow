@@ -1,0 +1,1 @@
+Error: credential "probe-bearer" not found: add it first with 'musterflow auth add probe-bearer --type apikey --key <secret>'

@@ -1,0 +1,25 @@
+{
+  "connect": {
+    "rc": 0
+  },
+  "add": {
+    "rc": 0
+  },
+  "whoami": {
+    "rc": 0,
+    "out": "received  [\"Authorization: Bearer ***\"]  \n"
+  },
+  "secure2": {
+    "rc": 1,
+    "out": "error  credential missing or wrong  \n",
+    "err": "Error: HTTP error: 401 Unauthorized\n"
+  },
+  "probe_seen": [
+    "probe-auth listening 127.0.0.1:20082",
+    "[GET] \"GET /openapi2.json HTTP/1.1\" 200 -",
+    "AUTHHDR {\"Authorization\": \"Bearer G-throwaway-masked\"}",
+    "[GET] \"GET /whoami HTTP/1.1\" 200 -",
+    "[GET] \"GET /secure2 HTTP/1.1\" 401 -"
+  ],
+  "quiet": true
+}

@@ -1,0 +1,97 @@
+{
+  "steps": {
+    "connect2": {
+      "rc": 0,
+      "ms": 36,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a01_connect2.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a01_connect2.err"
+    },
+    "add_good": {
+      "rc": 0,
+      "ms": 17,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a02_add_good.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a02_add_good.err"
+    },
+    "map_after_good": "auth:\n    probe-bearer: \n        type: bearer\n        key: RED-****D-GK",
+    "whoami_good": {
+      "rc": 0,
+      "ms": 161,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a03_whoami_good.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a03_whoami_good.err"
+    },
+    "add_wrong": {
+      "rc": 0,
+      "ms": 19,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a04_add_wrong.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a04_add_wrong.err"
+    },
+    "map_after_wrong": "auth:\n    probe-bearer: \n        type: bearer\n        key: mfdf****alue",
+    "secure_after_wrong": {
+      "rc": 1,
+      "ms": 173,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a05_secure_after_wrong.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a05_secure_after_wrong.err"
+    },
+    "authget_after_wrong": {
+      "rc": 0,
+      "ms": 21,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a06_authget_after_wrong.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/a06_authget_after_wrong.err"
+    },
+    "connect1": {
+      "rc": 0,
+      "ms": 67,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/b01_connect1.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/b01_connect1.err"
+    },
+    "api_add": {
+      "rc": 0,
+      "ms": 19,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/b02_api_add.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/b02_api_add.err"
+    },
+    "authget_raw_test": {
+      "rc": 0,
+      "ms": 22,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/b03_authget_raw.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/b03_authget_raw.err"
+    },
+    "authget_verdict": "PRODUCT PRINTED RAW VALUE (docs-correct); redactor masked it",
+    "strace_authed": {
+      "rc": 0,
+      "ms": 275,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/d_authed_strace.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/d_authed_strace.err"
+    },
+    "strace_unauthed": {
+      "rc": 0,
+      "ms": 54,
+      "out": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/d_unauthed_strace.out",
+      "err": "/home/kara/.hermes/cache/scratch/mf-df4/raw2/d_unauthed_strace.err"
+    }
+  },
+  "timings": {
+    "unauthed_whoami_3x": [
+      {
+        "rc": 0,
+        "ms": 20
+      },
+      {
+        "rc": 0,
+        "ms": 22
+      },
+      {
+        "rc": 0,
+        "ms": 19
+      }
+    ],
+    "authed_whoami": {
+      "rc": 0,
+      "ms": 161
+    }
+  },
+  "loadavg_start": "7.95 10.82 12.17 5/4263 3163285",
+  "probe_listening": true,
+  "loadavg_end": "7.80 10.74 12.14 6/4285 3164029",
+  "probe_quiet_after_teardown": true
+}
