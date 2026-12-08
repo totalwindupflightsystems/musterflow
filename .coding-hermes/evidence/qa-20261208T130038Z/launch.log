@@ -1,0 +1,18 @@
+TARGET-BINDING repo=/home/kara/musterflow
+  target=musterflow
+  runner=musterflow-qa
+  repo-identity=musterflow (source=origin-remote)
+  evidence-project=musterflow
+  verdict=bound
+→ QA LAUNCH project: musterflow — detached battery on bunker-drs-01 (ttl 4h)
+WATCHDOG: skip foreign-server orphan agent=75bfc0a7 lock=/tmp/bunker-qa-orphans/75bfc0a7.lock server=bunker-mvp launch_server=bunker-drs-01 (no list, no destroy)
+WATCHDOG: skip foreign-server orphan agent=93ff716b lock=/tmp/bunker-qa-orphans/93ff716b.lock server=bunker-mvp launch_server=bunker-drs-01 (no list, no destroy)
+→ agent=1dab95d1 @ bunker-drs-01 (tailscale)
+→ CELL fresh-install: sync repo → ~/qa-musterflow
+/home/kara/.hermes/scripts/bunker-qa.sh: line 2160: with:: command not found
+/home/kara/.hermes/scripts/bunker-qa.sh: line 2160: with:: command not found
+→ QA launch complete — no cells waited on locally (phase B: collect --evidence /tmp/bunker-qa-evidence-20261208T124135Z-1843717.jsonl)
+Total time: ? | Passed: 0 | Failed: 0 | Audited: 0 | Findings: 0 | NotVerified: 0 — NOTHING AUDITED (0 cells with a verdict; wrapper steps do not count)
+LAUNCHED agent=1dab95d1 evidence=/tmp/bunker-qa-evidence-20261208T124135Z-1843717.jsonl
+TARGET-PROJECT=musterflow
+EVIDENCE_SHA256=9ca5daf89d643a42279083c6029ab618ab3e3cc34c692bc7249ed41299bc31ca
