@@ -1,0 +1,22 @@
+Usage:
+  musterflow GitHub meta [command]
+
+Available Commands:
+  meta/get              Get GitHub meta information
+  meta/get-all-versions Get all API versions
+  meta/get-octocat      Get Octocat
+  meta/get-zen          Get the Zen of GitHub
+  meta/root             GitHub API Root
+
+Flags:
+      --base-url string     Override the API base URL at runtime (env: MUSTER_BASE_URL)
+  -h, --help[=true|false]   help for meta
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+
+Use "musterflow GitHub meta [command] --help" for more information about a command.

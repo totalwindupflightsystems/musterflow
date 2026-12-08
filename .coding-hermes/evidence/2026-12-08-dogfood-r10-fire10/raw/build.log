@@ -1,0 +1,1 @@
+go build -o bin/musterflow -ldflags "-X main.Version=$(git describe --always --dirty)" ./cmd/musterflow

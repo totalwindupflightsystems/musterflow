@@ -1,0 +1,1 @@
+notice: community index unavailable — serving bundled seed entries (built-in catalog/seed.json): fetch catalog index: Get "http://127.0.0.1:1/entries.json": dial tcp 127.0.0.1:1: connect: connection refused
