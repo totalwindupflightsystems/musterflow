@@ -99,6 +99,18 @@ footer { margin-top:3rem; color:#484f58; font-size:.875rem; text-align:center; }
 <footer>MusterFlow v0.1.0 &mdash; Self-hosted. Your APIs, your keys, your data.</footer>
 
 <script>
+// Escape a value for safe interpolation into innerHTML (DF-069). Every
+// spec- or API-derived string must pass through this helper before it is
+// concatenated into markup, so payload content can never become markup.
+function esc(v) {
+  return String(v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // --- Connected APIs ---
 (function() {
   fetch('/api/apis')
@@ -114,10 +126,10 @@ footer { margin-top:3rem; color:#484f58; font-size:.875rem; text-align:center; }
         var card = document.createElement('div');
         card.className = 'card clickable';
         card.innerHTML =
-          '<h3>' + api.name + '</h3>' +
-          '<p>' + (api.description || '') + '</p>' +
-          '<span class="stat">' + (api.endpoint_count || 0) + ' endpoints</span>' +
-          '<span class="stat">' + (api.auth_type || 'none') + '</span>';
+          '<h3>' + esc(api.name) + '</h3>' +
+          '<p>' + esc(api.description || '') + '</p>' +
+          '<span class="stat">' + esc(api.endpoint_count || 0) + ' endpoints</span>' +
+          '<span class="stat">' + esc(api.auth_type || 'none') + '</span>';
         card.addEventListener('click', function() {
           toggleAPIDetail(card, api.id);
         });
@@ -126,7 +138,7 @@ footer { margin-top:3rem; color:#484f58; font-size:.875rem; text-align:center; }
     })
     .catch(function(err) {
       document.getElementById('apis').innerHTML =
-        '<p class="empty">Failed to load APIs: ' + err.message + '</p>';
+        '<p class="empty">Failed to load APIs: ' + esc(err.message) + '</p>';
     });
 })();
 
@@ -143,18 +155,18 @@ function toggleAPIDetail(card, id) {
       detail.className = 'api-detail';
       var dateStr = api.added_at ? new Date(api.added_at).toLocaleDateString() : 'N/A';
       detail.innerHTML =
-        '<div><div class="field-label">Spec URL</div><div class="field-value"><code>' + (api.spec_url || 'N/A') + '</code></div></div>' +
-        '<div><div class="field-label">Base URL</div><div class="field-value"><code>' + (api.base_url || 'N/A') + '</code></div></div>' +
-        '<div><div class="field-label">Version</div><div class="field-value">' + (api.version || 'N/A') + '</div></div>' +
-        '<div><div class="field-label">Endpoints</div><div class="field-value">' + (api.endpoint_count || 0) + '</div></div>' +
-        '<div><div class="field-label">Auth Type</div><div class="field-value">' + (api.auth_type || 'none') + '</div></div>' +
-        '<div><div class="field-label">Connected</div><div class="field-value">' + dateStr + '</div></div>';
+        '<div><div class="field-label">Spec URL</div><div class="field-value"><code>' + esc(api.spec_url || 'N/A') + '</code></div></div>' +
+        '<div><div class="field-label">Base URL</div><div class="field-value"><code>' + esc(api.base_url || 'N/A') + '</code></div></div>' +
+        '<div><div class="field-label">Version</div><div class="field-value">' + esc(api.version || 'N/A') + '</div></div>' +
+        '<div><div class="field-label">Endpoints</div><div class="field-value">' + esc(api.endpoint_count || 0) + '</div></div>' +
+        '<div><div class="field-label">Auth Type</div><div class="field-value">' + esc(api.auth_type || 'none') + '</div></div>' +
+        '<div><div class="field-label">Connected</div><div class="field-value">' + esc(dateStr) + '</div></div>';
       card.appendChild(detail);
     })
     .catch(function(err) {
       var detail = document.createElement('div');
       detail.className = 'api-detail';
-      detail.innerHTML = '<p class="empty">Failed to load details: ' + err.message + '</p>';
+      detail.innerHTML = '<p class="empty">Failed to load details: ' + esc(err.message) + '</p>';
       card.appendChild(detail);
     });
 }
@@ -187,18 +199,18 @@ function toggleAPIDetail(card, id) {
           var html = '<ul class="search-results">';
           results.forEach(function(entry) {
             html += '<li>' +
-              '<h3>' + (entry.name || entry.id) + '</h3>' +
-              '<p>' + (entry.description || '') + '</p>' +
-              '<span class="badge badge-type">' + (entry.type || 'api') + '</span>' +
-              '<span class="badge badge-score">score: ' + (entry.score !== undefined ? entry.score : 'N/A') + '</span>' +
-              '<span class="badge badge-tier">' + (entry.quality_tier || 'untested') + '</span>' +
+              '<h3>' + esc(entry.name || entry.id) + '</h3>' +
+              '<p>' + esc(entry.description || '') + '</p>' +
+              '<span class="badge badge-type">' + esc(entry.type || 'api') + '</span>' +
+              '<span class="badge badge-score">score: ' + esc(entry.score !== undefined ? entry.score : 'N/A') + '</span>' +
+              '<span class="badge badge-tier">' + esc(entry.quality_tier || 'untested') + '</span>' +
             '</li>';
           });
           html += '</ul>';
           resultsEl.innerHTML = html;
         })
         .catch(function(err) {
-          resultsEl.innerHTML = '<p class="empty">Catalog search failed: ' + err.message + '</p>';
+          resultsEl.innerHTML = '<p class="empty">Catalog search failed: ' + esc(err.message) + '</p>';
         });
     }, 300);
   });
@@ -212,25 +224,25 @@ function toggleAPIDetail(card, id) {
     .then(function(data) {
       var tools = data.tools || [];
       var html = '<div class="card">' +
-        '<p><strong>Endpoint:</strong> <code>' + (data.endpoint || '') + '</code></p>' +
-        '<p><strong>Transport:</strong> ' + (data.transport || '') + '</p>' +
-        '<p><strong>Tools:</strong> ' + (data.tool_count || 0) + '</p>' +
+        '<p><strong>Endpoint:</strong> <code>' + esc(data.endpoint || '') + '</code></p>' +
+        '<p><strong>Transport:</strong> ' + esc(data.transport || '') + '</p>' +
+        '<p><strong>Tools:</strong> ' + esc(data.tool_count || 0) + '</p>' +
       '</div>';
       if (tools.length === 0) {
         html += '<p class="empty">No APIs connected. Connect an API to see MCP tools.</p>';
       } else {
         tools.forEach(function(tool) {
           html += '<div class="card clickable" onclick="this.querySelector(\'.tool-example\').classList.toggle(\'hidden\')">' +
-            '<h3>' + tool.name + '</h3>' +
-            '<p>' + (tool.description || '') + '</p>' +
-            '<pre class="tool-example">' + (tool.example || '') + '</pre>' +
+            '<h3>' + esc(tool.name) + '</h3>' +
+            '<p>' + esc(tool.description || '') + '</p>' +
+            '<pre class="tool-example">' + esc(tool.example || '') + '</pre>' +
           '</div>';
         });
       }
       el.innerHTML = html;
     })
     .catch(function(err) {
-      el.innerHTML = '<p class="empty">Failed to load MCP info: ' + err.message + '</p>';
+      el.innerHTML = '<p class="empty">Failed to load MCP info: ' + esc(err.message) + '</p>';
     });
 })();
 </script>
