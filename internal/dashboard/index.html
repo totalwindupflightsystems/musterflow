@@ -16,6 +16,12 @@ h1 { color:#58a6ff; margin-bottom:.5rem; }
 .section { margin:2rem 0; }
 code { background:#21262d; padding:.2em .4em; border-radius:3px; font-size:.9em; }
 footer { margin-top:3rem; color:#484f58; font-size:.875rem; text-align:center; }
+.hidden { display:none; }
+
+/* DF-070: auth-required error state (401) */
+.auth-required { border-color:#f85149; }
+.auth-required h3 { color:#f85149; }
+.auth-required code { background:#30363d; }
 </style>
 </head>
 <body>
@@ -56,8 +62,93 @@ function esc(v) {
     .replace(/'/g, '&#39;');
 }
 
-fetch('/api/apis').then(function(r) { return r.json(); }).then(function(data) {
-  var apis = data.apis || [];
+// --- Token transport (DF-070) ---
+// The dashboard never embeds the token in the served HTML: the SPA first
+// fetches unauthenticated, and only on a 401 does it retry with a Bearer
+// token the page itself carries (a ?token=<t> query parameter, remembered in
+// sessionStorage so a pasted-token URL leaks no further than the tab). With
+// no token available, the auth-required error state renders instead of the
+// false "No APIs connected" empty state.
+var authToken = null;
+
+function resolveToken() {
+  if (authToken) return authToken;
+  try {
+    var saved = sessionStorage.getItem('musterflow_dashboard_token');
+    if (saved) { authToken = saved; return saved; }
+  } catch (e) { /* storage unavailable */ }
+  var q = new URLSearchParams(window.location.search).get('token');
+  if (q) {
+    authToken = q;
+    try { sessionStorage.setItem('musterflow_dashboard_token', q); } catch (e) { /* storage unavailable */ }
+  }
+  return authToken;
+}
+
+// fetchJSON performs one fetch and resolves {ok, status, body}.
+function fetchJSON(path, withAuth) {
+  var opts = {};
+  if (withAuth) {
+    var t = resolveToken();
+    if (t) {
+      opts.headers = { 'Authorization': 'Bearer ' + t };
+    }
+  }
+  return fetch(path, opts).then(function(r) {
+    return r.json().then(function(body) {
+      return { ok: r.ok, status: r.status, body: body };
+    });
+  });
+}
+
+// loadJSON fetches a /api path unauthenticated first; on 401 it retries with
+// the carried token (if any). A still-refused request resolves with
+// authRequired=true so callers render the auth-required state instead of
+// pretending the registry is empty.
+function loadJSON(path) {
+  return fetchJSON(path, false).then(function(res) {
+    if (res.status === 401) {
+      return fetchJSON(path, true).then(function(retry) {
+        return retry.status === 401 ? { authRequired: true } : retry;
+      });
+    }
+    return res;
+  });
+}
+
+// renderAuthRequired replaces a section's content with the loud auth-required
+// error state and guarantees the empty-registry message stays hidden.
+function renderAuthRequired(containerId, emptyElId) {
+  var el = document.getElementById(containerId);
+  var empty = document.getElementById(emptyElId);
+  if (empty) {
+    empty.classList.add('hidden');
+    empty.style.display = 'none';
+  }
+  el.innerHTML =
+    '<div class="card auth-required">' +
+    '<h3>&#128274; Authentication required</h3>' +
+    '<p>API requests returned <code>401 unauthorized</code> &mdash; this dashboard requires an auth token.</p>' +
+    '<p>Pass the token via the mcp/authorization UI or use a tokened client ' +
+    '(<code>Authorization: Bearer &lt;token&gt;</code>). ' +
+    'Supplying <code>?token=&lt;token&gt;</code> on this page also works.</p>' +
+    '</div>';
+}
+
+loadJSON('/api/apis').then(function(res) {
+  // DF-070: a 401 must render the auth-required state, never an
+  // empty-registry state — the browser previously misread the refusal
+  // as "no APIs connected" while the registry held live connections.
+  if (res.authRequired) {
+    renderAuthRequired('apis', 'empty-state');
+    return;
+  }
+  if (!res.ok) {
+    document.getElementById('apis').innerHTML =
+      '<p class="empty">Failed to load APIs: HTTP ' + esc(res.status) + '</p>';
+    return;
+  }
+  var apis = res.body.apis || [];
   if (apis.length === 0) {
     document.getElementById('empty-state').style.display = 'block';
     return;
