@@ -1,0 +1,20 @@
+## DF-072 unknown subcommand
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow/musterflow.db is locked by another musterflow process (PID 4182145, /home/kara/musterflow/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20401` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20401` to this command to route through the running dashboard.
+rc=1
+## DF-070 untokened root
+http:200 bytes:13549
+16
+## DF-070 tokened /api/apis
+apis_auth:200
+## teardown
+/home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/teardown.sh: line 24: kill: `': not a pid or valid job spec
+## port census
+ALL_PORTS_QUIET
+## git status
+?? .coding-hermes/waves/musterflow-foreman-2026-12-08-14-22-43.json
+?? .gitreins/review-state.json
+?? .gitreins/review-state.lock
+?? .gitreins/verdicts/
+DONE

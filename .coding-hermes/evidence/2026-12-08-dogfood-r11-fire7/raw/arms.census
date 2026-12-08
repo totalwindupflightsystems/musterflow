@@ -1,0 +1,47 @@
+a1_flaky_default	rc=0	wall=0.097s	fixture_reqs=2
+a2_flaky_retries0	rc=0	wall=0.023s	fixture_reqs=1
+a3_flaky_retries1	rc=0	wall=0.020s	fixture_reqs=1
+a4_always503_retries3	rc=1	wall=0.202s	fixture_reqs=3
+a5_post_default	rc=1	wall=0.023s	fixture_reqs=1
+a6_post_retries2	rc=0	wall=0.022s	fixture_reqs=1
+a7_post_retries0	rc=0	wall=0.021s	fixture_reqs=1
+a8_outfile_json	rc=0	wall=0.021s	fixture_reqs=1
+a9_outfile_csv	rc=0	wall=0.023s	fixture_reqs=1
+a10_outfile_unknown	rc=0	wall=0.022s	fixture_reqs=1
+a11_retries_invalid	rc=1	wall=0.023s	fixture_reqs=0
+DONE
+b1_flaky_retries0	rc=1	wall=0.023s	fixture_reqs=1
+b2_flaky_retries1	rc=1	wall=0.022s	fixture_reqs=1
+b3_flaky_default	rc=0	wall=0.103s	fixture_reqs=2
+b4_post_retries2	rc=0	wall=0.098s	fixture_reqs=2
+b5_post_default	rc=1	wall=0.022s	fixture_reqs=1
+b6_post_retries0	rc=1	wall=0.024s	fixture_reqs=1
+b7_post_nobody	rc=1	wall=0.022s	fixture_reqs=1
+DONE
+c1_post_retries2_alwaysfail	rc=1	wall=0.236s	fixture_reqs=3
+c2_post_retries5_alwaysfail	rc=1	wall=0.270s	fixture_reqs=3
+c3_post_retries1_alwaysfail	rc=1	wall=0.023s	fixture_reqs=1
+c4_post_default_alwaysfail	rc=1	wall=0.023s	fixture_reqs=1
+c5_get500_default	rc=1	wall=0.310s	fixture_reqs=3
+c6_get429_default	rc=1	wall=0.255s	fixture_reqs=3
+c7_get503_retries4	rc=1	wall=0.452s	fixture_reqs=4
+c8_get503_envmax5	rc=1	wall=0.987s	fixture_reqs=5
+DONE
+d1_post_retries2_envmax5	rc=1	wall=1.082s	fixture_reqs=5
+d2_post_retries3_envmax1	rc=1	wall=0.025s	fixture_reqs=1
+d3_get_retries3_envmax1	rc=1	wall=0.269s	fixture_reqs=3
+config_set rc=0
+d4_slow_timeout3	rc=1	wall=3.027s	fixture_reqs=1
+config_unset rc=1
+d6_slow_env_timeout2	rc=1	wall=3.029s	fixture_reqs=2
+DONE
+e1_routed_default	rc=0	wall=0.108s	fixture_reqs=2
+e2_routed_retries0	rc=1	wall=0.034s	fixture_reqs=1
+e3_routed_retries4	rc=1	wall=0.516s	fixture_reqs=4
+e4_routed_outfile	rc=0	wall=0.035s	fixture_reqs=1
+e5_fail_outfile	rc=1	wall=0.038s	fixture_reqs=0
+e6_routed_post_retries2	rc=1	wall=0.288s	fixture_reqs=3
+DONE
+create_rc=0
+f1_flow_http_globals	rc=0	wall=0.077s
+DONE

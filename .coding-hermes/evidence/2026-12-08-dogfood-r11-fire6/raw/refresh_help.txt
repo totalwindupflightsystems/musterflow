@@ -1,0 +1,22 @@
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-1951/dd is served by the running dashboard at http://127.0.0.1:20513; routing this command through it
+Re-fetch the OpenAPI spec for a connected API and update its version and endpoint count.
+The API may be given by id (as shown by 'musterflow list') or by its name.
+
+A connection made with --tolerate keeps that opt-in: refresh runs the same
+cosmetic-defect repair pass and reports the same tolerated-defect summary.
+Use --tolerate / --strict to change the opt-in for this run and every run after.
+
+Usage:
+  musterflow refresh <api-id|name> [flags]
+
+Flags:
+  -h, --help[=true|false]       help for refresh
+      --strict[=true|false]     Parse strictly from now on, clearing a previous --tolerate opt-in
+      --tolerate[=true|false]   Repair cosmetic spec defects before parsing and keep that opt-in for later refreshes
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)

@@ -1,0 +1,8 @@
+Connected APIs (1):
+
+  dogfood-local-api (431165d6b902b822)
+    Spec: /home/kara/.hermes/cache/scratch/mf-df-1708/openapi.yaml
+    Base: http://127.0.0.1:18099
+    Endpoints: 1
+    Auth: none
+

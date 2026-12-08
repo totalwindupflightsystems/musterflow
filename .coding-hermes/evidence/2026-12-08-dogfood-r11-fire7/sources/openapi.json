@@ -1,0 +1,142 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Retry Fixture API",
+    "version": "1.2.0",
+    "description": "Flaky backend for retry-control dogfood"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:20411"
+    }
+  ],
+  "paths": {
+    "/ok": {
+      "get": {
+        "operationId": "getOk",
+        "summary": "Always succeeds",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/flaky": {
+      "get": {
+        "operationId": "getFlaky",
+        "summary": "503 once then 200",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "503": {
+            "description": "transient"
+          }
+        }
+      }
+    },
+    "/always503": {
+      "get": {
+        "operationId": "getAlways503",
+        "summary": "Always 503",
+        "responses": {
+          "503": {
+            "description": "always"
+          }
+        }
+      }
+    },
+    "/always500": {
+      "get": {
+        "operationId": "getAlways500",
+        "summary": "Always 500",
+        "responses": {
+          "500": {
+            "description": "boom"
+          }
+        }
+      }
+    },
+    "/ratelimited": {
+      "get": {
+        "operationId": "getRatelimited",
+        "summary": "Always 429",
+        "responses": {
+          "429": {
+            "description": "slow down"
+          }
+        }
+      }
+    },
+    "/items": {
+      "post": {
+        "operationId": "createItem",
+        "summary": "Create an item (503 on first attempt)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "created"
+          },
+          "503": {
+            "description": "transient"
+          }
+        }
+      }
+    },
+    "/itemsfail": {
+      "post": {
+        "operationId": "createItemFail",
+        "summary": "Create an item, always 503",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "created"
+          },
+          "503": {
+            "description": "always"
+          }
+        }
+      }
+    },
+    "/slow": {
+      "get": {
+        "operationId": "getSlow",
+        "summary": "Sleeps, then 200",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    }
+  }
+}

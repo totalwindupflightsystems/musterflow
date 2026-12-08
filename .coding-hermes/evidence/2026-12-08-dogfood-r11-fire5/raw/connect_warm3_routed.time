@@ -1,0 +1,4 @@
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-1708/dd1 is served by the running dashboard at http://127.0.0.1:20411; routing this command through it
+real 0.03
+user 0.01
+sys 0.01

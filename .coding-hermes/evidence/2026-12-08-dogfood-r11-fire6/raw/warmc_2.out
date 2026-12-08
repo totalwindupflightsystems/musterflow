@@ -1,0 +1,7 @@
+✓ Connected: dogfood-items-api
+  ID: 8d2401d11720f650
+  Version: 1.0.0
+  Endpoints: 5
+  Base URL: http://127.0.0.1:18099
+
+Try: musterflow dogfood-items-api --help

@@ -1,0 +1,84 @@
+## flow --help
+Workflow management
+
+Usage:
+  musterflow flow [flags]
+  musterflow flow [command]
+
+Available Commands:
+  create      Create a new workflow
+  list        List workflows
+  run         Run a workflow
+
+Flags:
+  -h, --help[=true|false]   help for flow
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+
+Use "musterflow flow [command] --help" for more information about a command.
+rc=0
+## flow create --help
+Create a new workflow
+
+Usage:
+  musterflow flow create <name> [flags]
+
+Flags:
+      --description string     Flow description
+  -h, --help[=true|false]      help for create
+      --name string            Flow name (alternative to positional argument)
+      --source string          Starlark source code for the flow
+      --webhook[=true|false]   Create a webhook trigger for this flow
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+rc=0
+## REST POST /api/flows
+{"description":"","flows_dir":"/home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow/flows","name":"wf4-flow","source":"","webhook":false,"webhook_url":""}
+rc=0
+## REST GET /api/flows
+{"flows":[{"name":"wf4-flow","source":"","webhook":false}]}
+rc=0
+## flow run unknown routed
+Error: run flow via dashboard: flow "no-such-flow" not found
+rc=1
+## routed call with token (default_format json)
+[90m10:43:16[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+path       /echo  
+served_by  alpha  
+WALL=0.01s
+rc=0
+## routed call x2
+[90m10:43:16[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+path       /echo  
+served_by  alpha  
+WALL=0.01s
+rc=0
+## routed call x3
+[90m10:43:16[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+path       /echo  
+served_by  alpha  
+WALL=0.01s
+rc=0
+## config show after
+Port:              9876
+Data directory:    /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow
+Default format:    json
+Auto-completion:   true
+Timeout:           (unset — engine default: 30s per attempt, up to 3 attempts)
+Dashboard token:   (not set — dashboard routes are unauthenticated)
+Config file:       /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow/config.yaml
+
+Auth:
+  wf4-probe: type=bearer key=2yEl****i6g6
+rc=0
+DONE

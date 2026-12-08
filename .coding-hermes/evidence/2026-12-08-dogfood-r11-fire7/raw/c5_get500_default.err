@@ -1,0 +1,4 @@
+retry: HTTP 500 from GET http://127.0.0.1:20411/always500 — attempt 1 of 3, retrying
+retry: HTTP 500 from GET http://127.0.0.1:20411/always500 — attempt 2 of 3, retrying
+retry: HTTP 500 from GET http://127.0.0.1:20411/always500 — attempt 3 of 3, no attempts left
+Error: HTTP error: 500 Internal Server Error

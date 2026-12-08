@@ -1,0 +1,4 @@
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-1951/dd is served by the running dashboard at http://127.0.0.1:20513; routing this command through it
+Error: --tolerate requires a direct connection: stop the dashboard (it is routing connects through http://127.0.0.1:20513) and retry
+Command exited with non-zero status 1
+0.03

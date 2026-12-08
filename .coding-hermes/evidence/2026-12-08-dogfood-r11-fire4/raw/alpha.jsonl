@@ -1,0 +1,12 @@
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/secure", "authorization": null}
+{"method": "GET", "path": "/secure?auth=wf4-probe", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}

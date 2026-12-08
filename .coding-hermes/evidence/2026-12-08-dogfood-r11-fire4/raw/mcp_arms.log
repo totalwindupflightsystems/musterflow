@@ -1,0 +1,51 @@
+## auth add
+✓ Added bearer auth for wf4-probe
+rc=0
+## auth get
+***MASKED***rc=0
+## auth list
+Error: unknown command "wf4-probe" for "musterflow auth list"
+rc=1
+## apis auth_type
+{"apis":[{"id":"ec1ad9f1d2c388dd","name":"wf4-probe","spec_url":"http://127.0.0.1:20341/openapi.json","base_url":"http://127.0.0.1:20341","version":"1.0.0","description":"","auth_type":"none","added_at":"2026-12-08T15:40:35.082846Z","updated_at":"2026-12-08T15:40:35.082847Z","endpoint_count":2},{"id":"c76e7ea400838e6c","name":"wf4-probe","spec_url":"http://127.0.0.1:20342/openapi.json","base_url":"http://127.0.0.1:20342","version":"1.0.0","description":"","auth_type":"none","added_at":"2026-12-08T15:40:35.12083Z","updated_at":"2026-12-08T15:40:35.12083Z","endpoint_count":2}]}
+rc=0
+## mcp initialize
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"musterflow-mcp","version":"d3d610b"}}}
+rc=0
+## mcp tools/list
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"wf4-probe__get-echo","description":"echo caller (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/echo"}},{"name":"wf4-probe__get-secure","description":"bearer-gated (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/secure"}},{"name":"wf4-probe-2__get-secure","description":"bearer-gated (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/secure"}},{"name":"wf4-probe-2__get-echo","description":"echo caller (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/echo"}}]}}
+rc=0
+## call getEcho bare
+{"jsonrpc":"2.0","id":3,"error":{"code":-32602,"message":"tool \"wf4-probe__getEcho\" not found"}}
+rc=0
+## call getSecure bare
+{"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"tool \"wf4-probe__getSecure\" not found"}}
+rc=0
+## call getSecure out-of-schema auth arg
+{"jsonrpc":"2.0","id":5,"error":{"code":-32602,"message":"tool \"wf4-probe__getSecure\" not found"}}
+rc=0
+## call getSecure unknown cred
+{"jsonrpc":"2.0","id":6,"error":{"code":-32602,"message":"tool \"wf4-probe__getSecure\" not found"}}
+rc=0
+## cli twin --auth
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow/musterflow.db is locked by another musterflow process (PID 4182145, /home/kara/musterflow/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20401` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20401` to this command to route through the running dashboard.
+rc=1
+## mcp evil-origin tools/list
+{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"wf4-probe__get-echo","description":"echo caller (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/echo"}},{"name":"wf4-probe__get-secure","description":"bearer-gated (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/secure"}},{"name":"wf4-probe-2__get-secure","description":"bearer-gated (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/secure"}},{"name":"wf4-probe-2__get-echo","description":"echo caller (API: wf4-probe)","inputSchema":{"properties":{},"type":"object"},"annotations":{"muster/openapi-method":"GET","muster/openapi-path":"/echo"}}]}}
+rc=0
+## apis evil-origin
+200rc=0
+## wire alpha
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+## wire beta
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+DONE

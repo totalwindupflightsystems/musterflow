@@ -1,0 +1,79 @@
+## call get-echo bare
+{"jsonrpc":"2.0","id":10,"result":{"content":[{"type":"text","text":"{\"path\":\"/echo\",\"served_by\":\"alpha\"}"}],"structuredContent":{"path":"/echo","served_by":"alpha"}}}
+rc=0
+## call get-secure bare
+{"jsonrpc":"2.0","id":11,"result":{"content":[{"type":"text","text":"Error: HTTP error: 401 Unauthorized"}],"isError":true,"structuredContent":{"error":{"class":"tool_error","code":"unclassified","details":{"tool":"wf4-probe__get-secure"},"message":"HTTP error: 401 Unauthorized"}}}}
+rc=0
+## call get-secure auth arg (out-of-schema)
+{"jsonrpc":"2.0","id":12,"result":{"content":[{"type":"text","text":"Error: HTTP error: 401 Unauthorized"}],"isError":true,"structuredContent":{"error":{"class":"tool_error","code":"unclassified","details":{"tool":"wf4-probe__get-secure"},"message":"HTTP error: 401 Unauthorized"}}}}
+rc=0
+## call -2 get-echo bare
+{"jsonrpc":"2.0","id":13,"result":{"content":[{"type":"text","text":"{\"path\":\"/echo\",\"served_by\":\"beta\"}"}],"structuredContent":{"path":"/echo","served_by":"beta"}}}
+rc=0
+## call unknown tool
+{"jsonrpc":"2.0","id":14,"error":{"code":-32602,"message":"tool \"no-such-tool\" not found"}}
+rc=0
+## cli twin routed host:port
+Error: dashboard authentication failed (HTTP 401): the CLI must present the dashboard token — export MUSTERFLOW_DASHBOARD_TOKEN or set dashboard_token in the config, then retry
+rc=1
+## cli twin routed URL form
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow/musterflow.db is locked by another musterflow process (PID 4182145, /home/kara/musterflow/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20401` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20401` to this command to route through the running dashboard.
+rc=1
+## auth list bare
+Configured credentials:
+  wf4-probe: type=bearer key=2yEl…i6g6
+rc=0
+## flow create
+Error: unknown flag: --steps-file
+rc=1
+## flow create simple
+sh: 1: cannot create /wf4flow.json: Permission denied
+rc=2
+## flow run unknown
+Error: flow "no-such-flow" not found
+rc=1
+## __complete bare
+:0
+Completion ended with directive: ShellCompDirectiveDefault
+rc=0
+## __complete wf4 prefix
+[Debug] [Error] unable to find a command for arguments: [wf4]
+:0
+Completion ended with directive: ShellCompDirectiveDefault
+rc=0
+## config set default_format json
+✓ Set default_format = json
+rc=0
+## config show
+Port:              9876
+Data directory:    /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow
+Default format:    json
+Auto-completion:   true
+Timeout:           (unset — engine default: 30s per attempt, up to 3 attempts)
+Dashboard token:   (not set — dashboard routes are unauthenticated)
+Config file:       /home/kara/.hermes/cache/scratch/mf-df-20261208-153233/walk/home/.musterflow/config.yaml
+
+Auth:
+  wf4-probe: type=bearer key=2yEl****i6g6
+rc=0
+## generated call after default_format json
+Error: dashboard authentication failed (HTTP 401): the CLI must present the dashboard token — export MUSTERFLOW_DASHBOARD_TOKEN or set dashboard_token in the config, then retry
+rc=1
+## wire alpha
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/secure", "authorization": null}
+{"method": "GET", "path": "/secure?auth=wf4-probe", "authorization": null}
+## wire beta
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}
+DONE

@@ -1,0 +1,5 @@
+retry: HTTP 503 from GET http://127.0.0.1:20411/always503 — attempt 1 of 4, retrying
+retry: HTTP 503 from GET http://127.0.0.1:20411/always503 — attempt 2 of 4, retrying
+retry: HTTP 503 from GET http://127.0.0.1:20411/always503 — attempt 3 of 4, retrying
+retry: HTTP 503 from GET http://127.0.0.1:20411/always503 — attempt 4 of 4, no attempts left
+Error: HTTP error: 503 Service Unavailable

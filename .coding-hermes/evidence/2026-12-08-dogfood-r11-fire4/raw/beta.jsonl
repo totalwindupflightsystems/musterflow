@@ -1,0 +1,4 @@
+{"method": "GET", "path": "/echo", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/openapi.json", "authorization": null}
+{"method": "GET", "path": "/echo", "authorization": null}

@@ -1,0 +1,7 @@
+✓ Connected: retry-fixture-api
+  ID: 4a3fe70a9098d3be
+  Version: 1.0.0
+  Endpoints: 4
+  Base URL: http://127.0.0.1:20411
+
+Try: musterflow retry-fixture-api --help

@@ -1,0 +1,6 @@
+retry: HTTP 503 from POST http://127.0.0.1:20411/itemsfail — attempt 1 of 5, retrying
+retry: HTTP 503 from POST http://127.0.0.1:20411/itemsfail — attempt 2 of 5, retrying
+retry: HTTP 503 from POST http://127.0.0.1:20411/itemsfail — attempt 3 of 5, retrying
+retry: HTTP 503 from POST http://127.0.0.1:20411/itemsfail — attempt 4 of 5, retrying
+retry: HTTP 503 from POST http://127.0.0.1:20411/itemsfail — attempt 5 of 5, no attempts left
+Error: HTTP error: 503 Service Unavailable

@@ -1,0 +1,4 @@
+retry: HTTP 429 from GET http://127.0.0.1:20411/ratelimited — attempt 1 of 3, retrying
+retry: HTTP 429 from GET http://127.0.0.1:20411/ratelimited — attempt 2 of 3, retrying
+retry: HTTP 429 from GET http://127.0.0.1:20411/ratelimited — attempt 3 of 3, no attempts left
+Error: HTTP error: 429 Too Many Requests

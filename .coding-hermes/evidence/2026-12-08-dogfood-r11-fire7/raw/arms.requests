@@ -1,0 +1,71 @@
+    req: 2026-12-08T20:41:43.203776	GET	/flaky	1	0	
+    req: 2026-12-08T20:41:43.277541	GET	/flaky	2	0	
+    req: 2026-12-08T20:41:43.319517	GET	/flaky	3	0	
+    req: 2026-12-08T20:41:43.355811	GET	/flaky	4	0	
+    req: 2026-12-08T20:41:43.395364	GET	/always503	1	0	
+    req: 2026-12-08T20:41:43.449100	GET	/always503	2	0	
+    req: 2026-12-08T20:41:43.573844	GET	/always503	3	0	
+    req: 2026-12-08T20:41:43.613636	POST	/items	1	16	{"name":"alpha"}
+    req: 2026-12-08T20:41:43.653577	POST	/items	2	15	{"name":"beta"}
+    req: 2026-12-08T20:41:43.690904	POST	/items	3	16	{"name":"gamma"}
+    req: 2026-12-08T20:41:43.729158	GET	/ok	2	0	
+    req: 2026-12-08T20:41:43.775392	GET	/ok	3	0	
+    req: 2026-12-08T20:41:43.819019	GET	/ok	4	0	
+    req: 2026-12-08T20:42:11.026576	GET	/flaky	1	0	
+    req: 2026-12-08T20:42:11.074077	GET	/flaky	1	0	
+    req: 2026-12-08T20:42:11.119350	GET	/flaky	1	0	
+    req: 2026-12-08T20:42:11.200175	GET	/flaky	2	0	
+    req: 2026-12-08T20:42:11.244821	POST	/items	1	15	{"name":"beta"}
+    req: 2026-12-08T20:42:11.321592	POST	/items	2	15	{"name":"beta"}
+    req: 2026-12-08T20:42:11.366899	POST	/items	1	16	{"name":"delta"}
+    req: 2026-12-08T20:42:11.413596	POST	/items	1	14	{"name":"eps"}
+    req: 2026-12-08T20:42:11.459650	POST	/items	1	0	
+    req: 2026-12-08T20:42:59.942631	POST	/itemsfail	1	14	{"name":"one"}
+    req: 2026-12-08T20:43:00.042728	POST	/itemsfail	2	14	{"name":"one"}
+    req: 2026-12-08T20:43:00.150760	POST	/itemsfail	3	14	{"name":"one"}
+    req: 2026-12-08T20:43:00.203264	POST	/itemsfail	1	14	{"name":"two"}
+    req: 2026-12-08T20:43:00.266086	POST	/itemsfail	2	14	{"name":"two"}
+    req: 2026-12-08T20:43:00.447200	POST	/itemsfail	3	14	{"name":"two"}
+    req: 2026-12-08T20:43:00.497218	POST	/itemsfail	1	16	{"name":"three"}
+    req: 2026-12-08T20:43:00.545009	POST	/itemsfail	1	15	{"name":"four"}
+    req: 2026-12-08T20:43:00.593552	GET	/always500	1	0	
+    req: 2026-12-08T20:43:00.690508	GET	/always500	2	0	
+    req: 2026-12-08T20:43:00.877449	GET	/always500	3	0	
+    req: 2026-12-08T20:43:00.934634	GET	/ratelimited	1	0	
+    req: 2026-12-08T20:43:00.990500	GET	/ratelimited	2	0	
+    req: 2026-12-08T20:43:01.161397	GET	/ratelimited	3	0	
+    req: 2026-12-08T20:43:01.210730	GET	/always503	1	0	
+    req: 2026-12-08T20:43:01.280651	GET	/always503	2	0	
+    req: 2026-12-08T20:43:01.419481	GET	/always503	3	0	
+    req: 2026-12-08T20:43:01.638398	GET	/always503	4	0	
+    req: 2026-12-08T20:43:01.688500	GET	/always503	1	0	
+    req: 2026-12-08T20:43:01.754305	GET	/always503	2	0	
+    req: 2026-12-08T20:43:01.886116	GET	/always503	3	0	
+    req: 2026-12-08T20:43:02.117984	GET	/always503	4	0	
+    req: 2026-12-08T20:43:02.647356	GET	/always503	5	0	
+    req: 2026-12-08T20:44:25.349614	POST	/itemsfail	1	13	{"name":"e1"}
+    req: 2026-12-08T20:44:25.406424	POST	/itemsfail	2	13	{"name":"e1"}
+    req: 2026-12-08T20:44:25.588350	POST	/itemsfail	3	13	{"name":"e1"}
+    req: 2026-12-08T20:44:25.858422	POST	/itemsfail	4	13	{"name":"e1"}
+    req: 2026-12-08T20:44:26.405632	POST	/itemsfail	5	13	{"name":"e1"}
+    req: 2026-12-08T20:44:26.455134	POST	/itemsfail	1	13	{"name":"e2"}
+    req: 2026-12-08T20:44:26.504082	GET	/always503	1	0	
+    req: 2026-12-08T20:44:26.585891	GET	/always503	2	0	
+    req: 2026-12-08T20:44:26.747893	GET	/always503	3	0	
+    req: 2026-12-08T20:44:26.835679	GET	/slow	1	0	
+    req: 2026-12-08T20:44:29.922121	GET	/slow	1	0	
+    req: 2026-12-08T20:44:32.007661	GET	/slow	2	0	
+    req: 2026-12-08T20:46:58.166484	GET	/flaky	1	0	
+    req: 2026-12-08T20:46:58.240336	GET	/flaky	2	0	
+    req: 2026-12-08T20:46:58.302732	GET	/flaky	1	0	
+    req: 2026-12-08T20:46:58.363574	GET	/always503	1	0	
+    req: 2026-12-08T20:46:58.446538	GET	/always503	2	0	
+    req: 2026-12-08T20:46:58.618459	GET	/always503	3	0	
+    req: 2026-12-08T20:46:58.846416	GET	/always503	4	0	
+    req: 2026-12-08T20:46:58.908104	GET	/ok	1	0	
+    req: 2026-12-08T20:46:59.040070	POST	/itemsfail	1	17	{"name":"routed"}
+    req: 2026-12-08T20:46:59.112857	POST	/itemsfail	2	17	{"name":"routed"}
+    req: 2026-12-08T20:46:59.296812	POST	/itemsfail	3	17	{"name":"routed"}
+status: 200
+decoded ok: True
+sleep returned

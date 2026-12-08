@@ -1,0 +1,6 @@
+COLLECT-ADOPT reason=recent tick-death-orphan agent=e4affb39 new_tick_pid=944775
+EVIDENCE-DIR=/home/kara/.hermes/qa/evidence/musterflow/qa-20261208T120624Z
+EVIDENCE-LOGS=/home/kara/.hermes/qa/evidence/musterflow/qa-20261208T120624Z/logs
+EVIDENCE-SHA256=ffa7572f232d200ac0ca589b1052bb2cb160bc255225db674a806c7cb4fafcf0 EVIDENCE-ROWS=29
+→ QA collect complete — evidence: /home/kara/.hermes/cache/scratch/mf-df-r11f3/qa-evidence-launch
+COLLECTED agent=e4affb39 rows=25 evidence=/home/kara/.hermes/cache/scratch/mf-df-r11f3/qa-evidence-launch

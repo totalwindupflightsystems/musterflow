@@ -1,0 +1,8 @@
+Connected APIs (1):
+
+  dogfood-items-api (8d2401d11720f650)
+    Spec: http://127.0.0.1:18099/openapi.json
+    Base: http://127.0.0.1:18099
+    Endpoints: 5
+    Auth: none
+

@@ -1,0 +1,8 @@
+## DF-072 unknown subcommand ROUTED
+Error: unknown command "no-such-op" for "musterflow wf4-probe"
+rc=1
+## DF-072 unknown STATIC group ROUTED
+Error: unknown command "no-such-group" for "musterflow"
+rc=1
+## port census
+ALL_PORTS_QUIET

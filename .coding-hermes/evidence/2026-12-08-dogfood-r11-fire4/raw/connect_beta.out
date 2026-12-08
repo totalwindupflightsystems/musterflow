@@ -1,0 +1,7 @@
+✓ Connected: wf4-probe
+  ID: c76e7ea400838e6c
+  Version: 1.0.0
+  Endpoints: 2
+  Base URL: http://127.0.0.1:20342
+
+Try: musterflow wf4-probe --help

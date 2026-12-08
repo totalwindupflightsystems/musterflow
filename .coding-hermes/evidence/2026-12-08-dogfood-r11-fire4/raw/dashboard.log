@@ -1,0 +1,13 @@
+⚡ MusterFlow d3d610b
+
+Dashboard:    http://localhost:20401
+API:          http://localhost:20401/api/
+MCP endpoint: http://localhost:20401/mcp
+Auth:         bearer token required (dashboard_token)
+
+Connected APIs: 2
+
+Press Ctrl+C to stop.
+
+Shutting down...
+Goodbye.

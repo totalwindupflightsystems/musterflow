@@ -1,0 +1,1 @@
+Error: invalid timeout "0": timeout is a positive integer number of seconds (e.g. 5 or 30); zero and negatives are not allowed

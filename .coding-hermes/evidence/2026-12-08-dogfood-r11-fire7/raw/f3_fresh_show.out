@@ -1,0 +1,7 @@
+Port:              9876
+Data directory:    /home/kara/.hermes/cache/scratch/mf-df-2034/dd_fresh
+Default format:    table
+Auto-completion:   true
+Timeout:           (unset — engine default: 30s per attempt, up to 3 attempts)
+Dashboard token:   (not set — dashboard routes are unauthenticated)
+Config file:       /home/kara/.hermes/cache/scratch/mf-df-2034/dd_fresh/config.yaml

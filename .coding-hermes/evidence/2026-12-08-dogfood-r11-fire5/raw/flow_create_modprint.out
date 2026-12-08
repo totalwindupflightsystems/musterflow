@@ -1,0 +1,3 @@
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-1708/dd1 is served by the running dashboard at http://127.0.0.1:20411; routing this command through it
+✓ Created flow "modprint"
+  Edit: /home/kara/.hermes/cache/scratch/mf-df-1708/dd1/flows/modprint.star

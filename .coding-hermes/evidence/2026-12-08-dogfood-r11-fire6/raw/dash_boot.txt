@@ -1,0 +1,6 @@
+WARNING: dashboard auth disabled — set dashboard_token to require a bearer token
+⚡ MusterFlow 
+
+Dashboard:    http://localhost:20513
+API:          http://localhost:20513/api/
+MCP endpoint: http://localhost:20513/mcp
