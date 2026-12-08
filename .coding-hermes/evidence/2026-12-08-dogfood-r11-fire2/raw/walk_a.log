@@ -1,0 +1,52 @@
+WALK_A start 2026-12-08T10:55:01Z loadavg=8.29 8.70 7.57 5/3203 4179069
+ports_before=[]
+fixture_spec_http=200
+connect_cold_rc=0 time=0.05
+
+Try: musterflow dogfood-local-api --help
+list_rc=0
+Connected APIs (1):
+
+  dogfood-local-api (9e147e1a050203c8)
+    Spec: http://127.0.0.1:18099/openapi.yaml
+    Base: http://127.0.0.1:18099
+    Endpoints: 1
+    Auth: none
+
+config_port_rc=0
+boot_pid=4179425 ready=1 boot_ready_wall=0.525
+boot_listen=[LISTEN 0      4096                                127.0.0.1:20221      0.0.0.0:*   ]
+WARNING: dashboard auth disabled — set dashboard_token to require a bearer token
+⚡ MusterFlow 
+
+Dashboard:    http://localhost:20221
+API:          http://localhost:20221/api/
+MCP endpoint: http://localhost:20221/mcp
+
+Connected APIs: 1
+
+Press Ctrl+C to stop.
+connect_warm_1_rc=0 time=0.04
+connect_warm_2_rc=0 time=0.04
+connect_warm_3_rc=0 time=0.04
+connect_warm_4_rc=0 time=0.04
+connect_warm_5_rc=0 time=0.04
+gencall_1_rc=0 time=0.03
+gencall_2_rc=0 time=0.03
+gencall_3_rc=0 time=0.03
+note    walk-a fixture  
+status  ok              
+flow_create_http=201 {"description":"tick 10-38-09 walk A","flows_dir":"/home/kara/.hermes/cache/scratch/mf-1038/data/flows","name":"walk-a-flow","source":"print(\"walk-a\")","webhook":false,"webhook_url":""}
+flowlist_http=200 bytes=117
+flow_cli_rc=0
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-1038/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+✓ Created flow "walk-a-cli-flow"
+  Edit: /home/kara/.hermes/cache/scratch/mf-1038/data/flows/walk-a-cli-flow.star
+catalog_search_pets_rc=0
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-1038/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+No catalog entries found.
+petstore_obo_rc=1
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-1038/data is served by the running dashboard at http://127.0.0.1:20221; routing this command through it
+Error: unknown command "swagger-petstore-openapi-3-0" for "musterflow"
+spa_root_http=200 bytes=6496
+WALK_A end loadavg=8.29 8.70 7.57 9/3281 4179979

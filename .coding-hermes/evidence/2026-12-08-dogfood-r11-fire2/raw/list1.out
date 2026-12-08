@@ -1,0 +1,8 @@
+Connected APIs (1):
+
+  dogfood-local-api (9e147e1a050203c8)
+    Spec: http://127.0.0.1:18099/openapi.yaml
+    Base: http://127.0.0.1:18099
+    Endpoints: 1
+    Auth: none
+
