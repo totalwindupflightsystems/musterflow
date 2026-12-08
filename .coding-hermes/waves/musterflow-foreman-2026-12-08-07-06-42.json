@@ -1,0 +1,19 @@
+{
+  "wave_id": "musterflow-foreman-2026-12-08-07-06-42",
+  "scheduler_tick": "musterflow-foreman-2026-12-08-07-06-42",
+  "created_utc": "2026-12-08T07:16Z",
+  "base_sha": "eec10e35c71b8a2c4e382a6e0293cdef091f766d",
+  "base_branch": "origin/master",
+  "worker_model": "glm-5.3-flash",
+  "worker_provider": "opencode-go-2",
+  "budget": 12,
+  "rows": [
+    {"id": "DF-072", "worktree": "/home/kara/worktrees/musterflow-DF-072", "branch": "wt/DF-072", "brief": "/home/kara/.hermes/cache/scratch/mf-foreman-2026-12-08-0706/briefs/DF-072.md", "lifecycle": "gitreins task create+start pre-dispatch"},
+    {"id": "DF-061", "worktree": "/home/kara/worktrees/musterflow-DF-061", "branch": "wt/DF-061", "brief": "/home/kara/.hermes/cache/scratch/mf-foreman-2026-12-08-0706/briefs/DF-061.md", "lifecycle": "gitreins task create+start pre-dispatch"},
+    {"id": "DF-063", "worktree": "/home/kara/worktrees/musterflow-DF-063", "branch": "wt/DF-063", "brief": "/home/kara/.hermes/cache/scratch/mf-foreman-2026-12-08-0706/briefs/DF-063.md", "lifecycle": "gitreins task create+start pre-dispatch"},
+    {"id": "DOC-034", "worktree": "/home/kara/worktrees/musterflow-DOC-034", "branch": "wt/DOC-034", "brief": "/home/kara/.hermes/cache/scratch/mf-foreman-2026-12-08-0706/briefs/DOC-034.md", "lifecycle": "gitreins task create+start pre-dispatch"},
+    {"id": "DF-070", "worktree": "/home/kara/worktrees/musterflow-DF-070", "branch": "wt/DF-070", "brief": "/home/kara/.hermes/cache/scratch/mf-foreman-2026-12-08-0706/briefs/DF-070.md", "lifecycle": "gitreins task create+start pre-dispatch"}
+  ],
+  "dispatch_form": "hermes -z \"$(cat brief)\" -m glm-5.3-flash --provider opencode-go-2 -s coding-hermes-worker --ignore-rules (chat/-Q session.create path refused live this tick; -z verified), staggered ~40s in one launcher",
+  "notes": "5 mutually independent rows; DF-064/DF-059 excluded (same-file conflicts with DF-063/DF-061); base eec10e3; full -short suite green pre-dispatch"
+}
