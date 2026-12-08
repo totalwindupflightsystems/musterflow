@@ -1,0 +1,28 @@
+Workflows:
+  barepath
+  cap
+  fetch-json  - GET JSON and decode it
+  for-top
+  getbody
+  hdr
+  hdr2
+  hdr3
+  hdrl
+  hello  - Smallest useful flow
+  if-top
+  js
+  js2
+  meth
+  plain
+  postint
+  sl-n1
+  sl-n2
+  sl-n3
+  sl-n4
+  sl-n5
+  starter
+  status-check
+  transport-fail
+  undef-global
+  url-empty
+  webhook-echo  webhook: http://localhost:9876/hooks/webhook-echo

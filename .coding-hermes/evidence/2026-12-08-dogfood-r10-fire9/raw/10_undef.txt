@@ -1,0 +1,1 @@
+Error: compile flow undef-global: undef-global.star:2:12: undefined: fetch

@@ -1,0 +1,2 @@
+Workflows:
+  hello  - Smallest useful flow

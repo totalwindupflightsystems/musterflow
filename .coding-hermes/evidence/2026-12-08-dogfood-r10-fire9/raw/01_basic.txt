@@ -1,0 +1,6 @@
+== create/list/run transcript ==
+✓ Created flow "hello"
+  Description: Smallest useful flow
+  Edit: /home/kara/.hermes/cache/scratch/mf-df-0533/dd1/flows/hello.star
+hello from musterflow
+BATTERY DONE

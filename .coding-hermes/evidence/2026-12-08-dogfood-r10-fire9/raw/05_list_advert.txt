@@ -1,0 +1,6 @@
+Workflows:
+  barepath
+  hello  - Smallest useful flow
+  plain
+  starter
+  webhook-echo  webhook: http://localhost:9876/hooks/webhook-echo

@@ -1,0 +1,3 @@
+service: catalog-api
+version: 3
+items: 3 alpha,beta,gamma

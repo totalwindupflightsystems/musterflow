@@ -1,0 +1,3 @@
+✓ Created flow "fetch-json"
+  Description: GET JSON and decode it
+  Edit: /home/kara/.hermes/cache/scratch/mf-df-0533/dd1/flows/fetch-json.star

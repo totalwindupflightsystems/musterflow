@@ -1,0 +1,5 @@
+encode: {"a":[1,2],"b":2}
+indent: {
+	"b": 2
+}
+decdef: {"ok": False}
