@@ -202,11 +202,16 @@ func newTransformCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "transform",
 		Short: "Manage WASM transforms",
+		// DF-072: unknown subcommands must exit nonzero, not print group help.
+		Args: cobra.NoArgs,
+		RunE: builtInGroupHelpRun,
 	}
 
 	cmd.AddCommand(&cobra.Command{
 		Use:   "list",
 		Short: "List installed transforms",
+		// DF-072: rejects extra positionals instead of ignoring them.
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			reg := wasm.NewRegistry(filepath.Join(app.DefaultDataDir(), "transforms"))
 			transforms, err := reg.List()
