@@ -1,0 +1,7 @@
+TARGET-BINDING repo=/home/kara/musterflow
+  target=<unset>
+  runner=<unset>
+  repo-identity=musterflow (source=origin-remote)
+  evidence-project=musterflow
+  verdict=bound
+→ QA LAUNCH project: musterflow — detached battery on bunker-mvp (ttl 4h)

@@ -1,0 +1,7 @@
+✓ Connected: probe-pets-img-srcx-onerrorwindow-xssfiredwindow-xssfired01bui-xss-titleb
+  ID: 968c70aff12ba5f2
+  Version: 1.0.9
+  Endpoints: 6
+  Base URL: http://127.0.0.1:20083
+
+Try: musterflow probe-pets-img-srcx-onerrorwindow-xssfiredwindow-xssfired01bui-xss-titleb --help

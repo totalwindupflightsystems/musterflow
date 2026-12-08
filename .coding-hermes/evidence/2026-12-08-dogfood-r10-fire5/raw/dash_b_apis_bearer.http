@@ -1,0 +1,2 @@
+HTTP 200
+{"apis":[{"id":"3dd2190cfd0a8a20","name":"probe-pets-xss2","spec_url":"http://127.0.0.1:20084/openapi.json","base_url":"http://127.0.0.1:20084","version":"1.0.9","description":"probe pets API \u003cimg src=x onerror=\"window.__xssFired=(window.__xssFired||0)+1\"\u003e\u003cb\u003eUI-XSS-DESC2\u003c/b\u003e","auth_type":"none","added_at":"2026-12-08T02:02:35.961536Z","updated_at":"2026-12-08T02:02:35.961536Z","endpoint_count":6}]}

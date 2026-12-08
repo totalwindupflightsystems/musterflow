@@ -1,0 +1,34 @@
+{
+  "walk_1_tokenless_embedded_ui_19972": {
+    "url": "http://127.0.0.1:19972/",
+    "served_ui": "embedded (internal/dashboard/index.html, 2705 bytes)",
+    "xssFired": 1,
+    "xssFired_meaning": "window.__xssFired incremented by the onerror handler of the <img src=x onerror=...> payload carried in the SECOND connected API's OpenAPI info.description — real JavaScript execution in the dashboard page from ingested spec content",
+    "apis_html_len": 499,
+    "card_titles": ["probe-pets-img-srcx-onerrorwindow-xssfiredwindow-xssfired01b", "probe-pets-xss2"],
+    "title_payload_note": "spec TITLE payload was slug-sanitized at connect (name probe-pets-img-srcx-onerror...01b); description payload was NOT sanitized (raw in /api/apis, see dash_a_apis_again.http)",
+    "bold_present": true,
+    "imgs": 1,
+    "has_catalog_search": false,
+    "has_mcp_info": false,
+    "note": "embedded UI is the OLD page: no Catalog Browser section, no MCP info div, no API detail expansion; repo web/index.html (9244 bytes) has both — drift live-confirmed"
+  },
+  "walk_2_tokened_embedded_ui_19973": {
+    "url": "http://127.0.0.1:19973/",
+    "dashboard_token": "REDACTED-SCRATCH-DASHBOARD-TOKEN",
+    "apis_html": "",
+    "empty_state_visible": "block",
+    "body finding": "UI shows 'No APIs connected. Run musterflow connect <url>...' although TWO APIs are connected (curl /api/apis with bearer returns both over the SAME dashboard) — the SPA fetches carry no Authorization header, /api/apis answers 401 {\"error\":\"unauthorized\"} (25 bytes, dash_b_apis_noauth.http), the fetch JSON parses fine, data.apis is undefined, apis=[] and the empty state renders. Tokened dashboard silently falsifies the UI instead of failing loud.",
+    "control": "dash_b_apis_bearer.http: /api/apis WITH Authorization: Bearer <token> -> 200, both APIs list",
+    "control2": "dash_b_health_noauth.http: /api/health exempt -> 200 without token"
+  },
+  "walk_3_repo_ui_19974": {
+    "url": "http://127.0.0.1:19974/",
+    "served_ui": "repo web/index.html (9244 bytes) — binary run with cwd=build/",
+    "xssFired": 1,
+    "note": "the SAME description payload executed JS on the NEWEST shipped web/index.html too — the XSS is not a stale-embedded-only artifact; current web/index.html line 118 interpolates api.description into innerHTML",
+    "api_detail_expansion": {"present": true, "fields": ["Spec URL", "Base URL", "Version", "Endpoints", "Auth Type", "Connected"], "spec_url_rendered_as_code": true},
+    "mcp_snippet": "Endpoint: http://localhost:19974/mcp / Transport: HTTP JSON-RPC 2.0 / Tools: 12",
+    "catalog_search": {"typed_query": "pets", "result_text": "No results", "http": "GET /api/catalog/search?q=pets -> 200 {\"results\":[],\"total\":0} (25 bytes, dash_c_catalog_search.http)", "ux_note": "UI masks the absent catalog backend (CLI prints 'Error: catalog backend not available (HTTP 404)') as a quiet 'No results' — the browser can never return anything on a default install yet shows a normal empty search"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "connects": {
+    "xssdesc_dd3": {
+      "rc": 0,
+      "s": 0.048
+    },
+    "xssdesc_via_dash": {
+      "rc": 0,
+      "s": 0.036
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "dash_b_root_noauth": {
+    "status": 200,
+    "bytes": 2705
+  },
+  "dash_b_apis_noauth": {
+    "status": 401,
+    "bytes": 25
+  },
+  "dash_b_apis_bearer": {
+    "status": 200,
+    "bytes": 434
+  },
+  "dash_b_health_noauth": {
+    "status": 200,
+    "bytes": 35
+  },
+  "dash_a_apis_again": {
+    "status": 200,
+    "bytes": 836
+  }
+}

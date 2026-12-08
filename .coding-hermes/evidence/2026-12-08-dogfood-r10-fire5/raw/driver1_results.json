@@ -1,0 +1,34 @@
+{
+  "timings": {
+    "connect_cold": {
+      "s": 0.109,
+      "rc": 0
+    },
+    "connect_warm": {
+      "s": 0.118,
+      "rc": 0
+    },
+    "connect_cold2": {
+      "s": 0.117,
+      "rc": 0
+    }
+  },
+  "arms": {
+    "dash_a_root": {
+      "status": 200,
+      "bytes": 2705
+    },
+    "dash_a_apis": {
+      "status": 200,
+      "bytes": 413
+    },
+    "dash_a_mcpinfo": {
+      "status": 200,
+      "bytes": 4082
+    }
+  },
+  "dash_a_boot": {
+    "s": 0.112,
+    "ok": true
+  }
+}

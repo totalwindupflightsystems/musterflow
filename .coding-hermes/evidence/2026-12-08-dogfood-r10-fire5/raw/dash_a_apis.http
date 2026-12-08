@@ -1,0 +1,2 @@
+HTTP 200
+{"apis":[{"id":"968c70aff12ba5f2","name":"probe-pets-img-srcx-onerrorwindow-xssfiredwindow-xssfired01bui-xss-titleb","spec_url":"http://127.0.0.1:20083/openapi.json","base_url":"http://127.0.0.1:20083","version":"1.0.9","description":"probe pets API \u003cb\u003eUI-XSS-DESC\u003c/b\u003e","auth_type":"none","added_at":"2026-12-08T01:59:07.09564Z","updated_at":"2026-12-08T01:59:07.09564Z","endpoint_count":6}]}

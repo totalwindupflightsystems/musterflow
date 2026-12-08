@@ -1,0 +1,7 @@
+✓ Connected: probe-pets-xss2
+  ID: 3dd2190cfd0a8a20
+  Version: 1.0.9
+  Endpoints: 6
+  Base URL: http://127.0.0.1:20084
+
+Try: musterflow probe-pets-xss2 --help
