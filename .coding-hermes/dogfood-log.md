@@ -357,3 +357,61 @@ Dogfood r11 fire 3 of musterflow (tick musterflow-dogfood-2026-12-08-11-22-42, 2
 - **Install leg: NOT RUN this tick — carried on DF-092, no silent pass.** The only registered bunker host has answered `PREFLIGHT FAIL … below BUNKER_QA_MIN_DISK_AVAIL_GB` for the last two fires (fire 6 filed DF-092 with the df evidence: 2.8 G avail, 99 % used). Fresh-install smoke stays **UNVERIFIED at d79a9a3**; last green fresh-install cell is qa-20261208T120624Z at 4b48d09 (product-identical content, prior evidence — not a fresh pass). DF-092 owns the class; no sibling skip row minted.
 - **Records:** evidence `.coding-hermes/evidence/2026-12-08-dogfood-r11-fire7/` (INDEX.md + raw/ 118 files + sources/ = fixture, spec and the five probe scripts; secret-audited CLEAN — no token, key material or private address; every arm is loopback against throwaway fixtures). New repo knowledge: `docs/dogfood/2026-12-08-retry-and-timeout.md` — the knob matrix, the user-visible stderr shape, the stalled-upstream cap, the no-unset trap, and a copy-me verification recipe. DuckBrain `/dogfood/musterflow-dogfood-2026-12-08-20-34-06` (ID 14115848-02fa-452b-8a9c-b212126192d3, namespace musterflow — returned = resolved project namespace; readback on `event/2026-12/current.jsonl`: key grep 1, record-id grep 1). Transport: `duckbrain remember` CLI, which again printed its STALE BUILD banner (dist 4624 s older than src, unchanged; no lane-built rebuild). Teardown: fixture :20411 + dashboard :20412 killed by pid, `ss` census ALL_PORTS_QUIET; real `~/.musterflow` never opened (scratch HOME + `--data-dir` throughout).
 - **Foreman:** musterflow-foreman enabled, admission_mode=tasks, cooldown 7200 s (< 14400) — **not woken**. Family census at tick start: pages 500+243 = 743 = total; every `musterflow*` lane enabled, none disabled_at.
+## 2026-12-08 — Verdict: SHIPPABLE (round 11 fire 8)
+
+Tick: musterflow-dogfood-2026-12-08-22-34-56. Tested sha 1aad30c (= HEAD at walk start;
+d79a9a3..HEAD is records-only — product identical to fire 7's walk, so its CLI/MCP/flow
+matrix carries; this fire's arm was the one clause fire 7 left open: the fresh-install
+bunker leg, skipped since d3d610b/3b07b3b on DF-092's bunker-mvp disk preflight).
+
+Promise under test (unchanged): connect any OpenAPI spec → instant CLI with a subcommand
+per operation, an HTTP MCP server on :9876, and a Starlark workflow engine; `musterflow
+connect <url>` then call + `musterflow start`.
+
+- **Install leg: RAN and PASSED.** Host re-probe: disk recovered (74%, ~39G free vs
+  DF-092's 94%/2.8G). bunker-qa.sh launch on bunker-mvp (agent ca6e9265, target-bind
+  verdict=bound, launch preflight avail_bytes=35.4G) → battery qa-20261208T225942Z:
+  **fresh-install OK** (sync + toolchain go 1.27.5 + `go build ./...` rc=0 on a clean
+  machine), lint OK, **go test ./... -count=1 13/13 packages OK** at tested_sha 1aad30c.
+  Binary-run smoke via ui-probe's native invocation; documented-workflow smoke carried
+  from fires 4-7 loopback walks on product-identical trees. Closing audit event on
+  DF-092 (1796690578773324439); row stays pending for its owner to close.
+- **Battery FAILs attributed before filing:** docker_build FAIL + ci-pass(act) FAIL are
+  ONE host mechanism — docker cgroup scope creation refused ("Interactive authentication
+  required") on bunker-mvp, environmental (fire 4's battery graded docker_build OK on
+  product-identical content at 11:50Z same day). Filed **QA-MUSTERFLOW-010** (P2, owns
+  the mechanism + the ~22G destroy-refused residue that re-fills DF-092's disk).
+  compose_config FAIL reproduces owned **QA-MUSTERFLOW-009** (audit
+  1796690578773324440). ui-probe FAIL is the recurring harness false-FAIL (candidate
+  ports exclude :9876; generic start invocation prints root help) → **QA-MUSTERFLOW-011**
+  (P3). chaos-resource UNVERIFIED (documented ulimit-cap artifact, 8 tests lost under
+  cap, not regressions), docker-deploy/chaos-shutdown SKIPPED (safety gate), upgrade N/A
+  (no release tags).
+- **Perf (Step 2b): nothing user-noticeable → no PERF row, no profiling.** Install
+  battery wall ~11.5 min end-to-end on a clean agent (fresh-install cell ~35 s).
+  CLI-path numbers carry from fire 7 on the identical tree (warm generated call
+  0.023-0.028 s ×5; retry ladder 0.24-0.31 s at 3 attempts; the 90 s stalled-upstream
+  wait is owned by completed PERF-001 and measurable-capped since fire 7).
+- **Records:** evidence `.coding-hermes/evidence/2026-12-08-dogfood-r11-fire8/`
+  (INDEX.md + raw/: evidence.jsonl sha256 c5f1289ae9c7379a1b32d3cca2051b403cc6b476be73a615e1d5ce4f0b8af968
+  verified EVIDENCE-VERIFY=MATCH, manifest stage_accounting=complete, docker-build.log).
+  Secret-audited CLEAN (scanner rc=1). Durable harness copy:
+  ~/.hermes/qa/evidence/musterflow/qa-20261208T225942Z/. DuckBrain
+  `/dogfood/musterflow-dogfood-2026-12-08-22-34-56` (ID 1cb132ff-bd01-4dc7-80b3-2e4459bba083,
+  namespace musterflow = resolved project namespace; readback on
+  `event/2026-12/current.jsonl`: key grep 1, record-id grep 1). Transport: `duckbrain
+  remember` CLI, stale-build banner again (dist 4624 s older than src, unchanged).
+  Teardown: agent ca6e9265 left destroy-refused:live_processes for TTL reaping — the
+  cgroup layer is degraded, so a 4th destroy attempt was not spent; re-read via
+  `bunker list --status all --page-size 100` (7 agents, printed total = parsed total).
+  Harness residue note: launch printed `with:: command not found` twice (line 2160),
+  non-fatal, launch completed.
+- **Dispatch-plane fact:** the musterflow-dogfood lane has delivered ~57 ticks since
+  2026-12-07 18:00 despite cooldown_s=259200 — re-firing every ~20-40 min, most
+  `completed` with a recovery_available note. This fire files nothing against the
+  product for it; the scheduler owns the condition (lane row read: dogfood cooldown
+  259200, admission blank).
+- **Foreman:** musterflow-foreman enabled, admission_mode=tasks, cooldown 7200 s
+  (< 14400) — **not woken**. Family census at tick start: scheduler pages 500+243 = 743
+  = total; all 11 musterflow* lanes enabled, none disabled_at. Worker budget (WAVE_BUDGET
+  2) unused — no coding worker needed this fire.

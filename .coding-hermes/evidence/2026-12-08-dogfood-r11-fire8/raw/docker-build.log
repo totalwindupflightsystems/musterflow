@@ -1,0 +1,41 @@
+DOCKER_HOST=unix:///run/bunker/ca6e9265/docker.sock
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  91.57MB
+Step 1/15 : FROM golang:1.26-bookworm AS builder
+1.26-bookworm: Pulling from library/golang
+c47c3303b136: Pulling fs layer
+bdae095a5e19: Pulling fs layer
+1e6e7ca511b9: Pulling fs layer
+20f086dad8ac: Pulling fs layer
+db1d5603818e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+5f4b2ce461d7: Pulling fs layer
+4f4fb700ef54: Download complete
+5f4b2ce461d7: Download complete
+bdae095a5e19: Download complete
+6b817734f2e1: Download complete
+1e6e7ca511b9: Download complete
+c47c3303b136: Download complete
+db1d5603818e: Download complete
+1aae40e0ced2: Download complete
+20f086dad8ac: Download complete
+1e6e7ca511b9: Pull complete
+bdae095a5e19: Pull complete
+db1d5603818e: Pull complete
+20f086dad8ac: Pull complete
+c47c3303b136: Pull complete
+4f4fb700ef54: Pull complete
+5f4b2ce461d7: Pull complete
+Digest: sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
+Status: Downloaded newer image for golang:1.26-bookworm
+ ---> 3b99e9aac875
+Step 2/15 : WORKDIR /app
+ ---> Running in 226af17f851a
+ ---> Removed intermediate container 226af17f851a
+ ---> fba0d350ec17
+Step 3/15 : RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ && rm -rf /var/lib/apt/lists/*
+ ---> Running in 7cad7797b04c
+failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: unable to apply cgroup configuration: unable to start unit "docker-7cad7797b04c8c1f49c8f06a8314ab77f2a207df3a84c5e603a0965a7874f1cc.scope" (properties [{Name:Description Value:"libcontainer container 7cad7797b04c8c1f49c8f06a8314ab77f2a207df3a84c5e603a0965a7874f1cc"} {Name:Slice Value:"user.slice"} {Name:Delegate Value:true} {Name:PIDs Value:@au [3339549]} {Name:MemoryAccounting Value:true} {Name:CPUAccounting Value:true} {Name:IOAccounting Value:true} {Name:TasksAccounting Value:true} {Name:DefaultDependencies Value:false}]): Interactive authentication required.
