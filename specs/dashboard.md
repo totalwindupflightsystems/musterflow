@@ -78,7 +78,7 @@ at all and the request answers `401 {"error": "unauthorized"}`.
 | 1 | `/api/health` | `s.handleHealth` | any | Health check with connected API count (`{"status": "ok", "connected_apis": N}`) |
 | 2 | `/api/apis` | `s.handleAPIs` | GET, POST | List all connected APIs / connect a new one (POST without a body → 405) |
 | 3 | `/api/apis/` | `s.handleAPIByID` | GET, DELETE, POST | Get or delete one API by ID or name; POST `<id-or-name>/refresh` re-reads its spec and reports the version delta |
-| 4 | `/api/flows` | `s.handleFlows` | GET, POST | List Starlark flows / create a new flow (`{"name", "source", "description", "webhook"}` → 201) |
+| 4 | `/api/flows` | `s.handleFlows` | GET, POST | List Starlark flows / create a new flow (`{"name", "source", "description", "webhook"}` → 201). POST refuses to overwrite an existing flow: same name without `"replace": true` → 409 with the existing flow named, `flows/<name>.star` byte-unchanged; `{"replace": true}` opts into overwriting (→ 201). 201 always means a fresh create |
 | 5 | `/api/flows/` | `s.handleFlowRun` | POST | Run a flow: `/api/flows/<name>/run` with optional `{"trigger": {...}}` → `{"result": ...}`; a path without the `/run` suffix → 404 |
 | 6 | `/api/catalog/search` | `s.handleCatalogSearch` | any | Search the community catalog (`?q=`) → `{"results": [...], "total": N}` |
 | 7 | `/api/mcp/info` | `s.handleMCPInfo` | any | MCP endpoint info with the current tool list and API count |
@@ -318,7 +318,7 @@ flowchart TD
         R4b["DELETE /api/apis/&lt;id&gt; → {status, id}"]
         R4c["POST /api/apis/&lt;id&gt;/refresh → {name, versions, endpoints}"]
         R5a["GET /api/flows → {flows: [...]}"]
-        R5b["POST /api/flows → create flow (201)"]
+        R5b["POST /api/flows → create flow (201); existing name without replace flag → 409, file untouched"]
         R5c["POST /api/flows/&lt;name&gt;/run → {result}"]
         R6["GET /api/catalog/search?q= → {results, total}"]
         R7["GET /api/mcp/info → {endpoint, transport, tools}"]
