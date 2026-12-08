@@ -1,0 +1,30 @@
+✓ Connected: swagger-petstore-openapi-3-0
+  ID: 715e581e0d464caa
+  Version: 1.0.27
+  Endpoints: 19
+  Base URL: https://petstore3.swagger.io/api/v3
+
+Try: musterflow swagger-petstore-openapi-3-0 --help
+	Command being timed: "/home/kara/.hermes/cache/scratch/mf-df-0615/tree/bin/musterflow connect https://petstore3.swagger.io/api/v3/openapi.json"
+	User time (seconds): 0.02
+	System time (seconds): 0.02
+	Percent of CPU this job got: 8%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 49136
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4650
+	Voluntary context switches: 792
+	Involuntary context switches: 17
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 88
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

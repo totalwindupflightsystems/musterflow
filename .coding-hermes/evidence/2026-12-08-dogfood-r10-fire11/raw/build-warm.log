@@ -1,0 +1,4 @@
+go build -o bin/musterflow -ldflags "-X main.Version=$(git describe --always --dirty)" ./cmd/musterflow
+fatal: not a git repository (or any of the parent directories): .git
+0.36user 0.21system 0:00.18elapsed 312%CPU (0avgtext+0avgdata 63644maxresident)k
+0inputs+40outputs (0major+17944minor)pagefaults 0swaps

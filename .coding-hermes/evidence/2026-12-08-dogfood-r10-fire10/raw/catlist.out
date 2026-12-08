@@ -1,0 +1,13 @@
+Catalog entries (10):
+
+  ID                   NAME                 TYPE   DESCRIPTION                                                  DOWNLOADS
+  github               GitHub               openapi GitHub REST API — issues, PRs, repos, users, actions, and    0
+  stripe               Stripe               openapi Stripe API — payments, subscriptions, invoices, customers.   0
+  slack                Slack                openapi Slack Web API — messaging, channels, users, bots. The API    0
+  discord              Discord              openapi Discord API — guilds, channels, messages, webhooks. The AP   0
+  openai               OpenAI               openapi OpenAI API — chat completions, embeddings, models, fine-tu   0
+  notion               Notion               openapi Notion API — pages, databases, blocks, users. The API for    0
+  linear               Linear               openapi Linear API — issues, projects, teams, cycles. The project    0
+  jira                 Jira                 openapi Jira Cloud REST API — issues, projects, workflows, sprints   0
+  twilio               Twilio               openapi Twilio API — SMS, voice, video, chat. The communications A   0
+  cloudflare           Cloudflare           openapi Cloudflare API — DNS, workers, zones, firewall rules. The    0

@@ -1,0 +1,5 @@
+{"step": "initialize", "protocol": "2024-11-05", "server_name": "musterflow-mcp"}
+{"step": "list_tools", "count": 4, "names": ["df-probe-a-2__getEcho", "df-probe-a-2__getSecure", "df-probe-a__getEcho", "df-probe-a__getSecure"]}
+{"step": "call_tool.echo", "is_error": false, "text": "{\"auth\":null,\"message\":\"hello\",\"served_by\":\"beta\"}"}
+{"step": "call_tool.secure", "is_error": true, "text": "Error: HTTP error: 404 Not Found"}
+{"step": "call_tool.unknown", "is_error": true, "text": "Error: tool \"no-such-tool-z\" not found"}

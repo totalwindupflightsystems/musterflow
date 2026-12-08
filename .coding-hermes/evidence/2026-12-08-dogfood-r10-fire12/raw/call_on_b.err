@@ -1,0 +1,3 @@
+Error: cannot read the API registry: /home/kara/.hermes/cache/scratch/mf-df-0623/dd2/musterflow.db is locked by another musterflow process (PID 249129, /home/kara/.hermes/cache/scratch/mf-df-0623/bin/musterflow).
+That process holds DuckDB's single-writer lock — normally the dashboard — so the CLI cannot see the connected APIs and will not report the registry as empty.
+Fix: run `musterflow config set port 20214` (config currently says 9876), or pass `--dashboard-addr 127.0.0.1:20214` to this command to route through the running dashboard.

@@ -1,0 +1,7 @@
+✓ Connected: df-probe-a
+  ID: a3c152601a83a6f2
+  Version: 1.0.0
+  Endpoints: 2
+  Base URL: http://127.0.0.1:20102
+
+Try: musterflow df-probe-a --help
