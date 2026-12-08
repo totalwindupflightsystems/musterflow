@@ -49,6 +49,7 @@ The CLI binary (`musterflow`) is the primary interface. All commands respect two
 |------|---------|-------------|
 | `--data-dir` | `~/.musterflow` | Directory for config, credentials, and DuckDB registry |
 | `--dashboard-addr` | `:9876` | Address of a running dashboard; CLI routes through it when present |
+| `--no-dashboard` | off | Force local registry mode: skip dashboard detection and read/write the DuckDB registry directly, even when the dashboard is running |
 
 ### Connecting APIs
 
@@ -56,7 +57,7 @@ The CLI binary (`musterflow`) is the primary interface. All commands respect two
 musterflow connect <openapi-spec-url>
 ```
 
-Connects an API by its OpenAPI spec URL. MusterFlow fetches the spec, parses every endpoint, and generates CLI subcommands named after the slugified spec title. The connection is persisted in DuckDB at `~/.musterflow/musterflow.db`.
+Connects an API by its OpenAPI spec URL. MusterFlow fetches the spec, parses every endpoint, and generates CLI subcommands named after the slugified spec title. The connection is persisted in DuckDB at `~/.musterflow/musterflow.db`. Pass `--tolerate` to repair cosmetic spec defects (bad examples, boolean `required`, arrays without `items`, dangling references) that would otherwise fail the strict parse: the connection is made in a degraded state, the tolerated defects are reported in a summary, and the opt-in persists so later `refresh` calls run the same repair pass.
 
 ### Listing Connected APIs
 
@@ -102,7 +103,7 @@ When the dashboard is running on the configured port, CLI commands route through
 | Command | Description |
 |---------|-------------|
 | `musterflow disconnect <id>` | Remove a connected API |
-| `musterflow refresh <id|name>` | Re-fetch and update an API's spec |
+| `musterflow refresh <id|name>` | Re-fetch and update an API's spec (`--tolerate` turns the cosmetic-spec repair opt-in on; `--strict` clears it — both refuse under dashboard routing) |
 | `musterflow catalog search <q>` | Search the community catalog |
 | `musterflow catalog push <id|name>` | Share an API connection |
 | `musterflow catalog pull <id>` | Install a community API |

@@ -33,6 +33,7 @@ func NewRootCommand(registry *app.Registry) *cobra.Command
 - Persistent flags (set by `main.go`, not by `NewRootCommand`):
   - `--dashboard-addr string` — Dashboard HTTP address (default: port from config)
   - `--data-dir string` — Data directory (default: `~/.musterflow`)
+  - `--no-dashboard bool` — Force local registry mode (skip dashboard detection). Parsed from raw args *before* cobra runs (`parseNoDashboardFlag`, `main.go`) and also registered as a root persistent flag; when set, `isMusterflowDashboard` detection is skipped entirely (`dashRunning = false`) and every command reads/writes the local DuckDB registry directly instead of routing through the dashboard's HTTP API.
   - `--output-file string` — Output file path (format auto-detected from extension). Set via `root.PersistentFlags().StringVar(&outputFlag, "output-file", "", ...)`.
 - Default `RunE` (set by `main.go`): `cmd.Help()` — root with no args prints help.
 
@@ -43,7 +44,7 @@ func NewRootCommand(registry *app.Registry) *cobra.Command
 | # | Constructor | Use | Args | Notes |
 |---|-------------|-----|------|-------|
 | 1 | `newStartCommand(registry)` | `start` | none | Overridden in `main.go` to call `startServer`. |
-| 2 | `newConnectCommand(registry)` | `connect <spec-url>` | `ExactArgs(1)` | Flags: `--base-url, -u`, `--name, -n`, `--auth` |
+| 2 | `newConnectCommand(registry)` | `connect <spec-url>` | `ExactArgs(1)` | Flags: `--base-url, -u`, `--name, -n`, `--auth`, `--tolerate` (cosmetic-spec repair opt-in; refused under dashboard routing — requires a direct connection) |
 | 3 | `newListCommand(registry)` | `list` | none | |
 | 4 | `newDisconnectCommand(registry)` | `disconnect <api-id>` | `ExactArgs(1)` | |
 | 5 | `newCatalogCommand(registry)` | `catalog` | — | Parent; subcommands: `search`, `push`, `pull` |
@@ -54,7 +55,7 @@ func NewRootCommand(registry *app.Registry) *cobra.Command
 | 10 | `newCompletionCommand()` | `completion [bash\|zsh\|fish]` | `ExactArgs(1)` | No registry arg. |
 | 11 | `newExportCommand(registry)` | `export [path]` | `MaximumNArgs(1)` | Flag: `--output, -o` |
 | 12 | `newImportCommand(registry)` | `import [path]` | `MaximumNArgs(1)` | Flags: `--input`, `--file` (aliases; flag wins over the positional path) |
-| 13 | `newRefreshCommand(registry)` | `refresh <api-id\|name>` | `ExactArgs(1)` | Resolves the arg via `registry.GetByNameOrID` (DF-024) |
+| 13 | `newRefreshCommand(registry)` | `refresh <api-id\|name>` | `ExactArgs(1)` | Flags: `--tolerate`, `--strict` (cosmetic-spec repair opt-in on refresh; mutually exclusive; both refused under dashboard routing — require a direct refresh). Resolves the arg via `registry.GetByNameOrID` (DF-024) |
 | 14 | `newTransformCommand()` | `transform` | — | Parent; subcommands: `list`, `install` |
 
 After the 14 static subcommands, `loadAPISubcommands(root, registry)` adds one dynamically-generated subcommand per connected API (Section 2.6).
@@ -319,7 +320,8 @@ type Config struct {
 
 1. `config.Load()` → `cfg`
 2. CLI flag overrides: `--data-dir` overrides `cfg.DataDir`
-3. Dashboard detection: `isPortInUse("127.0.0.1:<cfg.Port>")` → if running:
+   - `--no-dashboard` is parsed from raw args (`parseNoDashboardFlag`) so it takes effect before the registry is constructed (BUG-004 / DF-003 / DF-013)
+3. Dashboard detection: if `--no-dashboard` is set, detection is skipped entirely (`dashRunning = false` — local registry mode). Otherwise `isPortInUse("127.0.0.1:<cfg.Port>")` → if running:
    - `registry.LoadReadOnly()` (skip JSON migration — it's a write operation)
    - `cli.SetDashboardURL("http://127.0.0.1:<cfg.Port>")` → routes write ops through HTTP API
 4. If dashboard NOT running: `registry.Load()` (read-write, runs JSON→DuckDB migration)
@@ -327,19 +329,20 @@ type Config struct {
 6. `cli.NewRootCommand(registry)` → `rootCmd`
 7. `rootCmd.PersistentFlags().StringVar(&flagDashboardAddr, "dashboard-addr", "", ...)`
 8. `rootCmd.PersistentFlags().StringVar(&flagDataDir, "data-dir", "", ...)`
-9. Override `start` command's `RunE` to call `startServer(registry, cfg)`
-10. Set root `RunE` to `cmd.Help()` (default: show help)
-11. Auto-install shell completions if `completion.ShouldPrompt(cfg.AutoCompletion) && isTerminal()`
-12. `rootCmd.ExecuteContext(ctx)` — ctx cancelled on SIGINT/SIGTERM
+9. `rootCmd.PersistentFlags().BoolVar(&flagNoDashboard, "no-dashboard", false, "Force local registry mode (skip dashboard detection)")`
+10. Override `start` command's `RunE` to call `startServer(registry, cfg)`
+11. Set root `RunE` to `cmd.Help()` (default: show help)
+12. Auto-install shell completions if `completion.ShouldPrompt(cfg.AutoCompletion) && isTerminal()`
+13. `rootCmd.ExecuteContext(ctx)` — ctx cancelled on SIGINT/SIGTERM
 
 ### 4.2 CLI Flags → Handlers
 
 | Command | Flags | Handler |
 |---------|-------|---------|
-| `connect` | `--base-url/-u`, `--name/-n`, `--auth` | `app.Connect(ctx, registry, ConnectOptions{...})` or `connectViaDashboard(...)` |
+| `connect` | `--base-url/-u`, `--name/-n`, `--auth`, `--tolerate` | `app.Connect(ctx, registry, ConnectOptions{...})` or `connectViaDashboard(...)` |
 | `disconnect` | (positional `<api-id>`) | `app.Disconnect(registry, id)` or `disconnectViaDashboard(id)` |
 | `list` | none | `registry.List()` or `listViaDashboard()` |
-| `refresh` | (positional `<api-id\|name>`) | `registry.GetByNameOrID(arg)` → `app.Refresh(ctx, registry, conn.ID)` or `refreshViaDashboard(arg)` |
+| `refresh` | `--tolerate`, `--strict`, (positional `<api-id\|name>`) | `registry.GetByNameOrID(arg)` → `app.RefreshWithOptions(ctx, registry, conn.ID, opts)` or `refreshViaDashboard(arg)` |
 | `mcp` | none | `registry.List()` print or `mcpViaDashboard()` |
 | `catalog search` | (positional `<query>`) | `catalog.NewClient().Search(query)` or `catalogSearchViaDashboard(query)` |
 | `catalog push` | (positional `<api-id\|name>`) | `registry.GetByNameOrID(arg)` → `catalog.ConnectionToCatalogEntry(conn)` → print JSON |
@@ -437,6 +440,15 @@ When `dashboardBaseURL != ""`, these commands route through the dashboard HTTP A
 | `catalog push <id|name>` | `GET /api/apis/<id-or-name>` → print catalog entry JSON |
 | `catalog pull <id>` | `catalog.FetchEntry(id)` → `POST /api/apis` |
 | `mcp` | `GET /api/mcp/info` |
+
+**`--no-dashboard` overrides routing:** when the root `--no-dashboard` flag is set, dashboard detection is skipped and `dashboardBaseURL` stays empty — every command, including connect/refresh/list/import/export, goes directly to `app.Registry` (DuckDB), ignoring a running dashboard.
+
+**Cosmetic-spec repair opt-in (`--tolerate` on `connect`; `--tolerate` / `--strict` on `refresh`):**
+
+- `connect <spec-url> --tolerate` runs `app.ApplyTolerance` (specfix repair pass) on a spec the strict parser would reject for cosmetic reasons (bad examples, boolean `required`, arrays without `items`, dangling references) and connects in a degraded state; the tolerated defects are reported as a summary after connect (`printToleratedDefects`). Off by default.
+- The opt-in is persisted on the connection (`conn.Tolerate`): a connection made with `--tolerate` keeps it, and its refreshes run the same repair pass. Tool loading honors it (`internal/mcp/tools.go` applies `conn.Tolerate` the same way, so a tolerated connection's commands do not vanish).
+- `refresh` accepts both flags to change the opt-in for this run and every run after: `--tolerate` turns it on, `--strict` clears it. They are mutually exclusive.
+- Under dashboard routing the repair knob does not exist server-side, so the CLI refuses instead of silently ignoring the flag: connect errors with `--tolerate requires a direct connection: stop the dashboard (it is routing connects through <url>) and retry`, and refresh errors with `--tolerate/--strict require a direct refresh: stop the dashboard (it is routing refreshes through <url>) and retry`.
 
 ---
 
