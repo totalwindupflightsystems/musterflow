@@ -1,0 +1,14 @@
+Connected APIs (2):
+
+  persist-pets (6ee11199e5fac85c)
+    Spec: http://127.0.0.1:20151/openapi.json
+    Base: http://127.0.0.1:20151
+    Endpoints: 6
+    Auth: none
+
+  persist-widgets (72863d08308d50dd)
+    Spec: http://127.0.0.1:20152/openapi.json
+    Base: http://127.0.0.1:20152
+    Endpoints: 6
+    Auth: none
+

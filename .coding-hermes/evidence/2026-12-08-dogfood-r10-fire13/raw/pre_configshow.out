@@ -1,0 +1,10 @@
+Port:              20153
+Data directory:    /home/kara/.hermes/cache/scratch/mf-df-0649/home1/.musterflow
+Default format:    json
+Auto-completion:   true
+Timeout:           (unset — engine default: 30s per attempt, up to 3 attempts)
+Dashboard token:   (not set — dashboard routes are unauthenticated)
+Config file:       /home/kara/.hermes/cache/scratch/mf-df-0649/home1/.musterflow/config.yaml
+
+Auth:
+  persist-pets: type=apikey key=sk-p****2345

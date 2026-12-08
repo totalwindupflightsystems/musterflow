@@ -1,0 +1,3 @@
+Workflows:
+  hello  - persistence canary flow
+  trig  - webhook persistence canary  webhook: http://localhost:20153/hooks/trig

@@ -1,0 +1,68 @@
+{
+  "api_count": 2,
+  "endpoint": "http://localhost:20153/mcp",
+  "tool_count": 12,
+  "tools": [
+    {
+      "description": "flaky endpoint for retry counting (API: persist-pets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {},\n    \"name\": \"persist-pets__flaky-get\"\n  }\n}",
+      "name": "persist-pets__flaky-get"
+    },
+    {
+      "description": "delays far beyond any client timeout (API: persist-pets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {},\n    \"name\": \"persist-pets__slow-get\"\n  }\n}",
+      "name": "persist-pets__slow-get"
+    },
+    {
+      "description": "commits the write then answers 503 (API: persist-pets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"name\": \"value\",\n      \"status\": \"value\"\n    },\n    \"name\": \"persist-pets__create-risky-pet\"\n  }\n}",
+      "name": "persist-pets__create-risky-pet"
+    },
+    {
+      "description": "create pet (API: persist-pets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"name\": \"value\",\n      \"status\": \"value\"\n    },\n    \"name\": \"persist-pets__create-pet\"\n  }\n}",
+      "name": "persist-pets__create-pet"
+    },
+    {
+      "description": "list pets (API: persist-pets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"status\": \"value\"\n    },\n    \"name\": \"persist-pets__find-pets\"\n  }\n}",
+      "name": "persist-pets__find-pets"
+    },
+    {
+      "description": "get pet by id (API: persist-pets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"id\": \"value\"\n    },\n    \"name\": \"persist-pets__get-pet\"\n  }\n}",
+      "name": "persist-pets__get-pet"
+    },
+    {
+      "description": "list pets (API: persist-widgets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"status\": \"value\"\n    },\n    \"name\": \"persist-widgets__find-pets\"\n  }\n}",
+      "name": "persist-widgets__find-pets"
+    },
+    {
+      "description": "create pet (API: persist-widgets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"name\": \"value\",\n      \"status\": \"value\"\n    },\n    \"name\": \"persist-widgets__create-pet\"\n  }\n}",
+      "name": "persist-widgets__create-pet"
+    },
+    {
+      "description": "get pet by id (API: persist-widgets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"id\": \"value\"\n    },\n    \"name\": \"persist-widgets__get-pet\"\n  }\n}",
+      "name": "persist-widgets__get-pet"
+    },
+    {
+      "description": "flaky endpoint for retry counting (API: persist-widgets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {},\n    \"name\": \"persist-widgets__flaky-get\"\n  }\n}",
+      "name": "persist-widgets__flaky-get"
+    },
+    {
+      "description": "delays far beyond any client timeout (API: persist-widgets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {},\n    \"name\": \"persist-widgets__slow-get\"\n  }\n}",
+      "name": "persist-widgets__slow-get"
+    },
+    {
+      "description": "commits the write then answers 503 (API: persist-widgets)",
+      "example": "{\n  \"id\": 1,\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"arguments\": {\n      \"name\": \"value\",\n      \"status\": \"value\"\n    },\n    \"name\": \"persist-widgets__create-risky-pet\"\n  }\n}",
+      "name": "persist-widgets__create-risky-pet"
+    }
+  ],
+  "transport": "HTTP JSON-RPC 2.0"
+}

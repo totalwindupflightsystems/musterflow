@@ -1,0 +1,9 @@
+persist-pets listening 127.0.0.1:20151
+[GET] "GET /openapi.json HTTP/1.1" 200 -
+[GET] "GET /openapi.json HTTP/1.1" 200 -
+[GET] "GET /openapi.json HTTP/1.1" 200 -
+[GET] "GET /openapi.json HTTP/1.1" 200 -
+[GET] "GET /pets?status=sold HTTP/1.1" 200 -
+[GET] "GET /pets?status=sold HTTP/1.1" 200 -
+[GET] "GET /openapi.json HTTP/1.1" 200 -
+[GET] "GET /pets?status=sold HTTP/1.1" 200 -
