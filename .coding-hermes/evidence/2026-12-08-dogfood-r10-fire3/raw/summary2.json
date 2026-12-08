@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step": "reconnect_probe_pets",
+      "ok": true,
+      "detail": "rc=0 out=\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.0.9\n  Endpoints: 6\n "
+    },
+    {
+      "step": "unknown_tool_body",
+      "ok": true,
+      "detail": "http=200 rpc_error=False isError=True body={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Error: tool \\\"no-such-tool\\\" not found\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"class\": \"tool_error\", \"code\": \"unclassified\", \"details\": {\"tool\": \"no-such-tool\"}, \"message\": \"tool \\\"no-such-tool\\\" not found\"}}}}"
+    },
+    {
+      "step": "connect_second",
+      "ok": true,
+      "detail": "rc=0 out:\u2713 Connected: probe-pets-two\n  ID: e7df7405c0592569\n  Version: 1.0.0\n  Endpoints: 1\n  Base URL: http://127.0.0.1:20081\n\nTry: musterflow probe-pets-two --help err:note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-20261208-fire3/dd1 is served by the running dashboard at http://127.0.0.1:19971; routing this command th"
+    },
+    {
+      "step": "collision_bare_withdrawn",
+      "ok": false,
+      "detail": "bare=5 ns_probe_pets=6 ns_probe_pets_two=1 total=12"
+    },
+    {
+      "step": "collision_call",
+      "ok": true,
+      "detail": "http=200 text=[{\"id\":1,\"name\":\"probe-cat\",\"status\":\"available\"},{\"id\":2,\"name\":\"probe-dog\",\"status\":\"sold\"}]"
+    },
+    {
+      "step": "disconnect_second",
+      "ok": true,
+      "detail": "rc=0 out=\u2713 Disconnected: probe-pets-two"
+    },
+    {
+      "step": "removal_precise",
+      "ok": false,
+      "detail": "second_gone=True remaining=12 bare_returned=6 tools=['create-pet', 'create-risky-pet', 'find-pets', 'flaky-get', 'get-pet', 'probe-pets__create-pet', 'probe-pets__create-risky-pet', 'probe-pets__find-pets', 'probe-pets__flaky-get', 'probe-pets__get-pet', 'probe-pets__slow-get', 'slow-get']"
+    },
+    {
+      "step": "ports_quiet",
+      "ok": true,
+      "detail": "teardown verified"
+    }
+  ]
+}

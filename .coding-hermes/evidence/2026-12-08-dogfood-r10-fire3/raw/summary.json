@@ -1,0 +1,112 @@
+{
+  "steps": [
+    {
+      "step": "backend_up",
+      "ok": true,
+      "detail": "probe backend rc=200 title=probe-pets"
+    },
+    {
+      "step": "connect_cold",
+      "ok": true,
+      "detail": "rc=0 37ms out=\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.0.9\n  Endpoints: 6\n  Base URL: http://127.0.0.1:20081\n\nTry: musterflow probe-pets --help err="
+    },
+    {
+      "step": "connect_warm",
+      "ok": true,
+      "detail": "rc=0 26ms"
+    },
+    {
+      "step": "connect_cold2",
+      "ok": true,
+      "detail": "rc=0 71ms"
+    },
+    {
+      "step": "config_port",
+      "ok": true,
+      "detail": "config set port rc=0 (19ms)"
+    },
+    {
+      "step": "dashboard_boot",
+      "ok": true,
+      "detail": "boot 52ms health={\"connected_apis\": 1, \"status\": \"ok\"}"
+    },
+    {
+      "step": "mcp_initialize",
+      "ok": true,
+      "detail": "http=200 protocolVersion=2024-11-05"
+    },
+    {
+      "step": "tools_list",
+      "ok": true,
+      "detail": "http=200 0ms tools=['probe-pets__create-risky-pet', 'probe-pets__find-pets', 'probe-pets__create-pet', 'probe-pets__get-pet', 'probe-pets__flaky-get', 'probe-pets__slow-get', 'create-risky-pet', 'find-pets', 'create-pet', 'get-pet', 'flaky-get', 'slow-get']"
+    },
+    {
+      "step": "naming_v2",
+      "ok": true,
+      "detail": "namespaced=True bare=True tools=['probe-pets__create-risky-pet', 'probe-pets__find-pets', 'probe-pets__create-pet', 'probe-pets__get-pet', 'probe-pets__flaky-get', 'probe-pets__slow-get', 'create-risky-pet', 'find-pets', 'create-pet', 'get-pet', 'flaky-get', 'slow-get']"
+    },
+    {
+      "step": "tools_call_array",
+      "ok": true,
+      "detail": "http=200 0ms content_type=text parsed=list"
+    },
+    {
+      "step": "tools_call_object",
+      "ok": true,
+      "detail": "http=200 obj={\"id\": 1, \"name\": \"probe-cat\", \"status\": \"available\"}"
+    },
+    {
+      "step": "tools_call_unknown",
+      "ok": false,
+      "detail": "http=200 error=null"
+    },
+    {
+      "step": "tools_call_missing_arg",
+      "ok": true,
+      "detail": "http=200 body={\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Error: HTTP error: 404 Not Found\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"class\": \"tool_error\", \"code\": \"unclassified\", \"details\": {\"tool\": \"probe-pets__get-pet\"}, \"message\": \"HTTP error: 404 Not Found\"}}}}"
+    },
+    {
+      "step": "mcp_info",
+      "ok": true,
+      "detail": "http=200 tool_count=12 tools_list_n=12 keys=['api_count', 'endpoint', 'tool_count', 'tools', 'transport']"
+    },
+    {
+      "step": "dynamic_add_connect",
+      "ok": true,
+      "detail": "rc=0 45ms out=\u2713 Connected: probe-pets\n  ID: bf5fd5cd82d5d445\n  Version: 1.0.9\n  Endpoints: 6\n  Base URL: http://127.0.0.1:20081\n\nTry: musterflow probe-pets --help"
+    },
+    {
+      "step": "dynamic_add_tools",
+      "ok": false,
+      "detail": "http=200 bare_withdrawn=False namespaced_find_pets=1 tools=['create-pet', 'create-risky-pet', 'find-pets', 'flaky-get', 'get-pet', 'probe-pets__create-pet', 'probe-pets__create-risky-pet', 'probe-pets__find-pets', 'probe-pets__flaky-get', 'probe-pets__get-pet', 'probe-pets__slow-get', 'slow-get']"
+    },
+    {
+      "step": "removal_updates",
+      "ok": false,
+      "detail": "http=200 namespaced_find_pets_after_disconnect=0 tools=[]"
+    },
+    {
+      "step": "full_disconnect_zero",
+      "ok": true,
+      "detail": "http=200 tools_after=[]"
+    },
+    {
+      "step": "ports_quiet_after_teardown",
+      "ok": true,
+      "detail": "ss -tln shows no 20081/19971 LISTEN"
+    }
+  ],
+  "timings_ms": {
+    "connect_cold": 37,
+    "connect_warm": 26,
+    "connect_cold2": 71,
+    "dashboard_boot": 52,
+    "tools_list": 0,
+    "tools_call_first": 0,
+    "tools_call_steady_ms": [
+      0,
+      0,
+      0
+    ]
+  }
+}

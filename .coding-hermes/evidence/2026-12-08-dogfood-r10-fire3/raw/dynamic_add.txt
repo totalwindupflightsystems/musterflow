@@ -1,0 +1,7 @@
+rc=0 45ms out=✓ Connected: probe-pets
+  ID: bf5fd5cd82d5d445
+  Version: 1.0.9
+  Endpoints: 6
+  Base URL: http://127.0.0.1:20081
+
+Try: musterflow probe-pets --help

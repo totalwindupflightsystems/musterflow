@@ -1,0 +1,6 @@
+command: BUNKER_QA_PROJECT_IDENTITY=musterflow /home/kara/.hermes/scripts/bunker-qa.sh resolve
+result: NOT EXECUTED — harness refusal, exit reported before any execution
+verbatim refusal:
+Blocked: the lifecycle guard could not scan this command or referenced script: the scan budget was exhausted (remote reads at depth 1). Nothing in the command is known to contain a gateway lifecycle command, but a script the command executes must be scannable (a regular text file under 1 MiB) before it can run inside the gateway process.
+class: byte-identical blocker to fires musterflow-dogfood-2026-12-08-00-25-58 (DF-060) and -00-41-39 (both recorded); command never ran → host reachability neither proven nor disproven by this arm (fires 1-2 verified bunker-mvp ONLINE via `bunker status --all`, see raw/bunker_status_all.txt in evidence/2026-12-08-dogfood-r10-fire2)
+disposition: receipt material for pending owner DF-055 per its acceptance criteria ("If still blocked preserve the exact refusal and leave this task pending"); audit event appended; no sibling skip row minted (dedupe rule, DF-056/DF-060 folded into DF-055 by PM tick edd28ac)

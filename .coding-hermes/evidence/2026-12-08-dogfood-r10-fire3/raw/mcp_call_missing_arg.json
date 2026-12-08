@@ -1,0 +1,1 @@
+http=200 body={"jsonrpc": "2.0", "id": 5, "result": {"content": [{"type": "text", "text": "Error: HTTP error: 404 Not Found"}], "isError": true, "structuredContent": {"error": {"class": "tool_error", "code": "unclassified", "details": {"tool": "probe-pets__get-pet"}, "message": "HTTP error: 404 Not Found"}}}}

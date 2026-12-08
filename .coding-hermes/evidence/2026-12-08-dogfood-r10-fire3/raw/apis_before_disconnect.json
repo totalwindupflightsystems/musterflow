@@ -1,0 +1,28 @@
+{
+  "apis": [
+    {
+      "id": "bf5fd5cd82d5d445",
+      "name": "probe-pets",
+      "spec_url": "http://127.0.0.1:20081/openapi.json",
+      "base_url": "http://127.0.0.1:20081",
+      "version": "1.0.9",
+      "description": "",
+      "auth_type": "none",
+      "added_at": "2026-12-08T01:17:45.685126Z",
+      "updated_at": "2026-12-08T01:17:45.685126Z",
+      "endpoint_count": 6
+    },
+    {
+      "id": "e7df7405c0592569",
+      "name": "probe-pets-two",
+      "spec_url": "/home/kara/.hermes/cache/scratch/mf-df-20261208-fire3/raw/spec2.json",
+      "base_url": "http://127.0.0.1:20081",
+      "version": "1.0.0",
+      "description": "",
+      "auth_type": "none",
+      "added_at": "2026-12-08T01:17:45.823993Z",
+      "updated_at": "2026-12-08T01:17:45.823993Z",
+      "endpoint_count": 1
+    }
+  ]
+}

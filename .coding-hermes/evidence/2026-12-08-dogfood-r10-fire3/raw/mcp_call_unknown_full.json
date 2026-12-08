@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 1, "result": {"content": [{"type": "text", "text": "Error: tool \"no-such-tool\" not found"}], "isError": true, "structuredContent": {"error": {"class": "tool_error", "code": "unclassified", "details": {"tool": "no-such-tool"}, "message": "tool \"no-such-tool\" not found"}}}}
