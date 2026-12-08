@@ -693,3 +693,6 @@
 {"id": 1796690578773324408, "event_type": "task_created", "task_id": "DF-080", "actor": "foreman", "detail": "{\"id\":\"DF-080\",\"status\":\"pending\"}", "timestamp": "2026-12-08T05:30:51.650301+00:00"}
 {"id": 1796690578773324409, "event_type": "task_completed", "task_id": "CI-005", "actor": "foreman", "detail": "{\"status\":\"complete\",\"evidence_run_id\":\"b9dbfd45\"}", "timestamp": "2026-12-08T05:34:23.897607+00:00"}
 {"id": 1796690578773324410, "event_type": "task_completed", "task_id": "REVIEW-MUSTERFLOW-20261111", "actor": "foreman", "detail": "{\"status\":\"complete\",\"evidence_run_id\":\"c6e68682\"}", "timestamp": "2026-12-08T05:41:14.824719+00:00"}
+{"id": 1796690578773324411, "event_type": "task_completed", "task_id": "DF-069", "actor": "foreman", "detail": "{\"status\":\"complete\",\"evidence_run_id\":\"fddbfdd2\"}", "timestamp": "2026-12-08T06:48:01.314791+00:00"}
+{"id": 1796690578773324412, "event_type": "task_completed", "task_id": "DF-074", "actor": "foreman", "detail": "{\"status\":\"complete\",\"evidence_run_id\":\"9ae0f773\"}", "timestamp": "2026-12-08T06:48:07.904208+00:00"}
+{"id": 1796690578773324413, "event_type": "task_completed", "task_id": "DF-058", "actor": "foreman", "detail": "{\"status\":\"complete\",\"evidence_run_id\":\"b2446387\"}", "timestamp": "2026-12-08T06:48:13.35482+00:00"}

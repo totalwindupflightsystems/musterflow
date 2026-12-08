@@ -1,0 +1,58 @@
+{
+  "wave_id": "musterflow-foreman-2026-12-08-05-22-56",
+  "scheduler_tick": "musterflow-foreman-2026-12-08-05-22-56",
+  "project": "musterflow",
+  "repo": "/home/kara/musterflow",
+  "base_ref": "origin/master",
+  "base_sha": "eca259c",
+  "worker_model": "glm-5.3-flash",
+  "worker_provider": "opencode-go-2",
+  "foreman_session": "api-server unattended (musterflow foreman tick)",
+  "note": "Wave composed after completing the inherited 22-48 recovery (both rows closed + pushed; master at fb88013 during recovery, eca259c at wave cut — sibling publish cadence mid-tick). Rows picked: 3 mutually independent non-deferred pending rows (no depends_on edges; disjoint product files). Wave budget 12; 3 used, remainder intentionally unfilled (no other independent ready row: deferred/owner-gated/engine-routed rows excluded with rationale in tick report).",
+  "status": "recovered",
+  "recovered_by_tick": "musterflow-foreman-2026-12-08-05-22-56",
+  "finished_at": "2026-12-08T07:10:00Z",
+  "recovery": {
+    "DF-069": "worker d59fa99 merged; graded tip d59fa99; verdict b659a357 (fix_verification line-drift cap; manual criteria 1/1); history fddbfdd2; ancestor of origin/master 18f1b02",
+    "DF-074": "worker 908efce merged as 6f8c9952; verdict 03bd3f80 capped (same class; manual criteria 1/1 incl. judge-reproduced AC1 + live AC2/AC3); history 9ae0f773; ancestor of origin/master 18f1b02",
+    "DF-058": "worker f2aabbb merged as e0223692; verdict 954c229f capped (same class; manual criteria 1/1 — TestHTTPServer battery all PASS); history b2446387; ancestor of origin/master 18f1b02"
+  },
+  "dispatch": {
+    "note": "hermes chat AND hermes -z both refused by gateway (session.create / 'Gateway connection failed; no local fallback') — wave executed via in-process delegate_task subagents; worker seats: sa-0 glm-5.3-flash, sa-1 cx/gpt-6.1-terra (runtime-assigned), sa-2 glm-5.3-flash; opencode-go-2 lane silently mirrored glm-5.3-flash to ollama-cloud synthetic on the -z probe"
+  },
+  "rows": [
+    {
+      "id": "DF-069",
+      "title": "Dashboard executes JavaScript from ingested OpenAPI spec content via innerHTML (description field, both shipped UIs)",
+      "priority": "P1",
+      "worktree": "/home/kara/worktrees/musterflow-DF-069",
+      "branch": "wt/DF-069",
+      "brief": "/tmp/mf-w052256-df069-brief.md",
+      "gitreins_task": "DF-069",
+      "lifecycle": "created+started pre-dispatch",
+      "status": "dispatched"
+    },
+    {
+      "id": "DF-074",
+      "title": "auth login callback server binds all interfaces and never validates OAuth2 state",
+      "priority": "P2-sec",
+      "worktree": "/home/kara/worktrees/musterflow-DF-074",
+      "branch": "wt/DF-074",
+      "brief": "/tmp/mf-w052256-df074-brief.md",
+      "gitreins_task": "DF-074",
+      "lifecycle": "created+started pre-dispatch",
+      "status": "dispatched"
+    },
+    {
+      "id": "DF-058",
+      "title": "MCP ping returns method-not-found instead of a keepalive response",
+      "priority": "P2",
+      "worktree": "/home/kara/worktrees/musterflow-DF-058",
+      "branch": "wt/DF-058",
+      "brief": "/tmp/mf-w052256-df058-brief.md",
+      "gitreins_task": "DF-058",
+      "lifecycle": "created+started pre-dispatch",
+      "status": "dispatched"
+    }
+  ]
+}
