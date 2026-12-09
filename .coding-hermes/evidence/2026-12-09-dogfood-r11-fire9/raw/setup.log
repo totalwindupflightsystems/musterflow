@@ -1,0 +1,10 @@
+== archive HEAD ==
+4cf9ed7ee2e3410d643c412f5f0f991af67779f3
+archive wall 0.40 s, maxrss 109632 KB
+archive rc=0
+== build (go build, GOWORK=off, warm module cache) ==
+BUILD wall 5.55 s, maxrss 547180 KB
+build rc=0
+-rwxrwxr-x 1 kara kara 72750640 Dec  8 20:53 /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow
+help rc=0
+4.85 5.00 6.70 4/3378 2942204

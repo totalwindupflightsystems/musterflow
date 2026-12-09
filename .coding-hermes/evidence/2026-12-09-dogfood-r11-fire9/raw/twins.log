@@ -1,0 +1,35 @@
+health=200 after 1 tries
+== GET /api/export (timed) ==
+WALL 0.00 s
+{"id":"14db14123d52bb19","name":"retry-fixture-api","spec_url":"/home/kara/.hermes/cache/scratch/mf-df-0142/spec.json","base_url":"http://127.0.0.1:20411","version":"1.2.0","description":"Flaky backend for retry-control dogfood","auth_type":"none","added_at":"2026-12-09T01:55:04.823869Z","updated_at":"2026-12-09T01:55:04.823869Z","endpoint_count":8}
+
+HTTP 200 bytes 352 time 0.001344s
+== POST /api/import (same row -> replaced) ==
+WALL 0.01 s
+{"imported":1}
+
+HTTP 200
+== wrong method PUT /api/export ==
+{"error":"method not allowed"}
+
+HTTP 405
+== routed CLI call (dashboard up, --dashboard-addr bare host:port) ==
+rc=0
+WALL 0.03 s
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a is served by the running dashboard at http://127.0.0.1:20521; routing this command through it
+[90m20:58:15[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+attempt  11    
+ok       true  
+== dashboard list via CLI ==
+note: --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a is served by the running dashboard at http://127.0.0.1:20521; routing this command through it
+Connected APIs (1):
+
+  retry-fixture-api (14db14123d52bb19)
+    Spec: /home/kara/.hermes/cache/scratch/mf-df-0142/spec.json
+    Base: http://127.0.0.1:20411
+    Endpoints: 8
+    Auth: none
+
+rc=0
+6.04 5.38 6.38 4/3409 3012322
+TWINS DONE

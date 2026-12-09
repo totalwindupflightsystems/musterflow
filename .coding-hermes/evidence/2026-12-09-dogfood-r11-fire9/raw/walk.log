@@ -1,0 +1,52 @@
+== A: connect ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard connect /home/kara/.hermes/cache/scratch/mf-df-0142/spec.json 2>&1]
+WALL 0.04 s maxrss 43792 KB
+== A: list ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard list 2>&1]
+WALL 0.02 s maxrss 42532 KB
+== A: discover generated group ==
+help rc=0
+  retry-fixture-api Commands for retry-fixture-api API
+  start             Start the MusterFlow dashboard and MCP endpoint
+--
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+  -v, --version[=true|false]        version for musterflow
+== A: generated call x5 ==
+rc=1 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api get-ok 2>&1]
+Command exited with non-zero status 1
+WALL 0.02 s maxrss 42128 KB
+rc=1 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api get-ok 2>&1]
+Command exited with non-zero status 1
+WALL 0.02 s maxrss 41824 KB
+rc=1 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api get-ok 2>&1]
+Command exited with non-zero status 1
+WALL 0.02 s maxrss 41984 KB
+rc=1 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api get-ok 2>&1]
+Command exited with non-zero status 1
+WALL 0.02 s maxrss 42024 KB
+rc=1 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api get-ok 2>&1]
+Command exited with non-zero status 1
+WALL 0.02 s maxrss 41568 KB
+== A: export -o ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard export -o /home/kara/.hermes/cache/scratch/mf-df-0142/registry_a.jsonl 2>&1]
+WALL 0.02 s maxrss 42732 KB
+-rw-rw-r-- 1 kara kara 352 Dec  8 20:55 /home/kara/.hermes/cache/scratch/mf-df-0142/registry_a.jsonl
+1 /home/kara/.hermes/cache/scratch/mf-df-0142/registry_a.jsonl
+== A: DF-081 probe — global --output-file with export ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard --output-file /home/kara/.hermes/cache/scratch/mf-df-0142/raw/global_out.jsonl export 2>&1]
+WALL 0.01 s maxrss 42536 KB
+-- where did it write? --
+ls: cannot access '/home/kara/.hermes/cache/scratch/mf-df-0142/raw/global_out.jsonl': No such file or directory
+ls: cannot access '/home/kara/.hermes/cache/scratch/mf-df-0142/registry.jsonl': No such file or directory
+== B: import (new machine: fresh HOME_B + data_b) ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_b /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_b --no-dashboard import /home/kara/.hermes/cache/scratch/mf-df-0142/registry_a.jsonl 2>&1]
+WALL 0.04 s maxrss 43440 KB
+== B: list ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_b /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_b --no-dashboard list 2>&1]
+WALL 0.02 s maxrss 42168 KB
+== B: generated call ==
+rc=1 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_b /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_b --no-dashboard retry-fixture-api get-ok 2>&1]
+Command exited with non-zero status 1
+WALL 0.02 s maxrss 42408 KB
+4.88 4.95 6.49 4/3411 2984761
+WALK DONE

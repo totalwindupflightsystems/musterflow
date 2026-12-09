@@ -415,3 +415,60 @@ connect <url>` then call + `musterflow start`.
   (< 14400) — **not woken**. Family census at tick start: scheduler pages 500+243 = 743
   = total; all 11 musterflow* lanes enabled, none disabled_at. Worker budget (WAVE_BUDGET
   2) unused — no coding worker needed this fire.
+## 2026-12-09 — Verdict: SHIPPABLE (round 11 fire 9)
+
+Tick: musterflow-dogfood-2026-12-09-01-42-36 — first delivery of this tick (1
+turn_context hit in agent.log; dogfood-log grep 0 for the tick id; namespace grep 0
+before write). 57th-ish keyed delivery of the lane's re-fire series; this entry does
+not backfill the log's known lag.
+
+Tree: 4cf9ed7 == origin/master at fetch; product-identical to fire 8's graded 1aad30c
+(`git diff --stat 1aad30c 4cf9ed7 -- '*.go' go.mod go.sum` empty). Fresh `git archive
+HEAD` build rc=0 (5.55 s warm-cache, 547 MB maxrss, loadavg 4.85).
+
+Promise under test: the documented export/import pair — "that is how connections move
+between hosts (backup, transfer to another machine) without opening DuckDB directly"
+(integration-guide.md:271). Fresh surface: no earlier recorded fire walked the
+export/import round trip on the current tree (MCP conformance + webhook flows carry
+fresh r10-fire10/r11-fire5 evidence, so pins DF-057/059/084/089 were not re-graded
+this fire).
+
+- **Round trip GREEN end-to-end.** connect local spec 0.04 s rc=0 (id 14db14123d52bb19,
+  8 endpoints, deterministic content id); `export -o` rc=0 0.02 s (1 row, 352 B);
+  `import` into fresh HOME_B+data_b rc=0 0.04 s; list on B rc=0. Portability holds for
+  real: import MATERIALIZED the spec into B's own data dir (specs/<id>/index.json +
+  ops ndjson) and with the original spec path hidden, B's doubled-form call still
+  returned a real 200 (backend request log attempts 2-11). spec_url is provenance
+  only. Boundary: loopback base_url same-host; network portability untested.
+- **HTTP twins GREEN**: GET /api/export 200 352 B 1.3 ms byte-identical JSONL; POST
+  /api/import 200 {"imported":1} replace semantics; PUT 405 {"error":"method not
+  allowed"} — exactly as integration-guide.md:222-223,271 documents.
+- **Pins re-graded at 4cf9ed7**: DF-081 REPRODUCED (global --output-file silently
+  ignored, rc=0, wrote data-dir default; fresh audit event); DF-078 pin held (bare
+  get-ok rc=1 "unknown command" ×5, doubled form works, group help shows the shape);
+  DF-091 population extended — direct-mode (--no-dashboard) calls also emit the INF
+  line, confirmed on stderr with stdout clean (audit event; row untouched). No new
+  rows owed: zero new product defects this fire.
+- **Perf (Step 2b): nothing user-noticeable — no PERF row, no profiling.** connect
+  0.04 s / call 0.01-0.02 s warm ×5 (real 200s) / 0.02 s cold fresh-HOME / routed
+  0.03 s / twins 1.3-10 ms / list 0.02 s / export 0.01-0.02 s / import 0.04 s.
+  Loadavg 4.9-6.0 on 16 cores. VOID arms: the five 0.02 s rc=1 bare-form calls are
+  error-path, not timings.
+- **Install leg: prior evidence, not re-run — no silent pass.** Fire 8's battery
+  qa-20261208T225942Z passed fresh-install + go test 13/13 at 1aad30c ~3 h earlier;
+  the product diff to this tree is empty. Host still carries QA-MUSTERFLOW-010's
+  docker-cgroup degradation + destroy-refused residue; a fresh battery would re-grade
+  environmental FAILs. DF-092's clause closed by fire 8 (audit 1796690578773324439);
+  no sibling skip row minted.
+- **Knowledge left behind:** docs/dogfood/2026-12-09-export-import-portability.md
+  (copy-me recipe + both traps + numbers); evidence
+  .coding-hermes/evidence/2026-12-09-dogfood-r11-fire9/ (INDEX.md + raw/ 20 files;
+  secret audit CLEAN).
+- **Records:** DuckBrain /dogfood/musterflow-dogfood-2026-12-09-01-42-36, namespace
+  musterflow (readback verified on the partition file below). duckbrain remember CLI
+  transport; stale-build banner disclosed if printed.
+- **Foreman:** musterflow-foreman enabled, admission_mode=tasks, cooldown 7200 s
+  (< 14400) — not woken. Family census at tick start: 11/11 musterflow* lanes
+  enabled, none disabled_at.
+- **Teardown:** dashboard :20521 + fixture :20411 killed by pid; ss census both ports
+  quiet. Real ~/.musterflow never opened (scratch HOMEs + --data-dir throughout).

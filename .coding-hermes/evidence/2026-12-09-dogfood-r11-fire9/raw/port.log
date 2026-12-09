@@ -1,0 +1,62 @@
+== B: group help (spec present) ==
+rc=0
+Usage:
+  musterflow retry-fixture-api [flags]
+  musterflow retry-fixture-api [command]
+
+Available Commands:
+  always500   Manage always500
+  always503   Manage always503
+  flaky       Manage flaky
+  items       Manage items
+  itemsfail   Manage itemsfail
+  ok          Manage ok
+  ratelimited Manage ratelimited
+  slow        Manage slow
+
+Flags:
+  -h, --help[=true|false]   help for retry-fixture-api
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+== data_b tree (any cached spec?) ==
+/home/kara/.hermes/cache/scratch/mf-df-0142/data_b/specs/14db14123d52bb19/index.json
+/home/kara/.hermes/cache/scratch/mf-df-0142/data_b/specs/14db14123d52bb19/ops-315d4828.ndjson
+/home/kara/.hermes/cache/scratch/mf-df-0142/data_b/musterflow.db.wal
+/home/kara/.hermes/cache/scratch/mf-df-0142/data_b/musterflow.db
+== hide spec; B doubled-form call ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_b /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_b --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.02 s maxrss 42788 KB
+== hide spec; A doubled-form call (control: same fs) ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.01 s maxrss 42952 KB
+== restore spec ==
+== A doubled-form call x5 (spec present, warm) ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.02 s maxrss 42516 KB
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.01 s maxrss 42540 KB
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.01 s maxrss 42528 KB
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.01 s maxrss 42592 KB
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.02 s maxrss 42512 KB
+== A doubled-form cold (fresh HOME_A2 + data_a2, no dashboard) ==
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a2 /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a2 --no-dashboard connect /home/kara/.hermes/cache/scratch/mf-df-0142/spec.json > /home/kara/.hermes/cache/scratch/mf-df-0142/raw/a2_connect.out 2>&1]
+WALL 0.04 s maxrss 43556 KB
+rc=0 [HOME=/home/kara/.hermes/cache/scratch/mf-df-0142/home_a2 /home/kara/.hermes/cache/scratch/mf-df-0142/musterflow --data-dir /home/kara/.hermes/cache/scratch/mf-df-0142/data_a2 --no-dashboard retry-fixture-api ok get-ok 2>&1]
+WALL 0.02 s maxrss 42412 KB
+== backend requests so far ==
+2026-12-09T01:53:55.937764	GET	/ok	1	0	
+2026-12-09T01:56:09.504038	GET	/ok	2	0	
+2026-12-09T01:56:09.531687	GET	/ok	3	0	
+2026-12-09T01:56:09.561018	GET	/ok	4	0	
+2026-12-09T01:56:09.589749	GET	/ok	5	0	
+2026-12-09T01:56:09.616802	GET	/ok	6	0	
+2026-12-09T01:56:09.645299	GET	/ok	7	0	
+2026-12-09T01:56:09.675336	GET	/ok	8	0	
+2026-12-09T01:56:09.760439	GET	/ok	9	0	
+6.32 5.38 6.53 7/3368 2996035
+PORT DONE

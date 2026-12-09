@@ -1,0 +1,17 @@
+Import API connections from a JSONL file into the registry.
+The file path may be given positionally (`import <path>`) or with --input (alias: --file).
+
+Usage:
+  musterflow import [path] [flags]
+
+Flags:
+      --file string         Alias for --input
+  -h, --help[=true|false]   help for import
+      --input string        Input JSONL file path (alternative to positional argument)
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)

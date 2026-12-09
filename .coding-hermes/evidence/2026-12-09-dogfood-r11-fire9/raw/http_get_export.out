@@ -1,0 +1,3 @@
+{"id":"14db14123d52bb19","name":"retry-fixture-api","spec_url":"/home/kara/.hermes/cache/scratch/mf-df-0142/spec.json","base_url":"http://127.0.0.1:20411","version":"1.2.0","description":"Flaky backend for retry-control dogfood","auth_type":"none","added_at":"2026-12-09T01:55:04.823869Z","updated_at":"2026-12-09T01:55:04.823869Z","endpoint_count":8}
+
+HTTP 200 bytes 352 time 0.001344s

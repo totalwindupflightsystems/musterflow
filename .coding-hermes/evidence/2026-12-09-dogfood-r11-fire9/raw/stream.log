@@ -1,0 +1,24 @@
+== stdout/stderr split, direct-mode call ==
+rc=0
+-- stdout (/home/kara/.hermes/cache/scratch/mf-df-0142/raw/split_out.txt):
+attempt  10    
+ok       true  
+-- stderr (/home/kara/.hermes/cache/scratch/mf-df-0142/raw/split_err.txt):
+[90m20:57:20[0m [32mINF[0m [1mHTTP response received[0m [36mstatus=[0m"200 OK" [36mstatus_code=[0m200
+== start --help ==
+rc=0
+Start the MusterFlow dashboard and MCP endpoint
+
+Usage:
+  musterflow start [flags]
+
+Flags:
+  -h, --help[=true|false]   help for start
+
+Global Flags:
+      --dashboard-addr string       Dashboard HTTP address (default: port from config)
+      --data-dir string             Data directory (default: ~/.musterflow)
+      --no-dashboard[=true|false]   Force local registry mode (skip dashboard detection)
+      --output-file string          Output file path (format auto-detected from extension)
+      --retries int                 retry control for API calls: 0 disables all retries, 1 sends exactly one attempt, N>=2 also allows POST/PATCH to be replayed on transient failures (may duplicate a write when a backend commits-then-errors). Default: GET-type calls retry, POST/PATCH send exactly one request (default -1)
+STREAM DONE

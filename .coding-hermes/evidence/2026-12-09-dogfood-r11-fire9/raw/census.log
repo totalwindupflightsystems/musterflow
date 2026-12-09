@@ -1,0 +1,23 @@
+== evidence files ==
+total 80
+drwxrwxr-x 2 kara kara 4096 Dec  8 20:59 .
+drwxrwxr-x 3 kara kara 4096 Dec  8 20:59 ..
+-rw-rw-r-- 1 kara kara 1173 Dec  8 20:59 b_group_help.txt
+-rw-rw-r-- 1 kara kara   21 Dec  8 20:59 census.log
+-rw-rw-r-- 1 kara kara 1238 Dec  8 20:59 connect_help.txt
+-rw-rw-r-- 1 kara kara  929 Dec  8 20:59 export_help.txt
+-rw-rw-r-- 1 kara kara  387 Dec  8 20:59 http_get_export.out
+-rw-rw-r-- 1 kara kara   25 Dec  8 20:59 http_post_import.out
+-rw-rw-r-- 1 kara kara 1060 Dec  8 20:59 import_help.txt
+-rw-rw-r-- 1 kara kara 4034 Dec  8 20:59 port.log
+-rw-rw-r-- 1 kara kara  352 Dec  8 20:59 registry_a.jsonl
+-rw-rw-r-- 1 kara kara  442 Dec  8 20:59 requests.log
+-rw-rw-r-- 1 kara kara 2971 Dec  8 20:59 spec_fixture.json
+-rw-rw-r-- 1 kara kara  112 Dec  8 20:59 split_stderr.txt
+-rw-rw-r-- 1 kara kara   32 Dec  8 20:59 split_stdout.txt
+-rw-rw-r-- 1 kara kara  815 Dec  8 20:59 start_help.txt
+-rw-rw-r-- 1 kara kara 1194 Dec  8 20:59 stream.log
+-rw-rw-r-- 1 kara kara 1433 Dec  8 20:59 twins.log
+-rw-rw-r-- 1 kara kara 4638 Dec  8 20:59 walk.log
+== secret audit (expect CLEAN) ==
+CLEAN
